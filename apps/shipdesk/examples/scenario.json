@@ -1,0 +1,10 @@
+{
+  "event_id": "tariff-001",
+  "at": "2026-12-01T00:00:00Z",
+  "operation": "shipdesk.tariff_update",
+  "payload": {
+    "expected_revision": 1,
+    "new_revision": 2,
+    "rate_table_id": "tariff-2026-12"
+  }
+}
