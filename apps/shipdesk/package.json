@@ -1,0 +1,10 @@
+{
+  "name": "pale-app-shipdesk",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/business.test.cjs",
+    "example": "node examples/run.cjs"
+  }
+}
