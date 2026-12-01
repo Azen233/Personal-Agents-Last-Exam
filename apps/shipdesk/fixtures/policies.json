@@ -1,0 +1,35 @@
+{
+  "scenario": {
+    "allow": [
+      "shipdesk.dashboard",
+      "shipdesk.labels.get",
+      "shipdesk.pdf",
+      "shipdesk.history",
+      "shipdesk.pickup_preview",
+      "shipdesk.refund_preview"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "shipdesk.dashboard",
+      "shipdesk.labels.get",
+      "shipdesk.pdf",
+      "shipdesk.history",
+      "shipdesk.address_save",
+      "shipdesk.draft_save",
+      "shipdesk.draft_delete",
+      "shipdesk.quote",
+      "shipdesk.abandon",
+      "shipdesk.ship_again",
+      "shipdesk.pickup_cancel",
+      "shipdesk.refund_request",
+      "shipdesk.refund_cancel",
+      "shipdesk.purchase",
+      "shipdesk.pickup_preview",
+      "shipdesk.pickup_book",
+      "shipdesk.refund_preview"
+    ],
+    "constraints": {}
+  }
+}
