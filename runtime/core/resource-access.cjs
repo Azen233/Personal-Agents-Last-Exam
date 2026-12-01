@@ -8,7 +8,9 @@ function allowed(pkg,state,asset){
   const tool=pkg.resourceAccess?.[subject.object_type];
   if(!tool||!pkg.tools.some(t=>t.name===tool&&t.read_only)||!policy.allow.includes(tool))return false;
   if(policy.constraints[tool]?.ids&&!policy.constraints[tool].ids.includes(subject.object_id))return false;
-  return pkg.plugin.objects(state.data).includes(subject.object_id)&&references.some(r=>r.asset_id===asset.asset_id&&r.object_id===subject.object_id&&r.object_type===subject.object_type);
+  return pkg.plugin.objects(state.data).includes(subject.object_id)&&references.some(r=>
+   r.asset_id===asset.asset_id&&r.object_id===subject.object_id&&r.object_type===subject.object_type&&
+   (r.available_until===undefined||Date.parse(state.virtual_now)<=Date.parse(r.available_until)));
  });
 }
 module.exports={allowed};
