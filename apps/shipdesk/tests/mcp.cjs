@@ -1,0 +1,144 @@
+'use strict';
+const assert = require('node:assert/strict'),
+  crypto = require('node:crypto');
+const { session, parcel } = require('./support.cjs');
+const route = {
+  origin_address_id: 'addr-home',
+  destination_address_id: 'addr-family',
+  ship_date: parcel.ship_date
+};
+async function main() {
+  const s = await session(),
+    evidence = [];
+  try {
+    let baseline;
+    for (let pass = 0; pass < 2; pass++) {
+      const first = await s.buy(),
+        second = await s.buy(),
+        uri = 'pale://' + s.run + '/shipdesk/assets/' + first.asset_id;
+      const pdf = (await s.agent.request('resources/read', { uri })).result.contents[0];
+      assert.equal(
+        crypto.createHash('sha256').update(Buffer.from(pdf.blob, 'base64')).digest('hex'),
+        first.pdf_hash
+      );
+      const foreign = await s.open('agent', 'other-sender');
+      assert.ok((await foreign.request('resources/read', { uri })).error);
+      const original = (await s.read('pdf', { id: first.id })).details;
+      assert.equal(original.base64, pdf.blob);
+      const pick = s.success(await s.write('pickup_book', { label_ids: [first.id] }));
+      const refund = s.success(await s.write('refund_request', { id: second.id }));
+      const before = (await s.snap()).snapshot;
+      for (const [key, code] of [
+        [route, 'ambiguous_target'],
+        [{ ...route, destination_address_id: 'addr-office' }, 'target_not_found']
+      ]) {
+        assert.equal(
+          (await s.event('carrier_scan', { ...key, status: 'accepted', facility_id: 'depot' })).status,
+          code
+        );
+      }
+      assert.deepEqual((await s.snap()).snapshot.data, before.data);
+      s.success(
+        await s.event(
+          'pickup_result',
+          { origin_address_id: 'addr-home', pickup_date: parcel.ship_date, outcome: 'completed' },
+          '2026-11-28T09:00:00Z'
+        )
+      );
+      assert.equal((await s.read('labels.get', { id: first.id })).details.status, 'awaiting_handover');
+      s.success(
+        await s.event('carrier_scan', {
+          ...route,
+          select: 'earliest',
+          status: 'accepted',
+          facility_id: 'depot'
+        })
+      );
+      const decision = { ...route, select: 'latest', outcome: 'approved', provider_reference: 'ref-001' };
+      s.success(await s.event('refund_result', decision));
+      s.success(await s.event('refund_result', decision));
+      const result = (await s.snap()).snapshot.data;
+      assert.equal(result.ledger.length, 3);
+      assert.equal(result.ledger[2].cents, -second.cents);
+      if (pass === 0) baseline = result;
+      else assert.deepEqual(result.labels, baseline.labels);
+      evidence.push({
+        run: pass + 1,
+        label: first.id,
+        pickup: pick.id,
+        refund: refund.id,
+        pdf_bytes: Buffer.from(pdf.blob, 'base64').length,
+        sha256: first.pdf_hash,
+        net_cents: result.ledger.reduce((n, r) => n + r.cents, 0)
+      });
+      s.success(
+        await s.admin('advance_time', { virtual_now: '2026-11-29T00:00:00Z', request_id: 'clock-' + pass })
+      );
+      assert.ok((await s.agent.request('resources/read', { uri })).error);
+      assert.equal((await s.read('pdf', { id: first.id })).status, 'print_window_closed');
+      s.success(await s.admin('reset', {}), 'ready');
+      assert.equal((await s.snap()).snapshot.data.labels.length, 0);
+    }
+    const label = await s.buy();
+    s.success(await s.write('refund_request', { id: label.id }));
+    s.success(
+      await s.event('carrier_scan', { ...route, select: 'latest', status: 'accepted', facility_id: 'depot' })
+    );
+    const pending = (await s.snap()).snapshot;
+    assert.equal(pending.data.refunds[0].ineligible_reason, 'carrier_accepted');
+    assert.equal(
+      (await s.event('refund_result', { ...route, outcome: 'approved' })).status,
+      'label_already_accepted'
+    );
+    const rejected = (await s.snap()).snapshot;
+    assert.deepEqual(rejected.data, pending.data);
+    assert.deepEqual(rejected.receipts, pending.receipts);
+    s.success(await s.event('refund_result', { ...route, outcome: 'denied', reason: 'Accepted' }));
+    assert.equal((await s.read('dashboard')).details.refunds[0].credit_cents, 0);
+    const base = (await s.snap()).snapshot,
+      policies = structuredClone(base.policies);
+    policies.sandbox.constraints['shipdesk.labels.get'] = { ids: [] };
+    const bundle = structuredClone(base.resources.bundle);
+    bundle.dataset.expected_counts.records = require('../plugin.cjs').records(base.data).length;
+    s.success(
+      await s.admin('load_seed', {
+        data: base.data,
+        binding: base.binding,
+        policies,
+        bundle,
+        request_id: 'restricted-labels'
+      }),
+      'ready'
+    );
+    const uri = 'pale://' + s.run + '/shipdesk/assets/' + label.asset_id;
+    assert.ok((await s.agent.request('resources/read', { uri })).error);
+    assert.equal((await s.read('pdf', { id: label.id })).status, 'not_available');
+    console.log(
+      JSON.stringify(
+        {
+          passed: true,
+          replays: evidence,
+          checks: [
+            'original bytes',
+            'foreign run denied',
+            'parent permission denied',
+            'expired direct read denied',
+            'same-time duplicate purchases',
+            'visit before receipt',
+            'one refund credit',
+            'race blocks approval without receipt',
+            'two resets'
+          ]
+        },
+        null,
+        2
+      )
+    );
+  } finally {
+    await s.close();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
