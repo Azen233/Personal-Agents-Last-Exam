@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShipDesk · Sender portal</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><h1>ShipDesk</h1></div>
+        <nav aria-label="Sender tools"></nav>
+      </aside>
+      <main class="app-main">
+        <header class="toolbar">
+          <h2 id="heading">Parcel desk</h2>
+          <button id="refresh">Refresh</button>
+        </header>
+        <p role="status" id="status"></p>
+        <section class="detail"><article id="content" class="fields"></article></section>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
