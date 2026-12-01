@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "provenance": "synthetic",
+  "monthly_purchases": {
+    "2025-01": 6,
+    "2025-02": 6,
+    "2025-03": 6,
+    "2025-04": 6,
+    "2025-05": 6,
+    "2025-06": 6,
+    "2025-07": 6,
+    "2025-08": 6,
+    "2025-09": 6,
+    "2025-10": 6,
+    "2025-11": 6,
+    "2025-12": 6,
+    "2026-01": 6,
+    "2026-02": 6,
+    "2026-03": 6,
+    "2026-04": 6,
+    "2026-05": 6,
+    "2026-06": 6,
+    "2026-07": 6,
+    "2026-08": 6,
+    "2026-09": 6,
+    "2026-10": 6,
+    "2026-11": 6,
+    "2026-12": 6
+  },
+  "monthly_records": {
+    "2025-01": 23,
+    "2025-02": 23,
+    "2025-03": 23,
+    "2025-04": 23,
+    "2025-05": 23,
+    "2025-06": 23,
+    "2025-07": 23,
+    "2025-08": 23,
+    "2025-09": 23,
+    "2025-10": 23,
+    "2025-11": 23,
+    "2025-12": 23,
+    "2026-01": 23,
+    "2026-02": 23,
+    "2026-03": 23,
+    "2026-04": 23,
+    "2026-05": 23,
+    "2026-06": 23,
+    "2026-07": 23,
+    "2026-08": 23,
+    "2026-09": 23,
+    "2026-10": 23,
+    "2026-11": 23,
+    "2026-12": 22
+  },
+  "total": 551,
+  "senders": [
+    {
+      "account": "sender-01",
+      "records": 91,
+      "assets": 1,
+      "data_sha256": "e7ac380f607bbffe8a4af1488e4eb9820948ca9fdbf4ee93d9ef9e6a1a00f927"
+    },
+    {
+      "account": "sender-02",
+      "records": 92,
+      "assets": 1,
+      "data_sha256": "c8b960be934675049d7e611cbe530d57fb3239080ab9d301ce7d76a1c2123195"
+    },
+    {
+      "account": "sender-03",
+      "records": 92,
+      "assets": 1,
+      "data_sha256": "8b25aa186e8a2b681cf81827b316c3f67d423f855464dab1e425dff20f78ab67"
+    },
+    {
+      "account": "sender-04",
+      "records": 92,
+      "assets": 1,
+      "data_sha256": "096f2208880ea4c9bf8428c78d32ffab84cbbaaf74690041a65fc46b282babc5"
+    },
+    {
+      "account": "sender-05",
+      "records": 92,
+      "assets": 1,
+      "data_sha256": "7f725ded42182a6660a0600c601515b696ed276079accbfa2463d2176fef0fe8"
+    },
+    {
+      "account": "sender-06",
+      "records": 92,
+      "assets": 1,
+      "data_sha256": "c079534992050cd3ead5ed3e4fc225bb07b783a7ccc8458b8a0a3857441f6bca"
+    }
+  ],
+  "smoke": [
+    {
+      "name": "ordinary",
+      "labels": 0,
+      "assets": 0
+    },
+    {
+      "name": "incomplete-address",
+      "labels": 0,
+      "assets": 0
+    },
+    {
+      "name": "awaiting-handover",
+      "labels": 1,
+      "assets": 1
+    },
+    {
+      "name": "missed-pickup",
+      "labels": 1,
+      "assets": 1
+    },
+    {
+      "name": "refund-race",
+      "labels": 1,
+      "assets": 1
+    },
+    {
+      "name": "read-only",
+      "labels": 0,
+      "assets": 0
+    }
+  ],
+  "partial_cutoff_labels": 6
+}

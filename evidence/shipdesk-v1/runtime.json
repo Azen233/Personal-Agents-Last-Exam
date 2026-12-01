@@ -1,0 +1,270 @@
+{
+  "schema": "pale.public-runtime-verification.v1",
+  "runtime_version": "1.6.0",
+  "core_api_version": "1.2.0",
+  "node": "v22.16.0",
+  "verified_at": "2026-12-01T03:43:11.734Z",
+  "passed": true,
+  "stages": [
+    {
+      "name": "contracts",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/build-contracts.cjs",
+        "--check"
+      ],
+      "duration_ms": 40,
+      "exit_code": 0,
+      "log": "contracts.log"
+    },
+    {
+      "name": "contract-rules",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/contracts/tests.cjs"
+      ],
+      "duration_ms": 61,
+      "exit_code": 0,
+      "log": "contract-rules.log"
+    },
+    {
+      "name": "loader-and-compatibility",
+      "status": "passed",
+      "command": [
+        "node",
+        "--test",
+        "runtime/tests/loader.test.cjs"
+      ],
+      "duration_ms": 1041,
+      "exit_code": 0,
+      "log": "loader-and-compatibility.log"
+    },
+    {
+      "name": "extensibility",
+      "status": "passed",
+      "command": [
+        "node",
+        "--test",
+        "runtime/tests/extensibility.test.cjs"
+      ],
+      "duration_ms": 351,
+      "exit_code": 0,
+      "log": "extensibility.log"
+    },
+    {
+      "name": "clock-contract",
+      "status": "passed",
+      "command": [
+        "node",
+        "--test",
+        "runtime/tests/clock.test.cjs"
+      ],
+      "duration_ms": 573,
+      "exit_code": 0,
+      "log": "clock-contract.log"
+    },
+    {
+      "name": "session-time",
+      "status": "passed",
+      "command": [
+        "node",
+        "examples/workflows/session-time/run.cjs",
+        "/tmp/shipdesk-final.WOqYad/.artifacts/session-time.json"
+      ],
+      "duration_ms": 1367,
+      "exit_code": 0,
+      "log": "session-time.log"
+    },
+    {
+      "name": "mail-public-verification",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/cli.cjs",
+        "verify",
+        "--app",
+        "examples/apps/mail",
+        "--output",
+        "/tmp/shipdesk-final.WOqYad/.artifacts/mail.json"
+      ],
+      "duration_ms": 1343,
+      "exit_code": 0,
+      "log": "mail-public-verification.log"
+    },
+    {
+      "name": "calendar-public-verification",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/cli.cjs",
+        "verify",
+        "--app",
+        "examples/apps/calendar",
+        "--output",
+        "/tmp/shipdesk-final.WOqYad/.artifacts/calendar.json"
+      ],
+      "duration_ms": 908,
+      "exit_code": 0,
+      "log": "calendar-public-verification.log"
+    },
+    {
+      "name": "core-business-and-mcp",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/core-behavior.cjs"
+      ],
+      "duration_ms": 1522,
+      "exit_code": 0,
+      "log": "core-business-and-mcp.log"
+    },
+    {
+      "name": "assets",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/assets.cjs"
+      ],
+      "duration_ms": 1409,
+      "exit_code": 0,
+      "log": "assets.log"
+    },
+    {
+      "name": "platform-access",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/platform-access.cjs"
+      ],
+      "duration_ms": 124,
+      "exit_code": 0,
+      "log": "platform-access.log"
+    },
+    {
+      "name": "app-diagnostics",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/app-logging.cjs"
+      ],
+      "duration_ms": 1447,
+      "exit_code": 0,
+      "log": "app-diagnostics.log"
+    },
+    {
+      "name": "messaging-directions",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/messaging/tests/test_contract.cjs"
+      ],
+      "duration_ms": 389,
+      "exit_code": 0,
+      "log": "messaging-directions.log"
+    },
+    {
+      "name": "messaging-delivery",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/messaging/tests/test_messaging.cjs"
+      ],
+      "duration_ms": 752,
+      "exit_code": 0,
+      "log": "messaging-delivery.log"
+    },
+    {
+      "name": "time-tracing",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/messaging/tests/test_time_trace.cjs",
+        "/tmp/shipdesk-final.WOqYad/.artifacts/time-trace.json"
+      ],
+      "duration_ms": 2230,
+      "exit_code": 0,
+      "log": "time-tracing.log"
+    },
+    {
+      "name": "mail-to-mail",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/mail-to-mail.cjs"
+      ],
+      "duration_ms": 4879,
+      "exit_code": 0,
+      "log": "mail-to-mail.log"
+    },
+    {
+      "name": "delivery-to-mail",
+      "status": "passed",
+      "command": [
+        "node",
+        "examples/workflows/delivery-to-mail/run.cjs"
+      ],
+      "duration_ms": 459,
+      "exit_code": 0,
+      "log": "delivery-to-mail.log"
+    },
+    {
+      "name": "non-mail-route",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/non-mail-routing.cjs"
+      ],
+      "duration_ms": 383,
+      "exit_code": 0,
+      "log": "non-mail-route.log"
+    },
+    {
+      "name": "attachment-safety",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/attachments.cjs"
+      ],
+      "duration_ms": 2586,
+      "exit_code": 0,
+      "log": "attachment-safety.log"
+    },
+    {
+      "name": "attachment-workflow",
+      "status": "passed",
+      "command": [
+        "node",
+        "examples/workflows/attachments/run.cjs"
+      ],
+      "duration_ms": 1190,
+      "exit_code": 0,
+      "log": "attachment-workflow.log"
+    },
+    {
+      "name": "personal-apps",
+      "status": "passed",
+      "command": [
+        "node",
+        "runtime/tests/personal-apps.cjs"
+      ],
+      "duration_ms": 13650,
+      "exit_code": 0,
+      "log": "personal-apps.log"
+    },
+    {
+      "name": "business-web-host",
+      "status": "passed",
+      "command": [
+        "node",
+        "--test",
+        "runtime/web/host.test.cjs"
+      ],
+      "duration_ms": 3089,
+      "exit_code": 0,
+      "log": "business-web-host.log"
+    }
+  ],
+  "scope": "Public local reference runtime. No private host, credentials, model API or remote service used. Manual workflow/provenance and production deployment review remain separate."
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "pale.app-verification.v1",
+  "runtime_version": "1.6.0",
+  "core_api_version": "1.2.0",
+  "app_id": "shipdesk",
+  "app_version": "1.0.0",
+  "package_sha256": "7022b9341059bfa2d32ca61768928fb9b7b319b5657c9f589a1e66a17fff77d8",
+  "node": "v18.20.8",
+  "verified_at": "2026-12-01T03:43:16.310Z",
+  "checks": [
+    {
+      "name": "Manifest, schemas, seed, references, media and declarations load",
+      "status": "passed"
+    },
+    {
+      "name": "business standalone command succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "event-example standalone command succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "Agent discovery excludes administrative tools",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.dashboard",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.labels.get",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.pdf",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.history",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.pickup_preview",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for shipdesk.refund_preview",
+      "status": "passed"
+    },
+    {
+      "name": "Infra exposes the lifecycle interface and host clock operation",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.advance_time",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.apply_event",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.event_status",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.load_seed",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.reset",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.validate_bundle",
+      "status": "passed"
+    },
+    {
+      "name": "Real MCP business read succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "MCP content and structured result agree",
+      "status": "passed"
+    },
+    {
+      "name": "MCP envelope remains unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Read does not change business data",
+      "status": "passed"
+    },
+    {
+      "name": "Caller cannot override run or role",
+      "status": "passed"
+    },
+    {
+      "name": "Infra loads history, relationships and assets",
+      "status": "passed"
+    },
+    {
+      "name": "Loaded historical records match input",
+      "status": "passed"
+    },
+    {
+      "name": "Invalid history is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Rejected history leaves business state unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Declared incoming event commits",
+      "status": "passed"
+    },
+    {
+      "name": "Event changes business data",
+      "status": "passed"
+    },
+    {
+      "name": "Committed event is queryable",
+      "status": "passed"
+    },
+    {
+      "name": "Identical event retry is deduplicated",
+      "status": "passed"
+    },
+    {
+      "name": "Duplicate has no additional state change",
+      "status": "passed"
+    },
+    {
+      "name": "Same event ID with changed content is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Old version cannot reset a changed App",
+      "status": "passed"
+    },
+    {
+      "name": "A separate run retains its own initial data",
+      "status": "passed"
+    },
+    {
+      "name": "Reset returns ready",
+      "status": "passed"
+    },
+    {
+      "name": "Reset restores the loaded business baseline",
+      "status": "passed"
+    },
+    {
+      "name": "Reset advances epoch",
+      "status": "passed"
+    },
+    {
+      "name": "New MCP process reads persisted App state",
+      "status": "passed"
+    },
+    {
+      "name": "Submitted package remains unchanged",
+      "status": "passed"
+    }
+  ],
+  "stages": [
+    {
+      "name": "business",
+      "status": "passed",
+      "exit_code": 0,
+      "output": "TAP version 13\n# Subtest: a prewritten selector survives saving an address and moving the saved entry to another apartment\nok 1 - a prewritten selector survives saving an address and moving the saved entry to another apartment\n  ---\n  duration_ms: 1.739541\n  ...\n# Subtest: the same prewritten targets work with zero, one or two purchases, including a tied timestamp\nok 2 - the same prewritten targets work with zero, one or two purchases, including a tied timestamp\n  ---\n  duration_ms: 0.350656\n  ...\n# Subtest: quotes, failed payments, stale terms, purchase replay, reprint and cutoffs\nok 3 - quotes, failed payments, stale terms, purchase replay, reprint and cutoffs\n  ---\n  duration_ms: 9.216091\n  ...\n# Subtest: field errors and draft edits invalidate quotes\nok 4 - field errors and draft edits invalidate quotes\n  ---\n  duration_ms: 1.081723\n  ...\n# Subtest: prewritten visit, scan and credit select two run-created purchases\nok 5 - prewritten visit, scan and credit select two run-created purchases\n  ---\n  duration_ms: 2.056243\n  ...\n# Subtest: acceptance during review is visible and cannot credit postage\nok 6 - acceptance during review is visible and cannot credit postage\n  ---\n  duration_ms: 2.31297\n  ...\n# Subtest: editable, missed and locked pickup preserve their charge\nok 7 - editable, missed and locked pickup preserve their charge\n  ---\n  duration_ms: 0.628002\n  ...\n# Subtest: asset capacity fails before charging or writing bytes\nok 8 - asset capacity fails before charging or writing bytes\n  ---\n  duration_ms: 8.934286\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 89.026051\n",
+      "errors": ""
+    },
+    {
+      "name": "event-example",
+      "status": "passed",
+      "exit_code": 0,
+      "output": "{\"operation\":\"shipdesk.tariff_update\",\"tariff_revision\":2,\"notice\":\"tariff-001\"}\n",
+      "errors": ""
+    }
+  ],
+  "passed": true,
+  "remaining": [
+    "App-specific approved workflow coverage",
+    "Human data/media/provenance review",
+    "Production remote authentication and deployment checks when applicable"
+  ]
+}
