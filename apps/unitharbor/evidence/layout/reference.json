@@ -1,0 +1,43 @@
+{
+ "find": {
+  "facts_version": 9,
+  "url": "https://www.publicstorage.com/self-storage-ca-san-francisco",
+  "viewport": 1280,
+  "scroll_h": 18710,
+  "top": {
+   "h": 90,
+   "bg": "rgb(255, 255, 255)"
+  },
+  "side": {
+   "w": 0
+  },
+  "columns": {
+   "n": 2,
+   "w": 760
+  },
+  "content": {
+   "x": 118,
+   "w": 1006
+  },
+  "cards": {
+   "cols": 1,
+   "w": 350,
+   "h": 539
+  },
+  "rows": {
+   "w": 698,
+   "h": 173,
+   "cells": 8
+  },
+  "pictures": 0.255,
+  "type": {
+   "body_px": 18,
+   "heading_px": 26
+  },
+  "palette": {
+   "page_bg": "rgb(249, 249, 249)",
+   "text": "rgb(33, 37, 41)"
+  },
+  "shot": "shots-ref/find-e6640de835ad09fb0a7367ee2e0ba99d0142c139db0272146e35538bd07479fc.jpg"
+ }
+}

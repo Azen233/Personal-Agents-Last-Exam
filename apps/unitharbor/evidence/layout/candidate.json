@@ -1,0 +1,43 @@
+{
+ "find": {
+  "facts_version": 9,
+  "url": "http://127.0.0.1:63478/",
+  "viewport": 1280,
+  "scroll_h": 1520,
+  "top": {
+   "h": 82,
+   "bg": "rgb(255, 255, 255)"
+  },
+  "side": {
+   "w": 0
+  },
+  "columns": {
+   "n": 1,
+   "w": 844
+  },
+  "content": {
+   "x": 135,
+   "w": 844
+  },
+  "cards": {
+   "cols": 3,
+   "w": 327,
+   "h": 249
+  },
+  "rows": {
+   "w": 1052,
+   "h": 353,
+   "cells": 5
+  },
+  "pictures": 0,
+  "type": {
+   "body_px": 14,
+   "heading_px": 50
+  },
+  "palette": {
+   "page_bg": "rgb(246, 245, 239)",
+   "text": "rgb(32, 57, 55)"
+  },
+  "shot": "shots-app/find-e6640de835ad09fb0a7367ee2e0ba99d0142c139db0272146e35538bd07479fc.jpg"
+ }
+}
