@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "owner_person_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        }
+      },
+      "required": [
+        "name",
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "boolean"
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      }
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reservations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rentals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ledger": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "payments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "account_id",
+    "owner_person_id",
+    "contact",
+    "coverage",
+    "methods",
+    "sequence",
+    "facilities",
+    "reservations",
+    "rentals",
+    "ledger",
+    "payments",
+    "reports",
+    "changes",
+    "events"
+  ],
+  "additionalProperties": false
+}

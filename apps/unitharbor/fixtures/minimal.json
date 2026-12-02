@@ -1,0 +1,233 @@
+{
+  "account_id": "tenant-01",
+  "owner_person_id": "person-01",
+  "contact": {
+    "name": "Rowan Lake",
+    "email": "rowan@example.test"
+  },
+  "coverage": true,
+  "methods": [
+    "card-valid",
+    "card-declined"
+  ],
+  "facilities": [
+    {
+      "id": "facility-01",
+      "name": "Mariner Point",
+      "city": "Bayhaven",
+      "postal": "94001",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 21,
+      "access_revision": 1,
+      "restriction": null,
+      "types": [
+        {
+          "id": "type-5x5-indoor",
+          "size": "5x5",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "regular": 7400,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F1-101",
+            "F1-102"
+          ],
+          "available": [
+            "F1-101",
+            "F1-102"
+          ]
+        },
+        {
+          "id": "type-5x10-indoor",
+          "size": "5x10",
+          "floor": 2,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "regular": 6900,
+          "intro": true,
+          "revision": 1,
+          "units": [
+            "F1-201",
+            "F1-202"
+          ],
+          "available": [
+            "F1-201",
+            "F1-202"
+          ]
+        },
+        {
+          "id": "type-10x10-driveup",
+          "size": "10x10",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "regular": 11900,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F1-301",
+            "F1-302"
+          ],
+          "available": [
+            "F1-301",
+            "F1-302"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facility-02",
+      "name": "Lake Crossing",
+      "city": "Lakeport",
+      "postal": "97201",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 21,
+      "access_revision": 1,
+      "restriction": null,
+      "types": [
+        {
+          "id": "type-5x5-indoor",
+          "size": "5x5",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "regular": 8300,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F2-101",
+            "F2-102"
+          ],
+          "available": [
+            "F2-101",
+            "F2-102"
+          ]
+        },
+        {
+          "id": "type-5x10-indoor",
+          "size": "5x10",
+          "floor": 2,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "regular": 7800,
+          "intro": true,
+          "revision": 1,
+          "units": [
+            "F2-201",
+            "F2-202"
+          ],
+          "available": [
+            "F2-201",
+            "F2-202"
+          ]
+        },
+        {
+          "id": "type-10x10-driveup",
+          "size": "10x10",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "regular": 12800,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F2-301",
+            "F2-302"
+          ],
+          "available": [
+            "F2-301",
+            "F2-302"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facility-03",
+      "name": "Hill Station",
+      "city": "Hillview",
+      "postal": "80201",
+      "zone": "America/Denver",
+      "opens": 6,
+      "closes": 21,
+      "access_revision": 1,
+      "restriction": null,
+      "types": [
+        {
+          "id": "type-5x5-indoor",
+          "size": "5x5",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "regular": 9200,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F3-101",
+            "F3-102"
+          ],
+          "available": [
+            "F3-101",
+            "F3-102"
+          ]
+        },
+        {
+          "id": "type-5x10-indoor",
+          "size": "5x10",
+          "floor": 2,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "regular": 8700,
+          "intro": true,
+          "revision": 1,
+          "units": [
+            "F3-201",
+            "F3-202"
+          ],
+          "available": [
+            "F3-201",
+            "F3-202"
+          ]
+        },
+        {
+          "id": "type-10x10-driveup",
+          "size": "10x10",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "regular": 13700,
+          "intro": false,
+          "revision": 1,
+          "units": [
+            "F3-301",
+            "F3-302"
+          ],
+          "available": [
+            "F3-301",
+            "F3-302"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequence": 1,
+  "reservations": [],
+  "rentals": [],
+  "ledger": [],
+  "payments": [],
+  "reports": [],
+  "changes": [],
+  "events": []
+}

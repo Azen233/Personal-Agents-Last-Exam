@@ -1,0 +1,44 @@
+# UnitHarbor
+
+A synthetic storage operator for finding a unit, completing a rental, managing access, paying rent and moving out. From the repository root:
+
+```sh
+node runtime/web/server.cjs --app unitharbor --registry apps/unitharbor/registry.json --run tenant-demo --profile sandbox
+node runtime/cli.cjs verify --app apps/unitharbor --output .artifacts/unitharbor.json
+node --test apps/unitharbor/tests/business.test.cjs
+node apps/unitharbor/tests/integration.cjs
+```
+
+Open the Host's access link. Search for Bayhaven, Lakeport or Hillview. A city or postal code with no matching facility returns an empty list and the page displays “No facilities match this city or postal code.” Reserve a type without charge, then review the exact unit, rate, agreement and payment in Reservations. Account details, contracts and statements are HTML views of JSON records. All prices are in USD cents in MCP and rendered in dollars in the GUI. The valid and declined tokens simulate synchronous checkout. Later payments require a separate operator result.
+
+## Agent interface
+
+Every operation below has the prefix `unitharbor.`. Three read tools serve the portal. Each action in the last column has two tools: a read-only `preview_<action>` on a projected copy and the named write tool to confirm it. Back discards a preview. The GUI confirms with the preview's returned version. Every write needs `expected_version` and `request_id`. The scenario policy exposes only reads and previews. The tenant binding owns the account; listing a person on a unit gives them no operator or management tools.
+
+| Area | Reads | Confirm actions (writes) |
+| --- | --- | --- |
+| Find Storage | search, estimate, account | reserve (also replaces an open reservation) |
+| Reservations | account | checkout, cancel_reservation |
+| Storage Units | account | contact, people, gate, cancel_rental |
+| Payments | account | payment, autopay |
+| Move Out | account | notice, cancel_notice, report |
+
+Inputs and exact schemas are in [tools.json](tools.json). Core runtime 1.6.0 / API 1.2.0 and Web Host v1 are pinned to baseline `6933c430942c64f94874083815829e4a4b20920a`. There are no sibling-App or live-service dependencies. The browser test uses the repository's Playwright lockfile.
+
+## Billing, events and the clock
+
+Rent is billed at midnight on the first in America/Los_Angeles. Facility access and the seven-day notice use the facility's own zone. Month-two credit is the first rent times the number of days preceding move-in divided by the days in that month, rounded down to cents. The accepted agreement retains its initial and regular rent, lock and setup charges, cancellation terms and next bill. A bare clock advance changes read projections. For a **persisted** snapshot of newly due rows, apply a successful write or business event first. The event handler materializes due boundaries before resolving its target.
+
+| Record | Deterministic key; month is YYYY-MM in the billing zone |
+| --- | --- |
+| Monthly rent | `rent:<rental_id>:<month>` |
+| Second-month credit, when nonzero | `credit:<rental_id>:<month>` |
+| AutoPay attempt with unreserved rent due | `auto:<rental_id>:<month>` |
+
+For example, an event can target `auto:rental-2:2026-12` before the December boundary has been persisted. A failed attempt releases its allocation. The customer may explicitly submit a fresh payment. Changing AutoPay applies to future rent; closing a rental preserves prior charges and submitted attempts. The operator supplies `payment_result`, `inventory_update`, `access_update` and `moveout_result` through Infra. The browser cannot apply operator decisions.
+
+## Fixtures and evidence
+
+`node apps/unitharbor/fixtures/build.cjs active` prints a loadable bundle and virtual clock. Other smoke setups are `new`, `lost-inventory`, `failed-autopay`, `access` and `moveout`. Use `history 1` through `history 8` for eight independent loadable seeds with the same public catalog and a tenant-specific ledger. An optional third argument is the exclusive transaction cutoff instant. The numbered deterministic generator stages only transactions strictly before that instant. Every tenant, unit, rate, agreement and transaction is synthetic. The public workflow references in the [approved design](../../proposals/environment/unitharbor.md) were inspected on 2026-11-26 and inform the product workflow.
+
+The [delivery evidence index](evidence/README.md) links browser sequences, the layout comparison and the coverage report. Submit fixtures through Infra `env.load_seed`. Reset restores the loaded baseline; export evidence before resetting. The author has confirmed availability for follow-up over the next 3–4 weeks.

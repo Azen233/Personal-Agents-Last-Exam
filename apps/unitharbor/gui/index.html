@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UnitHarbor · Storage</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong class="wordmark">UnitHarbor</strong>
+      <nav aria-label="Customer portal"></nav>
+    </header>
+    <main>
+      <p id="identity"></p>
+      <h1></h1>
+      <p role="status" aria-live="polite" id="message"></p>
+      <section id="content"></section>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Review changes</h2>
+      <section id="preview"></section>
+      <form method="dialog">
+        <button>Back</button><button type="button" id="confirm" class="primary">Confirm</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "unitharbor.payment_result"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "payment_attempt_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "outcome": {
+              "enum": [
+                "posted",
+                "failed"
+              ]
+            },
+            "provider_reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "required": [
+            "payment_attempt_id",
+            "outcome",
+            "provider_reference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "unitharbor.moveout_result"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "rental_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "completion_report_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "outcome": {
+              "enum": [
+                "completed",
+                "not_complete"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "required": [
+            "rental_id",
+            "completion_report_id",
+            "outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "unitharbor.inventory_update"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "facility_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "unit_type_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "new_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "available_unit_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            }
+          },
+          "required": [
+            "facility_id",
+            "unit_type_id",
+            "expected_revision",
+            "new_revision",
+            "available_unit_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "unitharbor.access_update"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "facility_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "new_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "restriction": {
+              "type": "object",
+              "properties": {
+                "starts_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "ends_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "required": [
+                "starts_at",
+                "ends_at",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "facility_id",
+            "expected_revision",
+            "new_revision",
+            "restriction"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

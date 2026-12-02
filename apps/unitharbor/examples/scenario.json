@@ -1,0 +1,12 @@
+{
+  "event_id": "inventory-001",
+  "at": "2026-11-28T09:00:00Z",
+  "operation": "unitharbor.inventory_update",
+  "payload": {
+    "facility_id": "facility-02",
+    "unit_type_id": "type-5x10-indoor",
+    "expected_revision": 1,
+    "new_revision": 2,
+    "available_unit_ids": []
+  }
+}

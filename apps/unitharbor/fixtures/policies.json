@@ -1,0 +1,54 @@
+{
+  "scenario": {
+    "allow": [
+      "unitharbor.account",
+      "unitharbor.search",
+      "unitharbor.estimate",
+      "unitharbor.preview_reserve",
+      "unitharbor.preview_cancel_reservation",
+      "unitharbor.preview_checkout",
+      "unitharbor.preview_cancel_rental",
+      "unitharbor.preview_contact",
+      "unitharbor.preview_people",
+      "unitharbor.preview_gate",
+      "unitharbor.preview_payment",
+      "unitharbor.preview_autopay",
+      "unitharbor.preview_notice",
+      "unitharbor.preview_cancel_notice",
+      "unitharbor.preview_report"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "unitharbor.account",
+      "unitharbor.search",
+      "unitharbor.estimate",
+      "unitharbor.preview_reserve",
+      "unitharbor.reserve",
+      "unitharbor.preview_cancel_reservation",
+      "unitharbor.cancel_reservation",
+      "unitharbor.preview_checkout",
+      "unitharbor.checkout",
+      "unitharbor.preview_cancel_rental",
+      "unitharbor.cancel_rental",
+      "unitharbor.preview_contact",
+      "unitharbor.contact",
+      "unitharbor.preview_people",
+      "unitharbor.people",
+      "unitharbor.preview_gate",
+      "unitharbor.gate",
+      "unitharbor.preview_payment",
+      "unitharbor.payment",
+      "unitharbor.preview_autopay",
+      "unitharbor.autopay",
+      "unitharbor.preview_notice",
+      "unitharbor.notice",
+      "unitharbor.preview_cancel_notice",
+      "unitharbor.cancel_notice",
+      "unitharbor.preview_report",
+      "unitharbor.report"
+    ],
+    "constraints": {}
+  }
+}

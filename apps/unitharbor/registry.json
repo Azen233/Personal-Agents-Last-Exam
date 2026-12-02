@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_time": "2026-11-27T12:00:00Z",
+  "apps": [
+    {
+      "app_id": "unitharbor",
+      "version": "1.0.0",
+      "path": "."
+    }
+  ]
+}
