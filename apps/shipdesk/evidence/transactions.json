@@ -1,0 +1,1 @@
+{"passed":true,"checks":["concurrent quote purchase","exact retry","changed request payload rejected","second request cannot double-charge","corrupt seed rolls back","same-run previous account PDF denied"]}

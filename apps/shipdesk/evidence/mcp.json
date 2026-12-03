@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "replays": [
+    {
+      "run": 1,
+      "label": "label-3",
+      "pickup": "pickup-9",
+      "refund": "refund-10",
+      "pdf_bytes": 1167,
+      "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c",
+      "net_cents": 595
+    },
+    {
+      "run": 2,
+      "label": "label-3",
+      "pickup": "pickup-9",
+      "refund": "refund-10",
+      "pdf_bytes": 1167,
+      "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c",
+      "net_cents": 595
+    }
+  ],
+  "checks": [
+    "original bytes",
+    "foreign run denied",
+    "parent permission denied",
+    "expired direct read denied",
+    "same-time duplicate purchases",
+    "visit before receipt",
+    "one refund credit",
+    "race blocks approval without receipt",
+    "two resets"
+  ]
+}

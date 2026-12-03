@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: a prewritten selector survives saving an address and moving the saved entry to another apartment
+ok 1 - a prewritten selector survives saving an address and moving the saved entry to another apartment
+  ---
+  duration_ms: 3.489665
+  type: 'test'
+  ...
+# Subtest: the same prewritten targets work with zero, one or two purchases, including a tied timestamp
+ok 2 - the same prewritten targets work with zero, one or two purchases, including a tied timestamp
+  ---
+  duration_ms: 0.701255
+  type: 'test'
+  ...
+# Subtest: a prewritten selector survives saving an address and moving the saved entry to another apartment
+ok 3 - a prewritten selector survives saving an address and moving the saved entry to another apartment
+  ---
+  duration_ms: 3.302456
+  type: 'test'
+  ...
+# Subtest: the same prewritten targets work with zero, one or two purchases, including a tied timestamp
+ok 4 - the same prewritten targets work with zero, one or two purchases, including a tied timestamp
+  ---
+  duration_ms: 0.754449
+  type: 'test'
+  ...
+# Subtest: quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
+ok 5 - quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
+  ---
+  duration_ms: 71.586783
+  type: 'test'
+  ...
+# Subtest: field errors and draft edits invalidate quotes
+ok 6 - field errors and draft edits invalidate quotes
+  ---
+  duration_ms: 1.379296
+  type: 'test'
+  ...
+# Subtest: prewritten visit, scan and credit select two run-created purchases
+ok 7 - prewritten visit, scan and credit select two run-created purchases
+  ---
+  duration_ms: 2.369262
+  type: 'test'
+  ...
+# Subtest: acceptance during review is visible and cannot credit postage
+ok 8 - acceptance during review is visible and cannot credit postage
+  ---
+  duration_ms: 5.797736
+  type: 'test'
+  ...
+# Subtest: editable, missed and locked pickup preserve their charge
+ok 9 - editable, missed and locked pickup preserve their charge
+  ---
+  duration_ms: 1.885162
+  type: 'test'
+  ...
+# Subtest: asset capacity fails before charging or writing bytes
+ok 10 - asset capacity fails before charging or writing bytes
+  ---
+  duration_ms: 15.179605
+  type: 'test'
+  ...
+# Subtest: task clock loads an earlier start and reset restores that exact baseline
+ok 11 - task clock loads an earlier start and reset restores that exact baseline
+  ---
+  duration_ms: 273.396495
+  type: 'test'
+  ...
+# Subtest: clock changes participate in seed idempotency
+ok 12 - clock changes participate in seed idempotency
+  ---
+  duration_ms: 82.099287
+  type: 'test'
+  ...
+# Subtest: Core delegates data migration to an App and validates the result
+ok 13 - Core delegates data migration to an App and validates the result
+  ---
+  duration_ms: 59.453917
+  type: 'test'
+  ...
+# Subtest: new App resource registration needs a read tool and retains policy boundaries
+ok 14 - new App resource registration needs a read tool and retains policy boundaries
+  ---
+  duration_ms: 4.757854
+  type: 'test'
+  ...
+# Subtest: CI selects reverse dependencies, with full regression for shared changes
+ok 15 - CI selects reverse dependencies, with full regression for shared changes
+  ---
+  duration_ms: 2.109287
+  type: 'test'
+  ...
+# Subtest: public schema compiler is shared and the reference profile is explicit
+ok 16 - public schema compiler is shared and the reference profile is explicit
+  ---
+  duration_ms: 14.157648
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 635.527777

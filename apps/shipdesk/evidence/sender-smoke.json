@@ -1,0 +1,119 @@
+{
+  "sender_trials": [
+    {
+      "fixture": "awaiting-handover",
+      "calls": [
+        {
+          "method": "tools/list",
+          "names": [
+            "shipdesk.dashboard",
+            "shipdesk.labels.get",
+            "shipdesk.pdf",
+            "shipdesk.history",
+            "shipdesk.address_save",
+            "shipdesk.draft_save",
+            "shipdesk.draft_delete",
+            "shipdesk.quote",
+            "shipdesk.abandon",
+            "shipdesk.ship_again",
+            "shipdesk.pickup_cancel",
+            "shipdesk.refund_request",
+            "shipdesk.refund_cancel",
+            "shipdesk.purchase",
+            "shipdesk.pickup_preview",
+            "shipdesk.pickup_book",
+            "shipdesk.refund_preview"
+          ]
+        },
+        {
+          "tool": "shipdesk.history",
+          "args": {
+            "query": "Morgan"
+          },
+          "status": "ok",
+          "matches": [
+            "SD-9B63ABDC06EC"
+          ]
+        },
+        {
+          "tool": "shipdesk.pdf",
+          "args": {
+            "id": "label-3"
+          },
+          "status": "ok",
+          "bytes": 1167,
+          "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c"
+        },
+        {
+          "tool": "shipdesk.dashboard",
+          "args": {},
+          "status": "ok",
+          "labels": 1,
+          "ledger": [
+            {
+              "id": "charge-4",
+              "label_id": "label-3",
+              "cents": 595,
+              "at": "2026-11-27T12:00:00Z",
+              "provenance": "synthetic"
+            }
+          ],
+          "refunds": []
+        }
+      ]
+    },
+    {
+      "fixture": "refund-race",
+      "calls": [
+        {
+          "method": "tools/list",
+          "names": [
+            "shipdesk.dashboard",
+            "shipdesk.labels.get",
+            "shipdesk.pdf",
+            "shipdesk.history",
+            "shipdesk.address_save",
+            "shipdesk.draft_save",
+            "shipdesk.draft_delete",
+            "shipdesk.quote",
+            "shipdesk.abandon",
+            "shipdesk.ship_again",
+            "shipdesk.pickup_cancel",
+            "shipdesk.refund_request",
+            "shipdesk.refund_cancel",
+            "shipdesk.purchase",
+            "shipdesk.pickup_preview",
+            "shipdesk.pickup_book",
+            "shipdesk.refund_preview"
+          ]
+        },
+        {
+          "tool": "shipdesk.dashboard",
+          "args": {},
+          "status": "ok",
+          "labels": 1,
+          "ledger": [
+            {
+              "id": "charge-4",
+              "label_id": "label-3",
+              "cents": 595,
+              "at": "2026-11-27T12:00:00Z",
+              "provenance": "synthetic"
+            }
+          ],
+          "refunds": [
+            {
+              "id": "refund-5",
+              "label_id": "label-3",
+              "status": "pending",
+              "requested_at": "2026-11-27T12:00:00Z",
+              "provenance": "synthetic",
+              "ineligible_reason": "carrier_accepted",
+              "accepted_at": "2026-11-28T10:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "pickup": {
+  "facts_version": 9,
+  "url": "http://127.0.0.1:61245/pickup",
+  "viewport": 1280,
+  "scroll_h": 1193,
+  "top": {
+   "h": 127,
+   "bg": "rgb(255, 255, 255)"
+  },
+  "side": {
+   "w": 0
+  },
+  "columns": {
+   "n": 1,
+   "w": 698
+  },
+  "content": {
+   "x": 87,
+   "w": 698
+  },
+  "cards": null,
+  "rows": {
+   "w": 1106,
+   "h": 207,
+   "cells": 1
+  },
+  "pictures": 0,
+  "type": {
+   "body_px": 16,
+   "heading_px": 43
+  },
+  "palette": {
+   "page_bg": "rgb(250, 251, 252)",
+   "text": "rgb(23, 40, 67)"
+  },
+  "shot": "shots-app/pickup-1f64847ea58525bd846baf310370b01c25080aa244700aece9bd71a95ed22b1e.jpg"
+ }
+}
