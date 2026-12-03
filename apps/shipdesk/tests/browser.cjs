@@ -71,11 +71,26 @@ async function main() {
       await s.event('carrier_scan', { label_id: label.id, status: 'accepted', facility_id: 'depot' })
     );
     await click('Refresh');
-    assert.ok((await page.locator('#content').innerText()).includes('carrier_accepted'));
+    const refundState = async () => (await s.read('dashboard')).details.refunds.find(row => row.id === r.id);
+    const accepted = await refundState();
+    assert.equal(accepted.status, 'pending');
+    assert.equal(accepted.ineligible_reason, 'carrier_accepted');
+    assert.ok(Number.isFinite(Date.parse(accepted.accepted_at)));
+    const afterScan = await page.locator('#content').innerText();
+    for (const value of [r.id + ' · pending', accepted.ineligible_reason, accepted.accepted_at]) {
+      assert.ok(afterScan.includes(value), value);
+    }
+    const beforeApproval = (await s.snap()).snapshot;
     assert.equal(
       (await s.event('refund_result', { refund_request_id: r.id, outcome: 'approved' })).status,
       'label_already_accepted'
     );
+    await click('Refresh');
+    assert.equal(await page.locator('#content').innerText(), afterScan);
+    assert.deepEqual(await refundState(), accepted);
+    const afterApproval = (await s.snap()).snapshot;
+    assert.deepEqual(afterApproval.receipts, beforeApproval.receipts);
+    assert.deepEqual(afterApproval.data, beforeApproval.data);
     s.success(
       await s.event('refund_result', {
         refund_request_id: r.id,
@@ -85,7 +100,13 @@ async function main() {
     );
     await click('Refresh');
     await shot('05-refund');
-    assert.ok((await page.locator('#content').innerText()).includes('denied'));
+    const finalRefund = await refundState();
+    assert.equal(finalRefund.status, 'denied');
+    assert.equal(finalRefund.credit_cents, 0);
+    const afterDenial = await page.locator('#content').innerText();
+    assert.ok(afterDenial.includes(r.id + ' · denied'));
+    assert.ok(afterDenial.includes('credit $0.00'));
+    assert.deepEqual((await s.snap()).snapshot.data.ledger, beforeApproval.data.ledger);
     assert.deepEqual(errors, []);
     console.log(
       JSON.stringify({

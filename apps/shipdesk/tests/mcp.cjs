@@ -27,17 +27,24 @@ async function main() {
       assert.equal(original.base64, pdf.blob);
       const pick = s.success(await s.write('pickup_book', { label_ids: [first.id] }));
       const refund = s.success(await s.write('refund_request', { id: second.id }));
+      // The task was written for Apt 4. Moving the saved entry after purchase
+      // must not retarget either the scan or the refund to Apt 5.
+      s.success(await s.write('address_save', {
+        saved_address_id: 'saved-family', catalog_address_id: 'addr-apt5'
+      }));
       const before = (await s.snap()).snapshot;
       for (const [key, code] of [
         [route, 'ambiguous_target'],
-        [{ ...route, destination_address_id: 'addr-office' }, 'target_not_found']
+        [{ ...route, destination_address_id: 'addr-apt5' }, 'target_not_found']
       ]) {
         assert.equal(
           (await s.event('carrier_scan', { ...key, status: 'accepted', facility_id: 'depot' })).status,
           code
         );
+        const failed = (await s.snap()).snapshot;
+        assert.deepEqual(failed.data, before.data);
+        assert.deepEqual(failed.receipts, before.receipts);
       }
-      assert.deepEqual((await s.snap()).snapshot.data, before.data);
       s.success(
         await s.event(
           'pickup_result',
@@ -45,7 +52,9 @@ async function main() {
           '2026-11-28T09:00:00Z'
         )
       );
-      assert.equal((await s.read('labels.get', { id: first.id })).details.status, 'awaiting_handover');
+      const visited = (await s.read('dashboard')).details;
+      assert.equal(visited.pickups.find(p => p.id === pick.id).status, 'completed');
+      assert.deepEqual(visited.labels.map(l => l.status), ['awaiting_handover', 'awaiting_handover']);
       s.success(
         await s.event('carrier_scan', {
           ...route,
@@ -54,14 +63,23 @@ async function main() {
           facility_id: 'depot'
         })
       );
+      const scanned = (await s.read('dashboard')).details;
+      assert.equal(scanned.labels.find(l => l.id === first.id).status, 'accepted');
+      assert.equal(scanned.labels.find(l => l.id === second.id).status, 'awaiting_handover');
       const decision = { ...route, select: 'latest', outcome: 'approved', provider_reference: 'ref-001' };
       s.success(await s.event('refund_result', decision));
       s.success(await s.event('refund_result', decision));
       const result = (await s.snap()).snapshot.data;
       assert.equal(result.ledger.length, 3);
       assert.equal(result.ledger[2].cents, -second.cents);
+      assert.equal(result.ledger[2].label_id, second.id);
+      assert.equal(result.refunds.find(r => r.id === refund.id).status, 'approved');
       if (pass === 0) baseline = result;
-      else assert.deepEqual(result.labels, baseline.labels);
+      else {
+        for (const records of ['labels', 'pickups', 'refunds', 'ledger']) {
+          assert.deepEqual(result[records], baseline[records]);
+        }
+      }
       evidence.push({
         run: pass + 1,
         label: first.id,
