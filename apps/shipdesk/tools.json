@@ -7,7 +7,23 @@
     "resource_target": "current account",
     "inputSchema": {
       "type": "object",
-      "properties": {},
+      "properties": {
+        "view": {
+          "type": "string",
+          "enum": [
+            "prepare",
+            "buy",
+            "history",
+            "pickup",
+            "refunds"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
       "required": [],
       "additionalProperties": false
     },
@@ -184,6 +200,16 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 240
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
         }
       },
       "required": [],
@@ -270,6 +296,9 @@
             "revision"
           ],
           "additionalProperties": false
+        },
+        "remove": {
+          "type": "boolean"
         }
       },
       "required": [

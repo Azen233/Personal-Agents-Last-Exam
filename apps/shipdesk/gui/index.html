@@ -3,22 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ShipDesk · Sender portal</title>
-    <link rel="stylesheet" href="/shared/style.css" />
+    <title>ShipDesk | Shipping services</title>
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar">
-        <div class="brand"><h1>ShipDesk</h1></div>
+      <header>
+        <div class="mast">
+          <strong class="wordmark"><i aria-hidden="true">↗</i> ShipDesk</strong
+          ><span>Domestic shipping</span>
+        </div>
         <nav aria-label="Sender tools"></nav>
-      </aside>
-      <main class="app-main">
-        <header class="toolbar">
-          <h2 id="heading">Parcel desk</h2>
+      </header>
+      <main>
+        <div class="headline">
+          <h1 id="heading">Prepare shipment</h1>
           <button id="refresh">Refresh</button>
-        </header>
-        <p role="status" id="status"></p>
-        <section class="detail"><article id="content" class="fields"></article></section>
+        </div>
+        <p id="status" role="status"></p>
+        <article id="content"></article>
+        <aside id="notices"></aside>
       </main>
     </div>
     <script type="module" src="/app.js"></script>

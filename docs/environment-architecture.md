@@ -37,6 +37,9 @@ An optional `plugin.migrateState(raw, target)` performs App-owned data migration
 
 ## Registering resource access
 
+An App can set an optional UTC timestamp `available_until` on a parent asset reference. The runtime allows that reference through the deadline using virtual time and denies it after expiry or if the timestamp is invalid.
+
+
 Apps describe parent-object relationships through `assetReferences`. To enable access for a new object type, include a proposed registration at `runtime/registrations/<app-id>.json`:
 
 ```json

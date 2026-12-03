@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "shipdesk-minimal",
   "version": "1.0.0",
-  "description": "Synthetic sender before the first purchase.",
+  "description": "The minimal smoke seed starts empty. fixtures/build.cjs history generates six independent sender accounts spanning 2025–2026. The sender, UTC cutoff and deterministic monthly and parcel choices determine the loaded records. Each generated bundle reports its own record and asset counts.",
   "record_source_ids": [
     "authored"
   ],

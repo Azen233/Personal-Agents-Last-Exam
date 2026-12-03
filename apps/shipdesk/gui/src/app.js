@@ -1,23 +1,49 @@
 import { el, download } from '/shared/client.js';
-const pages = ['Prepare shipment', 'Buy postage', 'Shipping history', 'Package pickup', 'Postage refunds'];
+const pages = {
+  prepare: ['/', 'Prepare shipment'],
+  buy: ['/postage', 'Buy postage'],
+  history: ['/history', 'Shipping history'],
+  pickup: ['/pickup', 'Package pickup'],
+  refunds: ['/refunds', 'Postage refunds']
+};
+const view = Object.keys(pages).find((k) => pages[k][0] === location.pathname) || 'prepare';
 const main = document.querySelector('#content'),
-  status = document.querySelector('#status'),
-  shell = document.querySelector('.app-shell');
-let page = pages[0],
-  state,
+  shell = document.querySelector('.app-shell'),
+  status = document.querySelector('#status');
+const params = new URLSearchParams(location.search);
+let state,
   version,
   csrf,
   allowed,
-  editing,
-  quoteId,
+  retry,
   pickupId,
-  search = '',
-  retry;
+  offset = Math.max(0, Number(params.get('offset')) || 0);
 const money = (c) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(c / 100);
-const address = (a) => [a.name, a.street, a.unit, a.city, a.postal].filter(Boolean).join(', ');
-function note(text) {
-  main.append(el('p', {}, text));
-}
+const readable = (s) =>
+  (s || '')
+    .replace(/^shipdesk\./, '')
+    .replaceAll('_', ' ')
+    .replace(/^./, (c) => c.toUpperCase());
+const date = (s, time = false) =>
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    ...(time ? { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' } : {})
+  }).format(new Date(s));
+const addr = (a) => [a.name, a.street, a.unit, a.city, a.postal].filter(Boolean).join(', ');
+const lookup = (ref) =>
+  state.catalog.find(
+    (a) =>
+      a.id ===
+      (ref.catalog_address_id ||
+        state.saved_addresses.find((s) => s.saved_address_id === ref.saved_address_id)?.catalog_address_id)
+  );
+const href = (target, args = {}) =>
+  pages[target][0] + (Object.keys(args).length ? '?' + new URLSearchParams(args) : '');
+const go = (target, args) => location.assign(href(target, args));
+const link = (name, target, args) => el('a', { href: href(target, args) }, name);
 async function request(path, body) {
   const r = await fetch(
     path,
@@ -40,7 +66,8 @@ async function call(name, args = {}, write = false) {
     args = { ...args, expected_version: version, request_id: retry.id };
   }
   const result = await request('/api/call', { name: 'shipdesk.' + name, arguments: args });
-  if (!['ok', 'committed'].includes(result.status)) throw Error(result.message || result.status);
+  if (!['ok', 'committed'].includes(result.status))
+    throw Object.assign(Error(result.message || result.status), { code: result.status });
   if (write) retry = null;
   version = result.version;
   return result.details;
@@ -59,349 +86,637 @@ async function run(action) {
     shell.setAttribute('aria-busy', 'false');
   }
 }
-const button = (text, action) => el('button', { type: 'button', onclick: () => run(action) }, text);
-function action(text, tool, fn) {
-  if (allowed.includes('shipdesk.' + tool)) main.append(button(text, fn));
-}
-function field(label, input) {
-  main.append(el('label', {}, label, ' ', input));
-  input.setAttribute('aria-label', label);
-  return input;
-}
-function input(label, type, value) {
-  return field(label, el('input', { type, value }));
-}
-function select(label, options, value) {
-  const s = field(label, el('select', {}, ...options.map(([v, t]) => el('option', { value: v }, t))));
-  if (value) s.value = value;
-  return s;
-}
-function title(s) {
-  main.append(el('h3', {}, s));
-}
-async function show(msg = '') {
-  state = await call('dashboard');
-  document.querySelector('#heading').textContent = page;
-  main.replaceChildren();
-  for (const link of document.querySelectorAll('nav button'))
-    link.setAttribute('aria-current', link.textContent === page ? 'page' : 'false');
-  if (page === pages[0]) prepare();
-  if (page === pages[1]) buy();
-  if (page === pages[2]) await historyView();
-  if (page === pages[3]) pickups();
-  if (page === pages[4]) refunds();
-  status.textContent = msg;
-}
-function prepare() {
-  const draft = state.drafts.find((d) => d.id === editing),
-    p = draft?.parcel || {};
-  title(draft ? 'Edit ' + draft.id : 'Prepare a parcel');
-  const choices = [
-    ...state.catalog.map((a) => [a.id, address(a)]),
-    ...state.saved_addresses.map((s) => [s.saved_address_id, 'Saved · ' + s.saved_address_id])
-  ];
-  const from = select(
-    'From',
-    choices,
-    p.origin?.catalog_address_id || p.origin?.saved_address_id || 'addr-home'
+
+const btn = (name, fn, secondary = false) =>
+  el('button', { type: 'button', class: secondary ? 'secondary' : '', onclick: () => run(fn) }, name);
+const can = (tool) => allowed.includes('shipdesk.' + tool);
+const writeButton = (name, tool, fn) => (can(tool) ? btn(name, fn) : null);
+const text = (s) => el('p', {}, s);
+const panel = (heading, ...nodes) => el('section', { class: 'panel' }, el('h2', {}, heading), ...nodes);
+const group = (...nodes) => el('div', { class: 'buttons' }, ...nodes);
+const field = (name, node) => el('label', {}, name, node);
+const select = (pairs, value) => {
+  const node = el('select', {}, ...pairs.map(([key, name]) => el('option', { value: key }, name)));
+  if (value) node.value = value;
+  return node;
+};
+function paginate(total) {
+  if (total <= 8) return;
+  const jump = (n) => go(view, { ...Object.fromEntries(params), offset: n });
+  main.append(
+    group(
+      offset > 0 ? btn('Previous page', () => jump(Math.max(0, offset - 8)), true) : null,
+      el('span', {}, offset + 1 + '–' + Math.min(offset + 8, total) + ' of ' + total),
+      offset + 8 < total ? btn('Next page', () => jump(offset + 8), true) : null
+    )
   );
+}
+function draftForm() {
+  const draft = state.drafts.find((d) => d.id === params.get('edit')),
+    p = draft?.parcel || {};
+  const options = [
+    ...state.catalog.map((a) => [a.id, addr(a)]),
+    ...state.saved_addresses.map((s) => [s.saved_address_id, 'Address book · ' + addr(lookup(s))])
+  ];
+  const from = select(options, p.origin?.catalog_address_id || p.origin?.saved_address_id || 'addr-home');
   const to = select(
-    'To',
-    choices,
+    options,
     p.destination?.catalog_address_id || p.destination?.saved_address_id || 'addr-family'
   );
-  const date = input(
-    'Ship date',
-    'date',
-    p.ship_date || new Date(Date.parse(state.now) + 86400000).toISOString().slice(0, 10)
-  );
+  const ref = (id) =>
+    state.catalog.some((a) => a.id === id) ? { catalog_address_id: id } : { saved_address_id: id };
+  const confirmed = el('input', { type: 'checkbox' });
+  confirmed.checked = !!p.normalization_accepted;
+  function addressBlock(name, node) {
+    const normalized = el('address', {}, addr(lookup(ref(node.value))));
+    node.onchange = () => {
+      confirmed.checked = false;
+      normalized.textContent = addr(lookup(ref(node.value)));
+    };
+    return el('div', {}, field(name, node), normalized);
+  }
+  const shipDate = el('input', {
+    type: 'date',
+    required: true,
+    value: p.ship_date || new Date(Date.parse(state.now) + 86400000).toISOString().slice(0, 10)
+  });
   const kind = select(
-    'Packaging',
-    ['box', 'envelope', 'tube'].map((x) => [x, x]),
+    ['box', 'envelope', 'tube'].map((k) => [k, readable(k)]),
     p.package_type
   );
-  const fields = [
-    ['Weight (g)', 'weight_g', 500],
-    ['Length (cm)', 'length_cm', 20],
-    ['Width (cm)', 'width_cm', 15],
-    ['Height (cm)', 'height_cm', 10]
-  ].map(([label, key, v]) => [key, input(label, 'number', p[key] ?? v)]);
-  const accepted = field('I confirm the complete postal addresses', el('input', { type: 'checkbox' }));
-  accepted.checked = !!p.normalization_accepted;
-  const ref = (v) =>
-    state.catalog.some((a) => a.id === v) ? { catalog_address_id: v } : { saved_address_id: v };
-  action('Save draft', 'draft_save', async () => {
+  const picture = el('img', {
+    class: 'parcel-icon',
+    src: '/images/' + kind.value + '.png',
+    alt: kind.value + ' packaging'
+  });
+  kind.onchange = () => {
+    picture.src = '/images/' + kind.value + '.png';
+    picture.alt = kind.value + ' packaging';
+  };
+  const sizes = [
+    ['weight_g', 'Weight (g)', 500, 30000],
+    ['length_cm', 'Length (cm)', 20, 100],
+    ['width_cm', 'Width (cm)', 15, 100],
+    ['height_cm', 'Height (cm)', 10, 100]
+  ];
+  const numbers = sizes.map(([key, , val, max]) =>
+    el('input', { type: 'number', required: true, min: 1, max, value: p[key] ?? val })
+  );
+  const issue = params.get('issue');
+  const problem = {
+    missing_apartment: [
+      lookup(ref(from.value)).requires_unit && !lookup(ref(from.value)).unit ? from : to,
+      'Choose an address with an apartment number.'
+    ],
+    address_confirmation_required: [
+      confirmed,
+      'Check the normalized addresses and confirm them before comparing rates.'
+    ],
+    invalid_ship_date: [shipDate, 'Choose a date with an open handover window.'],
+    invalid_weight: [
+      numbers[0],
+      'Check the package weight and dimensions against the 30 kg billable limit.'
+    ],
+    invalid_dimensions: [numbers[1], 'Each package dimension must be between 1 and 100 cm.']
+  }[issue];
+  const save = async () => {
+    if (!shipDate.reportValidity()) return;
+    for (const node of numbers) {
+      if (!node.reportValidity()) return;
+    }
     const parcel = {
       origin: ref(from.value),
       destination: ref(to.value),
-      ship_date: date.value,
+      ship_date: shipDate.value,
       package_type: kind.value,
-      normalization_accepted: accepted.checked,
-      ...Object.fromEntries(fields.map(([k, v]) => [k, Number(v.value)]))
+      normalization_accepted: confirmed.checked,
+      ...Object.fromEntries(sizes.map(([key], i) => [key, Number(numbers[i].value)]))
     };
-    const d = await call('draft_save', { ...(draft ? { id: draft.id } : {}), parcel }, true);
-    editing = d.id;
-    await show('Saved ' + d.id);
-  });
-  title('Drafts');
-  for (const d of state.drafts) {
-    note(d.id + ' · ' + d.parcel.ship_date);
-    main.append(
-      button('Edit ' + d.id, async () => {
-        editing = d.id;
-        await show();
-      })
-    );
-    action('Compare rates for ' + d.id, 'quote', async () => {
-      quoteId = (await call('quote', { id: d.id }, true)).id;
-      page = pages[1];
-      await show();
-    });
-    action('Delete ' + d.id, 'draft_delete', async () => {
-      await call('draft_delete', { id: d.id }, true);
-      editing = null;
-      await show();
-    });
-  }
-  if (editing)
-    main.append(
-      button('New draft', async () => {
-        editing = null;
-        await show();
-      })
-    );
-  title('Address book');
-  const alias = input('Saved name', 'text', '');
-  const destination = select(
-    'Catalog address',
-    state.catalog.map((a) => [a.id, address(a)])
+    await call('draft_save', { ...(draft ? { id: draft.id } : {}), parcel }, true);
+    await show('Draft saved');
+  };
+  main.append(
+    panel(
+      '1. Sender and recipient',
+      el('div', { class: 'grid' }, addressBlock('From', from), addressBlock('To', to)),
+      field('I confirm the complete postal addresses', confirmed)
+    ),
+    panel(
+      '2. Package details',
+      el('div', { class: 'line' }, picture, field('Packaging', kind), field('Ship date', shipDate)),
+      el('div', { class: 'measures' }, ...sizes.map(([, name], i) => field(name, numbers[i]))),
+      group(
+        writeButton(draft ? 'Update draft' : 'Save draft', 'draft_save', save),
+        draft ? link('New draft', 'prepare') : null
+      )
+    )
   );
-  action('Save address', 'address_save', async () => {
-    await call(
-      'address_save',
-      { saved_address_id: alias.value, catalog_address_id: destination.value },
-      true
+  if (draft && problem) {
+    const [input, message] = problem;
+    input.setAttribute('aria-invalid', 'true');
+    input.parentNode.append(el('span', { class: 'error', role: 'alert' }, message));
+    input.focus();
+  }
+  const drafts = panel('3. Saved shipments');
+  if (!state.drafts.length) drafts.append(text('Save a parcel to compare postage.'));
+  for (const d of state.drafts) {
+    const error = el('span', { class: 'error', role: 'alert' });
+    const recipient = lookup(d.parcel.destination);
+    drafts.append(
+      el(
+        'div',
+        { class: 'line' },
+        el('strong', {}, recipient.name + ' · ' + date(d.parcel.ship_date)),
+        d.purchased ? el('small', {}, 'Postage already purchased') : null,
+        link('Edit draft', 'prepare', { edit: d.id, offset }),
+        writeButton('Compare rates', 'quote', async () => {
+          try {
+            const q = await call('quote', { id: d.id }, true);
+            go('buy', { quote: q.id });
+          } catch (e) {
+            if (
+              [
+                'missing_apartment',
+                'address_confirmation_required',
+                'invalid_ship_date',
+                'invalid_weight',
+                'invalid_dimensions'
+              ].includes(e.code)
+            ) {
+              go('prepare', { edit: d.id, offset, issue: e.code });
+            } else error.textContent = e.message;
+          }
+        }),
+        writeButton('Delete draft', 'draft_delete', async () => {
+          await call('draft_delete', { id: d.id }, true);
+          await show('Draft deleted');
+        }),
+        error
+      )
     );
-    await show('Address saved');
-  });
+  }
+  main.append(drafts);
+  paginate(state.total);
+  const book = el('details', {}, el('summary', {}, 'Address book'));
+  for (const s of state.saved_addresses)
+    book.append(
+      el(
+        'div',
+        { class: 'line' },
+        el('strong', {}, readable(s.saved_address_id.replace(/^saved-/, ''))),
+        addr(lookup(s)),
+        writeButton('Remove address', 'address_save', async () => {
+          await call('address_save', { ...s, remove: true }, true);
+          await show('Address removed');
+        })
+      )
+    );
+  const alias = el('input', { maxlength: 240 }),
+    entry = select(state.catalog.map((a) => [a.id, addr(a)]));
+  book.append(
+    field('Saved name', alias),
+    field('Catalog address', entry),
+    writeButton('Save address', 'address_save', async () => {
+      await call(
+        'address_save',
+        { saved_address_id: alias.value.trim(), catalog_address_id: entry.value },
+        true
+      );
+      await show('Address saved');
+    })
+  );
+  main.append(book);
 }
-function buy() {
-  const quotes = state.quotes.filter((q) => q.status === 'open');
-  if (!quotes.length) {
-    note('Compare rates from a shipment draft to review postage.');
+function postage() {
+  const quoteId = params.get('quote');
+  const q = quoteId ? state.quotes.find((q) => q.id === quoteId) : state.quotes.at(-1);
+  if (!q) {
+    main.append(
+      panel(
+        'Start with a shipment',
+        text('Save a draft and compare rates to get a 15-minute postage quote.'),
+        link('Prepare shipment', 'prepare')
+      )
+    );
     return;
   }
-  const q = quotes.find((q) => q.id === quoteId) || quotes.at(-1);
-  if (quotes.length > 1) {
+  if (state.quotes.length > 1) {
     const picker = select(
-      'Quote',
-      quotes.map((q) => [q.id, q.id]),
+      state.quotes.map((r) => [r.id, r.options[0].destination.name + ' · ' + date(r.created_at, true)]),
       q.id
     );
-    picker.onchange = () =>
-      run(async () => {
-        quoteId = picker.value;
-        await show();
-      });
+    picker.onchange = () => go('buy', { quote: picker.value });
+    main.append(field('Shipment quote', picker));
   }
-  title('Review postage');
-  note(address(q.options[0].origin) + ' → ' + address(q.options[0].destination));
-  const p = q.options[0].parcel;
-  note(
-    p.package_type + ' · ' + p.weight_g + ' g · ' + [p.length_cm, p.width_cm, p.height_cm].join(' × ') + ' cm'
+  const o = q.options.find((o) => o.service === params.get('service'));
+  if (!o) {
+    main.append(
+      panel(
+        'Choose a shipping service',
+        text(addr(q.options[0].origin) + ' → ' + addr(q.options[0].destination))
+      ),
+      el(
+        'div',
+        { class: 'rates' },
+        ...q.options.map((o) =>
+          el(
+            'section',
+            { class: 'card' },
+            el('img', { src: '/images/' + o.service + '.png', alt: '' }),
+            el('h2', {}, readable(o.service)),
+            el('strong', { class: 'price' }, money(o.cents)),
+            text('Estimated delivery ' + date(o.estimated_from) + ' – ' + date(o.estimated_to)),
+            link('Review ' + o.service, 'buy', { quote: q.id, service: o.service })
+          )
+        )
+      )
+    );
+  } else {
+    const p = o.parcel;
+    main.append(
+      panel(
+        'Review and confirm purchase',
+        el(
+          'div',
+          { class: 'grid' },
+          el('div', {}, el('h3', {}, 'Ship from'), text(addr(o.origin))),
+          el('div', {}, el('h3', {}, 'Ship to'), text(addr(o.destination)))
+        ),
+        text(
+          readable(o.service) +
+            ' · ' +
+            readable(p.package_type) +
+            ' · ' +
+            p.weight_g +
+            ' g · ' +
+            [p.length_cm, p.width_cm, p.height_cm].join(' × ') +
+            ' cm'
+        ),
+        text(
+          'Print and hand over by ' +
+            date(o.print_until, true) +
+            '. Unused postage is eligible for a refund request within 30 days, before carrier acceptance.'
+        ),
+        el('h2', {}, 'Total postage ' + money(o.cents)),
+        group(
+          writeButton('Confirm purchase', 'purchase', async () => {
+            const l = await call('purchase', { id: q.id, service: o.service }, true);
+            go('history', { label: l.id });
+          }),
+          link('Change service', 'buy', { quote: q.id })
+        )
+      )
+    );
+  }
+  main.append(
+    writeButton('Abandon quote', 'abandon', async () => {
+      await call('abandon', { id: q.id }, true);
+      go('prepare');
+    }) || ''
   );
-  note(
-    'Ship and print by ' +
-      q.options[0].handover_at +
-      '. Unused postage may be requested back within 30 days of purchase.'
+}
+function ticket(l) {
+  const bars = el('canvas', { width: 200, height: 36, 'aria-hidden': 'true' }),
+    pen = bars.getContext('2d');
+  Array.from(l.tracking_id.replace(/^SD-/, ''), (ch, i) =>
+    pen.fillRect(4 + i * 8, 3, 1 + ((parseInt(ch, 16) || 0) % 4), 28)
   );
-  for (const o of q.options) {
-    const row = el(
+  return el(
+    'div',
+    { class: 'shipping-label' },
+    el('header', {}, 'SHIPDESK  /  ' + readable(l.service)),
+    el('small', {}, 'SIMULATION · NOT VALID FOR POSTAGE'),
+    text('FROM  ' + addr(l.origin)),
+    el('strong', {}, 'SHIP TO  ' + addr(l.destination)),
+    bars,
+    l.tracking_id
+  );
+}
+async function historyView() {
+  const search = params.get('q') || '',
+    query = el('input', {
+      type: 'search',
+      'aria-label': 'Search shipping history',
+      value: search,
+      placeholder: 'Recipient, tracking number or date',
+      name: 'q'
+    });
+  main.append(
+    el(
+      'form',
+      { class: 'search', action: '/history', method: 'get' },
+      query,
+      el('button', { type: 'submit' }, 'Search')
+    )
+  );
+  const { labels, total } = await call('history', {
+    ...(search ? { query: search } : {}),
+    offset,
+    limit: 8
+  });
+  if (!labels.length) {
+    main.append(panel('No shipments found', link('Prepare a parcel', 'prepare')));
+    return;
+  }
+  const table = el(
+    'table',
+    {},
+    el(
+      'thead',
+      {},
+      el(
+        'tr',
+        {},
+        ...['Recipient', 'Ship date', 'Service', 'Postage', 'Status', ''].map((v) =>
+          el('th', { scope: 'col' }, v)
+        )
+      )
+    )
+  );
+  const body = el('tbody', {});
+  table.append(body);
+  for (const l of labels)
+    body.append(
+      el(
+        'tr',
+        {},
+        ...[
+          l.destination.name,
+          date(l.ship_date),
+          readable(l.service),
+          money(l.cents),
+          readable(l.status),
+          link('Details', 'history', { label: l.id, ...(search ? { q: search } : {}), offset })
+        ].map((v) => el('td', {}, v))
+      )
+    );
+  main.append(el('div', { class: 'panel table-scroll' }, table));
+  paginate(total);
+  const l = labels.find((l) => l.id === params.get('label')) || labels[0];
+  const detail = panel(
+    'Shipment details',
+    el(
       'div',
-      { class: 'metadata-line' },
-      el('strong', {}, o.service.toUpperCase()),
+      { class: 'grid' },
+      ticket(l),
       el(
         'div',
         {},
-        el('strong', {}, money(o.cents)),
-        el('small', {}, 'Estimated delivery ' + o.estimated_from + ' to ' + o.estimated_to)
+        el('h3', {}, readable(l.status)),
+        text('Purchased ' + date(l.purchased_at, true)),
+        text('Postage charged ' + money(l.cents)),
+        l.status === 'refunded' ? text('Postage credited ' + money(l.cents)) : null,
+        ...l.scans.map((s) => text(readable(s.status) + ' · ' + s.facility_id + ' · ' + date(s.at, true)))
+      )
+    )
+  );
+  const actions = group();
+  detail.append(actions);
+  if (Date.parse(state.now) <= Date.parse(l.print_until) && can('pdf')) {
+    const bytes = async () => {
+      const f = await call('pdf', { id: l.id });
+      return [f, Uint8Array.from(atob(f.base64), (c) => c.charCodeAt(0))];
+    };
+    actions.append(
+      btn('Download label', async () => {
+        const [f, b] = await bytes();
+        download(f.filename, f.mime_type, b);
+      }),
+      btn(
+        'View printable PDF',
+        async () => {
+          const win = window.open('about:blank', '_blank');
+          if (!win) throw Error('Allow pop-ups to open the printable label.');
+          win.opener = null;
+          try {
+            const [f, b] = await bytes();
+            const u = URL.createObjectURL(new Blob([b], { type: f.mime_type }));
+            win.location.replace(u);
+            setTimeout(() => URL.revokeObjectURL(u), 60000);
+          } catch (e) {
+            win.close();
+            throw e;
+          }
+        },
+        true
       )
     );
-    if (allowed.includes('shipdesk.purchase'))
-      row.lastChild.append(
-        button('Buy ' + o.service + ' ' + money(o.cents), async () => {
-          const l = await call('purchase', { id: q.id, service: o.service }, true);
-          page = pages[2];
-          await show('Purchased ' + l.id);
-        })
-      );
-    main.append(row);
-  }
-  action('Abandon quote', 'abandon', async () => {
-    await call('abandon', { id: q.id }, true);
-    page = pages[0];
-    await show();
-  });
-}
-async function historyView() {
-  const query = input('Search shipping history', 'search', search);
-  main.append(
-    button('Search', async () => {
-      search = query.value;
-      await show();
-    })
-  );
-  const rows = (await call('history', search ? { query: search } : {})).labels;
-  if (!rows.length) note('No matching purchased labels.');
-  for (const l of rows) {
-    title(l.id + ' · ' + l.destination.name);
-    note(l.tracking_id + ' · ' + l.status + ' · ' + l.ship_date + ' · ' + money(l.cents));
-    note(address(l.origin) + ' → ' + address(l.destination));
-    note('PDF SHA-256 ' + l.pdf_hash);
-    for (const entry of state.ledger.filter((r) => r.label_id === l.id))
-      note(entry.id + ' · ' + money(entry.cents));
-    for (const scan of l.scans) note(scan.status + ' · ' + scan.facility_id + ' · ' + scan.at);
-    if (Date.parse(state.now) <= Date.parse(l.print_until)) {
-      action('Download ' + l.id, 'pdf', async () => {
-        const file = await call('pdf', { id: l.id });
-        download(
-          file.filename,
-          file.mime_type,
-          Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))
-        );
-      });
-      action('View printable PDF ' + l.id, 'pdf', async () => {
-        const file = await call('pdf', { id: l.id });
-        const url = URL.createObjectURL(
-          new Blob([Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))], { type: file.mime_type })
-        );
-        const link = el(
-          'a',
-          { href: url, target: '_blank', rel: 'noopener' },
-          'Open ' + file.filename + ' in the PDF viewer'
-        );
-        main.append(link);
-        link.focus();
-        link.addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 60000), {
-          once: true
-        });
-      });
-    } else note('Print window closed');
-    action('Ship again ' + l.id, 'ship_again', async () => {
-      editing = (await call('ship_again', { id: l.id }, true)).id;
-      page = pages[0];
-      await show();
-    });
-  }
+  } else detail.append(text('Print window closed'));
+  if (can('ship_again'))
+    actions.append(
+      btn(
+        'Ship again',
+        async () => {
+          const d = await call('ship_again', { id: l.id }, true);
+          go('prepare', { edit: d.id });
+        },
+        true
+      )
+    );
+  main.append(detail);
 }
 function pickups() {
-  for (const p of state.pickups) {
-    title(p.id + ' · ' + p.status);
-    note(
-      p.origin_address_id +
-        ' · ' +
-        p.pickup_date +
-        ' · ' +
-        p.label_ids.join(', ') +
-        ' · ' +
-        (p.reason || p.instructions)
+  const current = state.pickups.find((p) => p.id === pickupId),
+    labels = state.labels.filter((l) => l.eligible && (!l.booked || l.booked === pickupId));
+  const entries = labels.map((l) => {
+    const box = el('input', { type: 'checkbox' });
+    box.checked = !!current?.label_ids.includes(l.id);
+    return [l, box];
+  });
+  const instructions = el('input', { value: current?.instructions || '', maxlength: 240 });
+  const origin = select(
+    state.catalog.filter((a) => !a.requires_unit || a.unit).map((a) => [a.id, addr(a)]),
+    current?.origin_address_id || labels[0]?.origin || 'addr-home'
+  );
+  const locationFields = el('div', { class: 'grid' });
+  function updateOrigin() {
+    const a = state.catalog.find((a) => a.id === origin.value);
+    locationFields.replaceChildren(
+      ...[
+        ['Street address', a.street],
+        ['Apartment or suite', a.unit || '—'],
+        ['City', a.city],
+        ['ZIP Code', a.postal]
+      ].map(([name, value]) => field(name, el('input', { value, readonly: true })))
     );
-    if (p.status === 'booked') {
-      main.append(
-        button('Edit ' + p.id, async () => {
-          pickupId = p.id;
-          await show();
-        })
-      );
-      action('Cancel ' + p.id, 'pickup_cancel', async () => {
-        await call('pickup_cancel', { id: p.id }, true);
-        pickupId = null;
-        await show();
-      });
+    for (const [l, box] of entries) {
+      box.parentNode.hidden = l.origin !== a.id;
+      if (box.parentNode.hidden) box.checked = false;
     }
   }
-  title(pickupId ? 'Amend pickup' : 'Arrange pickup');
-  const current = state.pickups.find((p) => p.id === pickupId),
-    choices = state.labels
-      .filter((l) => l.status === 'awaiting_handover')
-      .map((l) => {
-        const box = field(l.id, el('input', { type: 'checkbox' }));
-        box.checked = current?.label_ids.includes(l.id) || false;
-        return [l.id, box];
-      });
-  const instructions = input('Pickup instructions', 'text', current?.instructions || '');
-  main.append(
-    button('Preview pickup', async () => {
-      const args = {
-        label_ids: choices.filter(([, v]) => v.checked).map(([id]) => id),
-        instructions: instructions.value,
-        ...(pickupId ? { id: pickupId } : {})
-      };
-      const terms = await call('pickup_preview', args);
-      note(
-        terms.label_ids.length +
-          ' packages · ' +
-          terms.origin_address_id +
-          ' · ' +
-          terms.pickup_date +
-          ' · ' +
-          money(terms.cost_cents) +
-          ' · ' +
-          terms.instructions
-      );
-      for (const [, box] of choices) box.disabled = true;
-      instructions.disabled = true;
-      action('Confirm pickup', 'pickup_book', async () => {
-        await call('pickup_book', args, true);
-        pickupId = null;
-        await show('Pickup booked');
-      });
-    })
+  const addressStep = panel(
+    '1. Where should we pick up your packages?',
+    field('Pickup location', origin),
+    locationFields
   );
+  const selection = panel(
+    '2. Select packages',
+    ...entries.map(([l, box]) => field(l.name + ' · ' + l.tracking_id, box))
+  );
+  if (!entries.length)
+    selection.append(
+      text('No packages are ready for pickup at this time.'),
+      link('Prepare shipment', 'prepare')
+    );
+  const details = panel('3. Pickup instructions', field('Pickup instructions', instructions));
+  const preview = el('div', {});
+  const review = btn('Preview pickup', async () => {
+    const args = {
+      label_ids: entries.filter(([, b]) => b.checked).map(([l]) => l.id),
+      instructions: instructions.value,
+      ...(current ? { id: current.id } : {})
+    };
+    const t = await call('pickup_preview', args);
+    for (const [, box] of entries) box.disabled = true;
+    origin.disabled = instructions.disabled = review.disabled = true;
+    preview.replaceChildren(
+      panel(
+        'Confirm your pickup',
+        text(addr(state.catalog.find((a) => a.id === t.origin_address_id))),
+        text(date(t.pickup_date) + ' · ' + t.label_ids.length + ' package(s) · ' + money(t.cost_cents)),
+        text(t.instructions),
+        group(
+          writeButton('Confirm pickup', 'pickup_book', async () => {
+            await call('pickup_book', args, true);
+            pickupId = null;
+            await show('Pickup booked');
+          }),
+          btn(
+            'Back to edit',
+            async () => {
+              for (const [, box] of entries) box.disabled = false;
+              origin.disabled = instructions.disabled = review.disabled = false;
+              preview.replaceChildren();
+            },
+            true
+          )
+        )
+      )
+    );
+  });
+  review.disabled = !entries.length;
+  details.append(review);
+  main.append(addressStep, selection, details, preview);
+  origin.onchange = updateOrigin;
+  origin.disabled = !!current;
+  updateOrigin();
+  const list = panel('Scheduled and past pickups');
+  if (!state.pickups.length) list.append(text('Your pickup appointments will appear here.'));
+  for (const p of state.pickups) {
+    const row = el(
+      'div',
+      { class: 'line' },
+      el('strong', {}, date(p.pickup_date) + ' · ' + readable(p.status)),
+      addr(state.catalog.find((a) => a.id === p.origin_address_id)),
+      text(p.reason || p.instructions || '')
+    );
+    if (p.status === 'booked' && Date.parse(state.now) < Date.parse(p.cutoff))
+      row.append(
+        group(
+          writeButton('Edit pickup', 'pickup_book', async () => {
+            pickupId = p.id;
+            await show();
+          }),
+          writeButton('Cancel pickup', 'pickup_cancel', async () => {
+            await call('pickup_cancel', { id: p.id }, true);
+            pickupId = null;
+            await show('Pickup cancelled');
+          })
+        )
+      );
+    list.append(row);
+  }
+  main.append(list);
+  paginate(state.total);
 }
 function refunds() {
+  const options = state.labels.filter((l) => l.eligible);
+  const preview = el('div', {}),
+    box = panel(
+      'Request unused postage',
+      text('Choose unused postage to review eligibility and the amount before requesting a refund.')
+    );
+  if (options.length) {
+    const picker = select(options.map((l) => [l.id, l.name + ' · ' + l.tracking_id]));
+    picker.onchange = () => preview.replaceChildren();
+    box.append(
+      field('Shipment', picker),
+      btn('Check refund', async () => {
+        const id = picker.value,
+          p = await call('refund_preview', { id });
+        preview.replaceChildren(
+          text(
+            money(p.cents) +
+              ' · ' +
+              (p.reason ? readable(p.reason) : 'Request by ' + date(p.refund_before, true))
+          )
+        );
+        if (!p.reason && can('refund_request'))
+          preview.append(
+            btn('Request refund', async () => {
+              await call('refund_request', { id }, true);
+              await show('Refund requested');
+            })
+          );
+      }),
+      preview
+    );
+  } else box.append(text('There are no eligible labels.'));
+  main.append(box);
+  const past = panel('Refund activity');
+  if (!state.refunds.length) past.append(text('No requests yet.'));
   for (const r of state.refunds) {
-    title(r.id + ' · ' + r.status);
-    note(
-      r.label_id +
-        ' · ' +
-        [r.ineligible_reason, r.accepted_at, r.reason].filter(Boolean).join(' ') +
-        ' · credit ' +
-        money(r.credit_cents || 0)
-    );
-    if (r.status === 'pending')
-      action('Cancel ' + r.id, 'refund_cancel', async () => {
-        await call('refund_cancel', { id: r.id }, true);
-        await show();
-      });
-  }
-  for (const l of state.labels) {
-    main.append(
-      button('Check refund for ' + l.id, async () => {
-        const p = await call('refund_preview', { id: l.id });
-        note(l.id + ' · ' + money(p.cents) + ' · ' + (p.reason || 'Eligible until ' + p.refund_before));
-        if (!p.reason)
-          action('Request refund for ' + l.id, 'refund_request', async () => {
-            await call('refund_request', { id: l.id }, true);
-            await show('Refund requested');
-          });
-      })
+    const l = state.labels.find((l) => l.id === r.label_id);
+    past.append(
+      el(
+        'div',
+        { class: 'line' },
+        el('strong', {}, readable(r.status) + ' · ' + l.name),
+        l.tracking_id,
+        r.ineligible_reason ? readable(r.ineligible_reason) : null,
+        r.accepted_at ? date(r.accepted_at, true) : null,
+        r.reason,
+        'Credit ' + money(r.credit_cents || 0),
+        r.status === 'pending'
+          ? writeButton('Cancel request', 'refund_cancel', async () => {
+              await call('refund_cancel', { id: r.id }, true);
+              await show('Request cancelled');
+            })
+          : null
+      )
     );
   }
+  main.append(past);
+  paginate(state.total);
+}
+async function show(message = '') {
+  state = await call('dashboard', { view, offset });
+  main.replaceChildren();
+  await { prepare: draftForm, buy: postage, history: historyView, pickup: pickups, refunds }[view]();
+  const notices = document.querySelector('#notices');
+  notices.replaceChildren();
+  if (state.notices.length)
+    notices.append(
+      el(
+        'details',
+        { class: 'notice', open: true },
+        el('summary', {}, 'Recent notices'),
+        ...state.notices.map((n) => text(readable(n.operation) + ' · ' + date(n.at, true)))
+      )
+    );
+  status.textContent = message;
 }
 run(async () => {
   const token = new URLSearchParams(location.hash.slice(1)).get('access');
-  if (token) window.history.replaceState(null, '', location.pathname);
+  if (token) history.replaceState(null, '', location.pathname + location.search);
   csrf = (await request('/session', token ? { token } : undefined)).csrf;
   allowed = (await request('/api/tools')).tools.map((t) => t.name);
-  for (const name of pages)
-    document.querySelector('nav').append(
-      button(name, async () => {
-        page = name;
-        pickupId = null;
-        await show();
-      })
-    );
-  document.querySelector('#refresh').onclick = () => run(() => show());
+  for (const [id, [path, name]] of Object.entries(pages))
+    document
+      .querySelector('nav')
+      .append(el('a', { href: path, 'aria-current': id === view ? 'page' : null }, name));
+  document.querySelector('#heading').textContent = pages[view][1];
+  document.title = pages[view][1] + ' | ShipDesk';
+  document.querySelector('#refresh').onclick = () => run(() => show('Updated'));
   await show();
 });

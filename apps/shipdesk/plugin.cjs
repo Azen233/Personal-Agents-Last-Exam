@@ -4,7 +4,9 @@ const { rates, purchase, next, find, fail, iso, services } = require('./shipping
 const { refundReason, requestRefund, pickupTerms, applyEvent } = require('./handover.cjs');
 
 function validateSeed(ctx, d) {
-  const account = ctx.binding.accounts.find((a) => a.app_id === 'shipdesk' && a.account_id === d.account_id);
+  const account = ctx.binding.accounts.find(
+    (a) => a.app_id === 'shipdesk' && a.account_id === d.account_id
+  );
   if (!account || account.owner_person_id !== d.owner_person_id)
     fail('invalid_seed', 'Unbound sender account.');
   for (const rows of [d.catalog, d.drafts, d.quotes, d.labels, d.pickups, d.refunds, d.ledger]) {
@@ -61,25 +63,86 @@ function summary(d, now) {
     notices: d.notices
   };
 }
+// The full dashboard remains available for existing MCP callers.
+function workspace(d, now, view, offset = 0) {
+  if (!view) return summary(d, now);
+  const page = (rows) => rows.slice(offset, offset + 8);
+  const recent = (rows) => [...rows].reverse();
+  const result = {
+    now,
+    catalog: d.catalog,
+    saved_addresses: d.saved_addresses,
+    notices: recent(d.notices).slice(0, 5)
+  };
+  if (view === 'prepare') {
+    const purchased = new Set(d.quotes.filter((q) => q.label_id).map((q) => q.draft_id));
+    result.total = d.drafts.length;
+    result.drafts = page(recent(d.drafts)).map((row) => ({ ...row, purchased: purchased.has(row.id) }));
+  }
+  if (view === 'buy')
+    result.quotes = d.quotes.filter(
+      (q) =>
+        q.status === 'open' &&
+        Date.parse(q.expires_at) > Date.parse(now) &&
+        Date.parse(q.options[0].handover_at) > Date.parse(now)
+    );
+  if (view === 'pickup' || view === 'refunds') {
+    const rows = recent(view === 'pickup' ? d.pickups : d.refunds);
+    result.total = rows.length;
+    result[view === 'pickup' ? 'pickups' : 'refunds'] = page(rows);
+    const relevant = new Set(
+      view === 'pickup' ? page(rows).flatMap((p) => p.label_ids) : page(rows).map((r) => r.label_id)
+    );
+    result.labels = d.labels.flatMap((l) => {
+      const eligible =
+        view === 'refunds'
+          ? !refundReason(d, l, now)
+          : l.status === 'awaiting_handover' &&
+            Date.parse(now) < Date.parse(l.ship_date + 'T08:00:00Z') &&
+            !d.refunds.some((r) => r.label_id === l.id && r.status === 'pending');
+      if (!relevant.has(l.id) && !eligible) return [];
+      const booked = d.pickups.find((p) => p.status === 'booked' && p.label_ids.includes(l.id));
+      return [
+        {
+          id: l.id,
+          name: l.destination.name,
+          tracking_id: l.tracking_id,
+          origin: l.origin_address_id,
+          eligible,
+          booked: booked?.id || null
+        }
+      ];
+    });
+  }
+  return result;
+}
 function handleTool(ctx, d, name, a) {
   const now = ctx.virtual_now;
   let details;
   switch (name) {
     case 'shipdesk.dashboard':
-      details = summary(d, now);
+      details = workspace(d, now, a.view, a.offset);
       break;
     case 'shipdesk.labels.get':
       details = find(d.labels, a.id);
       break;
     case 'shipdesk.history': {
       const query = (a.query || '').toLowerCase();
-      details = {
-        labels: d.labels.filter((l) =>
-          [l.id, l.ship_date, l.destination.name, l.tracking_id, l.status].some((v) =>
-            v.toLowerCase().includes(query)
-          )
+      const matches = d.labels.filter((l) =>
+        [l.id, l.ship_date, l.destination.name, l.tracking_id, l.status].some((v) =>
+          v.toLowerCase().includes(query)
         )
-      };
+      );
+      const labels =
+        a.limit || a.offset
+          ? [...matches]
+              .sort(
+                (x, y) =>
+                  y.purchased_at.localeCompare(x.purchased_at) || y.purchase_sequence - x.purchase_sequence
+              )
+              .slice(a.offset || 0, (a.offset || 0) + (a.limit || 100))
+          : matches;
+      details = { labels, total: matches.length };
       break;
     }
     case 'shipdesk.pdf': {
@@ -90,7 +153,21 @@ function handleTool(ctx, d, name, a) {
       break;
     }
     case 'shipdesk.address_save':
-      d = saveAddress(d.catalog, d, a);
+      if (a.remove) {
+        const entry = d.saved_addresses.find(
+          (s) => s.saved_address_id === a.saved_address_id && s.catalog_address_id === a.catalog_address_id
+        );
+        if (!entry) fail('target_not_found');
+        if (
+          d.drafts.some(({ parcel }) =>
+            [parcel.origin, parcel.destination].some(
+              (ref) => ref.saved_address_id === entry.saved_address_id
+            )
+          )
+        )
+          fail('address_in_use', 'This address is used by a saved draft.');
+        d.saved_addresses = d.saved_addresses.filter((s) => s !== entry);
+      } else d = saveAddress(d.catalog, d, a);
       details = { saved_addresses: d.saved_addresses };
       break;
     case 'shipdesk.draft_save': {

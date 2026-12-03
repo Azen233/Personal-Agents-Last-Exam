@@ -14,8 +14,28 @@
   },
   "routes": [
     {
-      "route_id": "main",
+      "route_id": "prepare",
       "path": "/",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "buy",
+      "path": "/postage",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "history",
+      "path": "/history",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "pickup",
+      "path": "/pickup",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "refunds",
+      "path": "/refunds",
       "asset_bindings": []
     }
   ],
@@ -44,7 +64,10 @@
         ],
         "host": "runtime/web/server.cjs",
         "transport": "agent-mcp-bridge",
-        "status": "implemented"
+        "status": "implemented",
+        "root": "gui",
+        "spa": true,
+        "style": "gui/style.css"
       }
     }
   ]

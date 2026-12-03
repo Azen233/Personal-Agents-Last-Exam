@@ -1,10 +1,12 @@
-# ShipDesk v1 verification
+# Archived ShipDesk v1 verification
+
+These original reports describe the first submission at `5382d3e76fdbec335bf23acb80d95874128f4079`; the follow-up narrative describes `4d10d239aa82e66eb4bbb7594ccdfa4249759072`. See the [current evidence index](../README.md) for the revised implementation.
 
 This is the first runnable delivery for PR #277. The implementation at `4fd93870921ff056acf7eae54e478dce4068b459` uses PALE runtime 1.6.0 and Core API 1.2.0. The 42 App files, resource registration and shared resource-access file were compared byte-for-byte with the published Git objects. The verifier reports include the App package SHA-256. The approved proposal is at `1574993f630af8fe02381afddceeb3debeac44a5`.
 
 ## Reproduce
 
-Start from this revision in a clean checkout with LF line endings. The app needs no installed npm packages for the stdio interface. Start the browser app with the command in the [ShipDesk README](../../apps/shipdesk/README.md). The checks below create temporary state and use the synthetic fixtures.
+Start from this revision in a clean checkout with LF line endings. The app needs no installed npm packages for the stdio interface. Start the browser app with the command in the [ShipDesk README](../../README.md). The checks below create temporary state and use the synthetic fixtures.
 
 ```sh
 node --test apps/shipdesk/tests/business.test.cjs

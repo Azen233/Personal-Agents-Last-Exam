@@ -41,6 +41,14 @@ test('new App resource registration needs a read tool and retains policy boundar
   assert.equal(allowed(pkg,state,asset),false);
   fs.writeFileSync(file,JSON.stringify({app_id:'shop',resource_access:{order:'shop.order.get'}}));
   pkg.resourceAccess=load('shop',tools,directory);assert.equal(allowed(pkg,state,asset),true);
+  const reference=pkg.plugin.assetReferences()[0];
+  pkg.plugin.assetReferences=()=>[reference];
+  reference.available_until='2026-12-01T12:00:00Z';
+  for(const [now,expected] of [['11:59:59',true],['12:00:00',true],['12:00:01',false]]){
+   state.virtual_now='2026-12-01T'+now+'Z';assert.equal(allowed(pkg,state,asset),expected);
+  }
+  reference.available_until='bad-date';assert.equal(allowed(pkg,state,asset),false);
+  delete reference.available_until;
   state.policies.scenario.constraints['shop.order.get']={ids:['other']};assert.equal(allowed(pkg,state,asset),false);
   fs.writeFileSync(file,JSON.stringify({app_id:'shop',resource_access:{order:'shop.order.pay'}}));assert.throws(()=>load('shop',tools,directory));
  }finally{fs.rmSync(directory,{recursive:true,force:true});}

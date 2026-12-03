@@ -79,10 +79,13 @@ function makePdf(label) {
     'Postage: USD ' + (label.cents / 100).toFixed(2),
     'Label ' + label.id
   ];
+  const bars = Array.from(label.tracking_id.slice(3), (digit, i) =>
+    (42 + 8 * i) + ' 100 ' + (1 + parseInt(digit, 16) % 4) + ' 28 re f'
+  ).join(' ');
   const stream =
     'BT /F1 10 Tf 38 360 Td 20 TL ' +
     lines.map((s) => '(' + s.split('—').map(escape).join('\\227') + ') Tj T*').join('\n') +
-    ' ET\n';
+    ' ET\n' + bars + '\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -133,7 +136,7 @@ function purchase(ctx, data, quote, service) {
     purchase_sequence: sequence,
     purchased_at: ctx.virtual_now,
     refund_before: iso(Date.parse(ctx.virtual_now) + 30 * day),
-    tracking_id: 'SIM-' + sequence,
+    tracking_id: 'SD-' + createHash('sha256').update(data.account_id + '/' + sequence).digest('hex').slice(0, 12).toUpperCase(),
     status: 'awaiting_handover',
     scans: [],
     provenance: 'synthetic'

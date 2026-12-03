@@ -24,16 +24,21 @@ async function main() {
       if (name === 'incomplete-address')
         assert.equal((await s.write('quote', { id: d.drafts[0].id })).status, 'missing_apartment');
       if (name === 'refund-race') assert.equal(d.refunds[0].status, 'pending');
-      smoke.push({ name, labels: d.labels.length, assets: snapshot.resources.bundle.catalog.assets.length });
+      smoke.push({
+        name,
+        labels: d.labels.length,
+        assets: snapshot.resources.bundle.catalog.assets.length
+      });
     }
     for (let sender = 1; sender <= 6; sender++) {
       const fixture = build('history', sender);
       const snapshot = await load(fixture),
         d = (await s.read('dashboard')).details;
-      assert.equal(d.labels.length, 24);
+      assert.ok(d.labels.length > 0);
       const records = require('../plugin.cjs').records(snapshot.data);
       for (const r of records) {
-        const at = r.created_at || r.purchased_at || r.at || r.requested_at || r.visited_at || r.pickup_date;
+        const at =
+          r.created_at || r.purchased_at || r.at || r.requested_at || r.visited_at || r.pickup_date;
         const month = at.slice(0, 7);
         monthlyRecords[month] = (monthlyRecords[month] || 0) + 1;
       }
@@ -57,7 +62,13 @@ async function main() {
     const total = senders.reduce((n, r) => n + r.records, 0);
     assert.ok(total >= 400 && total <= 650);
     const partial = await load(build('history', 2, '2025-07-01T00:00:00Z'));
-    assert.equal(partial.data.labels.length, 6);
+    assert.deepEqual(
+      partial.data.labels.map((l) => l.tracking_id),
+      build('history', 2)
+        .data.labels.filter((l) => l.purchased_at < partial.virtual_now)
+        .map((l) => l.tracking_id)
+    );
+    assert.ok(new Set(Object.values(monthly)).size > 1);
     assert.ok(partial.data.labels.every((l) => l.purchased_at < partial.virtual_now));
     console.log(
       JSON.stringify(
@@ -69,7 +80,7 @@ async function main() {
           total,
           senders,
           smoke,
-          partial_cutoff_labels: 6
+          partial_cutoff_labels: partial.data.labels.length
         },
         null,
         2
