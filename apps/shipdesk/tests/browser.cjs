@@ -41,6 +41,17 @@ async function main() {
     }
     await page.goto(host.accessUrl);
     await idle();
+    await page.getByText('Quick Tools', { exact: true }).click();
+    await click('Track a package');
+    await click('Find a shipment');
+    await page.getByRole('searchbox').waitFor();
+    await click('Address book');
+    assert.ok(await page.getByLabel('Saved name').isVisible());
+    await click('Prepare shipment');
+    for (const kind of ['envelope', 'tube', 'box']) {
+      await page.getByRole('combobox', { name: 'Packaging' }).selectOption(kind);
+      if (kind !== 'tube') await page.locator('.pack-photo img').evaluate(image => image.decode());
+    }
     await page.getByLabel('I confirm the complete postal addresses').check();
     await click('Save draft');
     await shot('01-draft');
@@ -159,10 +170,10 @@ async function main() {
     await click('Ship again');
     assert.equal(await page.getByRole('button', { name: 'Update draft' }).count(), 1);
     await click('New draft');
-    await page.getByText('Address book', { exact: true }).click();
+    await page.locator('summary').filter({ hasText: 'Address book' }).click();
     await page.getByLabel('Saved name').fill('Test alias');
     await click('Save address');
-    await page.getByText('Address book', { exact: true }).click();
+    await page.locator('summary').filter({ hasText: 'Address book' }).click();
     await page
       .locator('.line')
       .filter({ hasText: 'Test alias' })

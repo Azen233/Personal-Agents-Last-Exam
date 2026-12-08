@@ -5,6 +5,7 @@ const { iso, day } = require('../shipping.cjs');
 const initial = require('./minimal.json'),
   identity = require('./binding.json'),
   policies = require('./policies.json');
+const holidays = require('./postal-holidays.json').dates;
 const names = [
   'ordinary',
   'incomplete-address',
@@ -84,18 +85,21 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
         .digest();
       return choices[hash.readUInt32BE() % choices.length];
     }
+    // Explicit boundary mailings and a pre-Thanksgiving parcel exercise the calendar.
+    const plannedDays = { '5/0/0': 1, '1/22/1': 25, '1/23/1': 30 };
     for (let month = 0; month < 24; month++) {
       const count = choose(month, [0, 0, 1, 1, 1, 2, 2]);
       for (let slot = 0; slot < count; slot++) {
         const key = month + '/' + slot;
         const pick = (column, values) => choose(key + '/' + column, values);
-        const date = 1 + slot * 14 + pick('day', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+        const date = plannedDays[sender + '/' + key] ?? (1 + slot * 14 + pick('day', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
         const at = Date.UTC(
           2025,
           month,
           date,
           pick('hour', [7, 8, 9, 11, 12, 14, 15, 17, 19, 20]),
-          pick('minute', [3, 11, 18, 27, 32, 46, 54])
+          pick('minute', Array.from({ length: 60 }, (_, m) => m)),
+          pick('second', Array.from({ length: 60 }, (_, s) => s))
         );
         if (at >= Date.parse(cutoff)) continue;
         ctx.virtual_now = iso(at);
@@ -119,9 +123,11 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
           ['box', 14, 12, 8, 325],
           ['box', 45, 29, 24, 4100]
         ]);
+        // Historical senders postpone handover on published postal holidays.
+        const deferred = holidays.includes(iso(at + day).slice(0, 10));
         const draft = createDraft(
           recipient.id,
-          iso(at + day).slice(0, 10),
+          iso(at + (deferred ? 2 : 1) * day).slice(0, 10),
           weight_g + pick('packing', [0, 7, 24, 38]),
           {
             origin: { catalog_address_id: origin },
@@ -142,7 +148,8 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
           'Rainport station'
         ]);
         function after(hours, action) {
-          const timestamp = at + hours * 3600000 + pick('delay-' + hours, [3, 14, 27, 39, 54]) * 60000;
+          const delay = pick('delay-' + hours, Array.from({ length: 60 }, (_, minute) => minute));
+          const timestamp = at + hours * 3600000 + delay * 60000 + (deferred && hours >= 24 ? day : 0);
           if (timestamp < Date.parse(cutoff)) {
             ctx.virtual_now = iso(timestamp);
             action();

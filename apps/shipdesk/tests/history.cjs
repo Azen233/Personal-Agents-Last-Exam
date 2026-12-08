@@ -8,6 +8,7 @@ async function main() {
   let nonce = 0;
   const monthly = {},
     monthlyRecords = {},
+    dates = new Set(),
     senders = [],
     smoke = [];
   async function load(args) {
@@ -35,10 +36,18 @@ async function main() {
       const snapshot = await load(fixture),
         d = (await s.read('dashboard')).details;
       assert.ok(d.labels.length > 0);
+      if (sender === 1) {
+        const holiday = d.labels.find(l => l.purchased_at.startsWith('2026-11-25'));
+        assert.equal(holiday.ship_date, '2026-11-27');
+      }
       const records = require('../plugin.cjs').records(snapshot.data);
       for (const r of records) {
         const at =
           r.created_at || r.purchased_at || r.at || r.requested_at || r.visited_at || r.pickup_date;
+        dates.add(at.slice(0, 10));
+        for (const other of [r.visited_at, r.decided_at, r.accepted_at, ...(r.scans || []).map(scan => scan.at)]) {
+          if (other) dates.add(other.slice(0, 10));
+        }
         const month = at.slice(0, 7);
         monthlyRecords[month] = (monthlyRecords[month] || 0) + 1;
       }
@@ -59,6 +68,7 @@ async function main() {
       });
     }
     assert.equal(Object.keys(monthly).length, 24);
+    assert.ok(dates.has('2025-01-01') && dates.has('2026-12-31'));
     const total = senders.reduce((n, r) => n + r.records, 0);
     assert.ok(total >= 400 && total <= 650);
     const partial = await load(build('history', 2, '2025-07-01T00:00:00Z'));
@@ -74,7 +84,13 @@ async function main() {
       JSON.stringify(
         {
           passed: true,
-          provenance: 'synthetic',
+          provenance: 'synthetic sender transactions',
+          public_calendar: require('../fixtures/postal-holidays.json'),
+          distinct_utc_dates: dates.size,
+          first_date: [...dates].sort()[0],
+          last_date: [...dates].sort().at(-1),
+          monthly_distinct_dates: Object.fromEntries(Object.keys(monthlyRecords).sort().map(month =>
+            [month, [...dates].filter(date => date.startsWith(month)).length])),
           monthly_purchases: monthly,
           monthly_records: monthlyRecords,
           total,

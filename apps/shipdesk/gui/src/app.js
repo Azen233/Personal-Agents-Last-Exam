@@ -144,15 +144,19 @@ function draftForm() {
     ['box', 'envelope', 'tube'].map((k) => [k, readable(k)]),
     p.package_type
   );
-  const picture = el('img', {
-    class: 'parcel-icon',
-    src: '/images/' + kind.value + '.png',
-    alt: kind.value + ' packaging'
-  });
-  kind.onchange = () => {
-    picture.src = '/images/' + kind.value + '.png';
-    picture.alt = kind.value + ' packaging';
-  };
+  const picture = el('div', { class: 'pack-photo' });
+  function showPackaging() {
+    if (kind.value === 'tube') {
+      picture.replaceChildren(el('small', {}, 'Use the tube diameter for both width and height.'));
+    } else {
+      picture.replaceChildren(el('img', {
+        src: '/images/' + kind.value + '.jpg',
+        alt: kind.value === 'box' ? 'Open corrugated cardboard box' : 'Padded mailing envelope'
+      }));
+    }
+  }
+  kind.onchange = showPackaging;
+  showPackaging();
   const sizes = [
     ['weight_g', 'Weight (g)', 500, 30000],
     ['length_cm', 'Length (cm)', 20, 100],
@@ -286,6 +290,10 @@ function draftForm() {
     })
   );
   main.append(book);
+  if (params.get('book') === 'open') {
+    book.open = true;
+    book.scrollIntoView();
+  }
 }
 function postage() {
   const quoteId = params.get('quote');
@@ -322,7 +330,6 @@ function postage() {
           el(
             'section',
             { class: 'card' },
-            el('img', { src: '/images/' + o.service + '.png', alt: '' }),
             el('h2', {}, readable(o.service)),
             el('strong', { class: 'price' }, money(o.cents)),
             text('Estimated delivery ' + date(o.estimated_from) + ' – ' + date(o.estimated_to)),
@@ -376,11 +383,6 @@ function postage() {
   );
 }
 function ticket(l) {
-  const bars = el('canvas', { width: 200, height: 36, 'aria-hidden': 'true' }),
-    pen = bars.getContext('2d');
-  Array.from(l.tracking_id.replace(/^SD-/, ''), (ch, i) =>
-    pen.fillRect(4 + i * 8, 3, 1 + ((parseInt(ch, 16) || 0) % 4), 28)
-  );
   return el(
     'div',
     { class: 'shipping-label' },
@@ -388,8 +390,7 @@ function ticket(l) {
     el('small', {}, 'SIMULATION · NOT VALID FOR POSTAGE'),
     text('FROM  ' + addr(l.origin)),
     el('strong', {}, 'SHIP TO  ' + addr(l.destination)),
-    bars,
-    l.tracking_id
+    el('p', { class: 'tracking' }, 'Tracking ' + l.tracking_id)
   );
 }
 async function historyView() {
@@ -414,6 +415,7 @@ async function historyView() {
     offset,
     limit: 8
   });
+  if (params.get('search') === 'open') query.focus();
   if (!labels.length) {
     main.append(panel('No shipments found', link('Prepare a parcel', 'prepare')));
     return;

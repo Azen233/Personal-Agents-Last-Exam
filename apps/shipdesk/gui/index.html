@@ -8,21 +8,34 @@
   </head>
   <body>
     <div class="app-shell">
-      <header>
-        <div class="mast">
-          <strong class="wordmark"><i aria-hidden="true">↗</i> ShipDesk</strong
-          ><span>Domestic shipping</span>
+      <header class="site-header">
+        <div class="utility">
+          <span>Domestic shipping</span>
+          <a href="/?book=open">Address book</a>
+          <a href="/history?search=open">Find a shipment</a>
+          <button id="refresh">Refresh</button>
         </div>
-        <nav aria-label="Sender tools"></nav>
+        <div class="mast">
+          <a class="wordmark" href="/">ShipDesk</a>
+          <nav aria-label="Sender tools">
+            <details class="quick">
+              <summary>Quick Tools</summary>
+              <div><a href="/">Create a label</a><a href="/history">Track a package</a><a href="/pickup">Schedule a pickup</a></div>
+            </details>
+          </nav>
+        </div>
       </header>
       <main>
         <div class="headline">
           <h1 id="heading">Prepare shipment</h1>
-          <button id="refresh">Refresh</button>
         </div>
         <p id="status" role="status"></p>
         <article id="content"></article>
         <aside id="notices"></aside>
+        <details class="credits">
+          <summary>Photo credits</summary>
+          <p>Cardboard box by ArnoldReinhold and padded mailer by Surv1v4l1st, via Wikimedia Commons. Both images are licensed under CC BY-SA 3.0.</p>
+        </details>
       </main>
     </div>
     <script type="module" src="/app.js"></script>
