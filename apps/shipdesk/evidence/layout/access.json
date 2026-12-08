@@ -1,0 +1,25 @@
+{
+  "source": "https://cns.usps.com/",
+  "observed": "2026-12-08T06:09:54.377Z",
+  "title": "USPS.com - Click-N-Ship - Sign In",
+  "chain": [
+    [
+      200,
+      "https://cns.usps.com/"
+    ],
+    [
+      302,
+      "https://verified.usps.com/am/oauth2/authorize"
+    ],
+    [
+      302,
+      "https://verified.usps.com/am/UI/Login"
+    ],
+    [
+      200,
+      "https://verified.usps.com/am/XUI/"
+    ]
+  ],
+  "final": "https://verified.usps.com/am/XUI/",
+  "context": "Chrome, new signed-out context, 1280 \u00d7 900. Query strings and fragments removed."
+}

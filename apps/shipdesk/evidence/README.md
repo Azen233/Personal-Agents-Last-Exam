@@ -1,8 +1,14 @@
 # ShipDesk implementation review evidence
 
-Tested implementation: [`907ce8756df6a75ff38870605d93e25ef7c79a91`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/907ce8756df6a75ff38870605d93e25ef7c79a91), rebased on [upstream `4d815e7`](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/commit/4d815e7c733d100a6783b1d59048c7eb0e450af6). The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
+Tested implementation: [`ca76da27ef9bfac4e16d6113a78769b0bdecddc1`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/ca76da27ef9bfac4e16d6113a78769b0bdecddc1), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
 
 [Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7337600182) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+
+## December 7 review update
+
+The [latest review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7428406997) prompted a utility row, a gray navigation band with working Quick Tools and a revised page frame. The browser also tested the address-book shortcut, shipment lookup, packaging changes and image decoding. Two [licensed photographs](../gui/images/CREDITS.md) replace the illustrated packaging and service assets. Tube sizing uses instructions. The on-screen label identifies tracking with text.
+
+The [USPS holiday calendar](https://about.usps.com/newsroom/events/) supplies three published dates spanning November and December 2026, retrieved December 7 Pacific. The [calendar facts](../fixtures/postal-holidays.json) affect simulated handover dates. The November 25 mailing moves to November 27. Private transactions are synthetic throughout. [Monthly source coverage](history.json) reports 267 distinct UTC dates from January 1, 2025 through December 31, 2026. Each record counts once by its creation or transaction time. The distinct-date union also includes visits, scans and decisions. Per-account hashes cover the imported records. The published dates are calendar inputs and contribute zero private transaction records.
 
 ## GUI validation
 

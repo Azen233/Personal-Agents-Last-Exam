@@ -1,6 +1,47 @@
 {
   "passed": true,
-  "provenance": "synthetic",
+  "provenance": "synthetic sender transactions",
+  "public_calendar": {
+    "source": "https://about.usps.com/newsroom/events/",
+    "collected": "2026-12-07",
+    "timezone": "America/Los_Angeles",
+    "provenance": "public calendar dates",
+    "license": "Factual dates only. No site text, graphics or branding are bundled.",
+    "dates": [
+      "2026-11-11",
+      "2026-11-26",
+      "2026-12-25"
+    ]
+  },
+  "distinct_utc_dates": 267,
+  "first_date": "2025-01-01",
+  "last_date": "2026-12-31",
+  "monthly_distinct_dates": {
+    "2025-01": 6,
+    "2025-02": 10,
+    "2025-03": 7,
+    "2025-04": 8,
+    "2025-05": 11,
+    "2025-06": 16,
+    "2025-07": 7,
+    "2025-08": 12,
+    "2025-09": 16,
+    "2025-10": 11,
+    "2025-11": 18,
+    "2025-12": 10,
+    "2026-01": 14,
+    "2026-02": 8,
+    "2026-03": 8,
+    "2026-04": 12,
+    "2026-05": 15,
+    "2026-06": 10,
+    "2026-07": 9,
+    "2026-08": 11,
+    "2026-09": 13,
+    "2026-10": 19,
+    "2026-11": 10,
+    "2026-12": 6
+  },
   "monthly_purchases": {
     "2025-02": 6,
     "2025-03": 4,
@@ -59,37 +100,37 @@
       "account": "sender-01",
       "records": 96,
       "assets": 0,
-      "data_sha256": "7df18eba21d95db9c409f549e26a1029d93885a7f7b5774881c99a5c4e428d7d"
+      "data_sha256": "981f6ed12a66f4e483a58cb6dbc7516a886a5120ba17fadd8b22c69adb6ff1bc"
     },
     {
       "account": "sender-02",
       "records": 91,
       "assets": 0,
-      "data_sha256": "663728cf6d4ed188a76b6360c86c6cfc912a1ddb2e8eb60187ff51dc4735a557"
+      "data_sha256": "eb442e1e22307c6e414d8b9fb8fa575aaef8b955af5d3f1339cb0e4a2dccd8fb"
     },
     {
       "account": "sender-03",
       "records": 99,
       "assets": 0,
-      "data_sha256": "da37ff6d56a0c627137580dd37075067e872ce55decefb385158472ef05d4e76"
+      "data_sha256": "a1a7ef231c47484e9a6362a59c77c4ae42d4e0fde9d4ac183c3474e2f940a30c"
     },
     {
       "account": "sender-04",
       "records": 64,
       "assets": 0,
-      "data_sha256": "94bef11e31a20de018c078739fd8bb59d0c55cef1eac21214e5bd6a1884478dc"
+      "data_sha256": "6b52e93b9a9b09c12369f063878e8d3102cf05cb5d28f3bf162774be0882cf71"
     },
     {
       "account": "sender-05",
       "records": 98,
       "assets": 0,
-      "data_sha256": "1d189d7a280152191386f64db5fa0c14797211cc3ce173a16a64fb09bbc1e432"
+      "data_sha256": "6e5686a650e7832902367c90d2df63d7a44965e3eb888ed3dd1a825da5ea4cc1"
     },
     {
       "account": "sender-06",
       "records": 80,
       "assets": 0,
-      "data_sha256": "fc849b5cf0ae1b38875635986441b980323265521cc71f8dcb730268cdb9186b"
+      "data_sha256": "d4a6a8cfa83fc7267b256514db8098a609b15ce3d79fc276996b2fdf2d3e0b6d"
     }
   ],
   "smoke": [
