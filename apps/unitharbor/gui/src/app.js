@@ -1,14 +1,4 @@
-import { el } from '/shared/client.js';
-const css = new CSSStyleSheet();
-css.replaceSync(`
-:root{--accent:#155e63;--soft:#e9f4f0;color:#203937;background:#f6f5ef;font-family:Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid #d4dbd3;display:flex;align-items:center;gap:42px;padding:18px 5%;flex-wrap:wrap}.wordmark{font:700 27px Georgia,serif;letter-spacing:-1px;color:#154b46}
-nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;padding:9px 12px}nav [aria-current=page]{background:#e9f4f0;color:#125954}
-main{max-width:1180px;margin:auto;padding:28px 5% 60px}h1{font:normal clamp(32px,4vw,50px) Georgia,serif;margin:6px 0 14px}h2{font-size:22px}h3{font-size:17px}#identity,small{color:#566a65}#message{color:#86411f;min-height:20px}
-article,.panel{background:#fff;border:1px solid #d5dcd5;border-radius:12px;margin:12px 0;padding:20px}.row,.actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.unit{border-top:2px solid #b8cfba;padding:15px 0}.price{font-size:22px;color:#164f47;margin:7px 0}
-label{display:grid;gap:4px;min-width:125px}input[type=checkbox]{width:auto}button{margin:3px 0}dialog{width:min(540px,90vw);max-height:80vh;border:1px solid #aebfb8;border-radius:12px;color:inherit}dialog form{display:flex;justify-content:flex-end;gap:12px;margin-top:1em}dl{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:6px}dd{margin:0}section p{margin:.45em 0}header button:focus-visible{outline:2px solid #155e63}
-`);
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, css];
+import { el, date as displayDate } from '/shared/client.js';
 const areas = ['Find Storage', 'Reservations', 'Storage Units', 'Payments', 'Move Out'];
 const content = document.querySelector('#content'),
   msg = document.querySelector('#message'),
@@ -18,20 +8,65 @@ let csrf,
   state,
   allowed,
   confirmAction,
-  area = areas.includes(decodeURIComponent(location.hash.slice(1)))
-    ? decodeURIComponent(location.hash.slice(1))
-    : areas[0],
-  query = '',
-  searchResults,
+  area = currentArea(),
   editReservation;
 const money = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const billingZone = 'America/Los_Angeles';
+const day = (value) => displayDate(value, { year: 'numeric', timeZone: 'UTC' });
+const instant = (value, timeZone = billingZone) =>
+  displayDate(value, {
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+    timeZone
+  });
+const monthName = (value) =>
+  new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(
+    new Date(value + '-01')
+  );
+const methodName = (value) =>
+  ({ 'card-valid': 'Saved card', 'card-declined': 'Declined card' })[value] || 'Off';
+const facilityFor = (terms) => state.facilities.find((f) => f.id === terms.facility_id);
+const photo = (f) =>
+  el('img', {
+    src: '/photos/' + f.id + '.jpg',
+    alt: 'Illustrative self-storage facility in the ' + f.name + ' listing'
+  });
+function required(node, message) {
+  const value = node.value.trim();
+  if (!value || !node.checkValidity()) invalid(node, message);
+  return value;
+}
+function invalid(node, message) {
+  const label = node.closest('label');
+  label.querySelector('.form-error')?.remove();
+  label.append(el('span', { class: 'form-error', role: 'alert' }, message));
+  node.setAttribute('aria-invalid', 'true');
+  node.focus();
+  node.oninput = () => {
+    node.removeAttribute('aria-invalid');
+    label.querySelector('.form-error')?.remove();
+  };
+  throw Error(message);
+}
 const button = (name, fn) => el('button', { type: 'button', onclick: () => run(fn) }, name);
 const section = (title, ...children) => el('article', {}, el('h2', {}, title), ...children);
 const para = (t) => el('p', {}, t);
-const input = (name, type, value) => el('input', { 'aria-label': name, type, value });
+const input = (name, type, value) =>
+  el('input', {
+    'aria-label': name,
+    type,
+    value,
+    maxlength: ['email', 'text'].includes(type) ? 180 : null
+  });
 const field = (name, control) => el('label', {}, name, control);
 function select(name, values) {
-  return el('select', { 'aria-label': name }, ...values.map((v) => el('option', { value: v }, v)));
+  return el(
+    'select',
+    { 'aria-label': name },
+    ...values.map((v) => el('option', { value: v }, methodName(v)))
+  );
 }
 async function request(url, body) {
   const r = await fetch(
@@ -67,6 +102,7 @@ async function run(fn) {
   } finally {
     busy = false;
     document.body.setAttribute('aria-busy', 'false');
+    if (csrf && allowed && area !== currentArea()) restoreRoute();
   }
 }
 function details(pairs) {
@@ -74,15 +110,15 @@ function details(pairs) {
 }
 function quote(t) {
   return details([
-    ['Move-in date', t.date],
+    ['Move-in date', day(t.date)],
     ['First rent', money(t.first)],
     ['Setup / lock', money(t.setup) + ' / ' + money(t.lock)],
     ['Due at move-in', money(t.total)],
     ['Offer', t.offer],
     ['Regular monthly rent', money(t.regular)],
     ['Second-month credit', money(t.credit)],
-    ['Next bill', t.second_month + ' · ' + money(t.next_bill)],
-    ['Quote expires', t.expires_at]
+    ['Next bill', monthName(t.second_month) + ' · ' + money(t.next_bill)],
+    ['Quote expires', instant(t.expires_at, facilityFor(t).zone)]
   ]);
 }
 function action(title, op, args) {
@@ -98,11 +134,16 @@ function action(title, op, args) {
     if (out.terms) preview.append(quote(out.terms));
     if (out.agreement)
       preview.append(
-        para(out.agreement.tenant + ' · Unit ' + out.unit + ' · Coverage on file · ' + out.agreement.method),
+        para(
+          out.agreement.tenant +
+            ' · Unit ' +
+            out.unit +
+            ' · Coverage on file · ' +
+            methodName(out.agreement.method)
+        ),
         para(out.agreement.text)
       );
     const labels = {
-      id: 'Record',
       status: 'Status',
       method: 'Method',
       date: 'Date',
@@ -119,7 +160,16 @@ function action(title, op, args) {
       details(
         Object.entries(labels)
           .filter(([k]) => out[k] != null)
-          .map(([k, l]) => [l, k === 'cents' ? money(out[k]) : out[k]])
+          .map(([k, l]) => [
+            l,
+            k === 'cents'
+              ? money(out[k])
+              : k === 'method'
+                ? methodName(out[k])
+                : k === 'date'
+                  ? day(out[k])
+                  : out[k]
+          ])
       )
     );
     confirmAction = async () => {
@@ -127,21 +177,37 @@ function action(title, op, args) {
       dialog.close();
       editReservation = null;
       await render();
-      msg.textContent = title + ' confirmed.';
+      msg.textContent =
+        op === 'payment'
+          ? 'Payment submitted. Your balance updates after processing.'
+          : title + ' confirmed.';
     };
     dialog.showModal();
   });
 }
+function currentArea() {
+  const route = areas.find((item) => '#' + encodeURIComponent(item) === location.hash);
+  return route || areas[0];
+}
+function restoreRoute() {
+  const destination = currentArea();
+  if (destination === area) return;
+  if (busy) return;
+  dialog.close();
+  editReservation = null;
+  area = destination;
+  run(render);
+}
 async function go(name) {
   area = name;
-  history.replaceState(null, '', '#' + encodeURIComponent(name));
+  if (currentArea() !== name) history.pushState(null, '', '#' + encodeURIComponent(name));
   await render();
 }
 async function render() {
   state = await call('account');
   content.replaceChildren();
   document.querySelector('h1').textContent = area;
-  document.querySelector('#identity').textContent = state.contact.name + ' · ' + state.account_id;
+  document.querySelector('#identity').textContent = 'Welcome, ' + state.contact.name;
   for (const n of document.querySelectorAll('nav button'))
     n.setAttribute('aria-current', n.textContent === area ? 'page' : 'false');
   if (area === areas[0]) await findStorage();
@@ -151,53 +217,163 @@ async function render() {
   else moveOut();
 }
 async function findStorage() {
-  const search = input('City or postal code', 'search', query),
-    date = input('Move-in date', 'date', state.now.slice(0, 10));
-  content.append(
-    el(
-      'div',
-      { class: 'row panel' },
-      field('City or postal code', search),
-      field('Move-in date', date),
-      button('Find units', async () => {
-        query = search.value;
-        await render();
-      })
-    )
+  const params = new URLSearchParams(location.search);
+  const search = input('City or postal code', 'search', params.get('city') || '');
+  const date = input('Move-in date', 'date', params.get('date') || state.now.slice(0, 10));
+  const results = el('div', { class: 'facilities' });
+  const sort = el(
+    'select',
+    { 'aria-label': 'Sort by' },
+    el('option', { value: 'default' }, 'Recommended'),
+    el('option', { value: 'low' }, 'Lowest rent first'),
+    el('option', { value: 'high' }, 'Highest rent first')
   );
-  searchResults = await call('search', { query });
-  if (!searchResults.facilities.length) content.append(para('No facilities match this city or postal code.'));
-  for (const f of searchResults.facilities) {
-    const cards = el('div', { class: 'choices' });
-    for (const t of f.types) {
-      const args = () => ({ facility_id: f.id, unit_type_id: t.id, date: date.value });
-      const info = el('div', {}),
-        name = t.size + ' ' + (t.driveup ? 'drive-up' : 'indoor');
-      cards.append(
+  sort.value = params.get('sort') || 'default';
+  const filters = [
+    ['climate', 'Climate control'],
+    ['driveup', 'Drive-up access'],
+    ['floor', 'Ground floor']
+  ].map(([key, name]) => {
+    const check = input(name, 'checkbox', 'yes');
+    check.checked = params.get(key) === 'yes';
+    return { key, name, check };
+  });
+  function remember() {
+    const url = new URL(location.href);
+    for (const [key, value] of [
+      ['city', search.value.trim()],
+      ['date', date.value],
+      ['sort', sort.value],
+      ...filters.map((f) => [f.key, f.check.checked ? 'yes' : ''])
+    ]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, '', url);
+  }
+  const searchForm = el(
+    'form',
+    {
+      class: 'row panel search',
+      onsubmit: (e) => {
+        e.preventDefault();
+        run(async () => {
+          remember();
+          await render();
+        });
+      }
+    },
+    field('City or postal code', search),
+    field('Move-in date', date),
+    el('button', { type: 'submit' }, 'Find units')
+  );
+  date.onchange = remember;
+  const { facilities } = await call('search', { query: search.value.trim() });
+  const side = el(
+    'aside',
+    { class: 'filters' },
+    el('h2', {}, 'Narrow your search'),
+    field('Sort by', sort),
+    ...filters.map((f) => field(f.name, f.check)),
+    el('hr'),
+    el('h3', {}, 'Move-in costs'),
+    para('Reserve for free. A rental includes a $24 setup fee and a $15 lock.'),
+    button('Clear filters', async () => {
+      for (const f of filters) f.check.checked = false;
+      sort.value = 'default';
+      remember();
+      display();
+    })
+  );
+  function display() {
+    results.replaceChildren();
+    for (const f of facilities) {
+      const types = f.types.filter((t) =>
+        filters.every(({ key, check }) => !check.checked || (key === 'floor' ? t.floor === 1 : t[key]))
+      );
+      if (!types.length) continue;
+      if (sort.value !== 'default')
+        types.sort((a, b) => (a.regular - b.regular) * (sort.value === 'low' ? 1 : -1));
+      const location = el(
+        'article',
+        { class: 'location' },
         el(
-          'section',
-          { class: 'unit' },
-          el('h3', {}, name),
-          para('Floor ' + t.floor + (t.lift ? ' · Lift' : '') + (t.climate ? ' · Climate controlled' : '')),
-          el('p', { class: 'price' }, money(t.regular) + ' / month'),
-          para(t.available.length + ' available'),
-          button('Estimate ' + name, async () => info.replaceChildren(quote(await call('estimate', args())))),
-          action(editReservation ? 'Replace reservation' : 'Reserve ' + name, 'reserve', () => ({
-            ...args(),
-            ...(editReservation ? { reservation_id: editReservation } : {})
-          })),
-          info
+          'div',
+          { class: 'facility' },
+          photo(f),
+          el(
+            'div',
+            {},
+            el('h2', {}, f.name),
+            para(f.city + ' · ' + f.postal),
+            para('Daily access ' + hours(f))
+          )
         )
       );
+      for (const t of types) {
+        const args = () => ({
+          facility_id: f.id,
+          unit_type_id: t.id,
+          date: required(date, 'Choose a move-in date.')
+        });
+        const info = el('div', { class: 'estimate' }),
+          name = t.size + ' ' + (t.driveup ? 'drive-up' : 'indoor');
+        const reserve = action(
+          editReservation ? 'Replace reservation' : 'Reserve ' + name,
+          'reserve',
+          () => ({ ...args(), ...(editReservation ? { reservation_id: editReservation } : {}) })
+        );
+        const choice = el(
+          'section',
+          { class: 'unit' },
+          el(
+            'div',
+            {},
+            el('h3', {}, name),
+            para(
+              'Floor ' + t.floor + (t.lift ? ' · Lift' : '') + (t.climate ? ' · Climate controlled' : '')
+            ),
+            el('small', {}, t.available.length + ' available')
+          ),
+          el(
+            'div',
+            {},
+            el('p', { class: 'price' }, money(t.regular) + ' / month'),
+            t.intro ? el('small', {}, 'Half price for the first month') : null
+          ),
+          t.available.length
+            ? button('Estimate ' + name, async () =>
+                info.replaceChildren(quote(await call('estimate', args())))
+              )
+            : para('Currently full'),
+          t.available.length ? reserve : null,
+          info
+        );
+        location.append(choice);
+      }
+      results.append(location);
     }
-    content.append(
-      section(
-        f.name,
-        para(f.city + ' · ' + f.postal + ' · Access ' + f.opens + ':00–' + f.closes + ':00 ' + f.zone),
-        cards
-      )
-    );
+    if (!results.childElementCount)
+      results.append(para('No facilities match this city or postal code and the selected features.'));
   }
+  for (const node of [sort, ...filters.map((f) => f.check)])
+    node.onchange = () => {
+      remember();
+      display();
+    };
+  display();
+  content.append(searchForm, el('div', { class: 'results' }, results, side));
+}
+function hours(f) {
+  const clock = (h) => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+  return clock(f.opens) + '–' + clock(f.closes) + (f.zone === billingZone ? ' Pacific' : ' Mountain');
+}
+function summary(items) {
+  return el(
+    'div',
+    { class: 'summary-grid' },
+    ...items.map(([label, value]) => el('div', {}, el('small', {}, label), el('strong', {}, value)))
+  );
 }
 function reservations() {
   if (!state.reservations.length)
@@ -205,15 +381,55 @@ function reservations() {
       para('You have no reservations.'),
       button('Find a unit', () => go(areas[0]))
     );
-  for (const q of state.reservations) {
+  for (const q of [...state.reservations].reverse()) {
     const method = select('Checkout method', state.methods),
       open = q.status === 'open';
+    const t = q.terms,
+      f = facilityFor(t),
+      type = f.types.find((item) => item.id === t.unit_type_id);
+    const rental = state.rentals.find((r) => r.id === q.rental_id);
+    const status =
+      {
+        open: 'Reserved',
+        consumed: 'Converted to rental',
+        cancelled: 'Cancelled',
+        expired: 'Expired',
+        replaced: 'Replaced'
+      }[q.status] || 'Previous reservation';
     content.append(
-      section(
-        q.id + ' · ' + q.status,
-        quote(q.terms),
-        ...(open
-          ? [
+      el(
+        'article',
+        {},
+        el(
+          'div',
+          { class: 'facility' },
+          photo(f),
+          el(
+            'div',
+            {},
+            el('span', { class: 'status' }, status),
+            el('h2', {}, f.name + ' · ' + type.size + ' ' + (type.driveup ? 'drive-up' : 'indoor')),
+            para(f.city + ' · ' + f.postal + (rental ? ' · Unit ' + rental.unit : '')),
+            para('Move-in ' + day(t.date))
+          )
+        ),
+        summary([
+          ['Monthly rent', money(t.regular)],
+          ['Move-in total', money(t.total)],
+          [monthName(t.second_month) + ' bill', money(t.next_bill)]
+        ]),
+        open
+          ? para(
+              'Complete your rental by ' +
+                instant(t.expires_at, f.zone) +
+                '. A reservation keeps your rate. Unit assignment happens at checkout.'
+            )
+          : null,
+        el('details', {}, el('summary', {}, 'View original offer and fees'), quote(t)),
+        open
+          ? el(
+              'div',
+              { class: 'actions' },
               field('Checkout method', method),
               action('Review eRental', 'checkout', () => ({ reservation_id: q.id, method: method.value })),
               button('Change unit or date', async () => {
@@ -221,8 +437,8 @@ function reservations() {
                 await go(areas[0]);
               }),
               action('Cancel reservation', 'cancel_reservation', () => ({ reservation_id: q.id }))
-            ]
-          : [])
+            )
+          : null
       )
     );
   }
@@ -238,7 +454,10 @@ function storage() {
         { class: 'row' },
         field('Contact name', name),
         field('Contact email', email),
-        action('Update contact', 'contact', () => ({ name: name.value, email: email.value }))
+        action('Update contact', 'contact', () => ({
+          name: required(name, 'Enter your name.'),
+          email: required(email, 'Enter a valid email address.')
+        }))
       )
     )
   );
@@ -248,10 +467,14 @@ function storage() {
     content.append(
       section(
         'Unit ' + r.unit + ' · ' + r.status,
-        para(f.name + ' · ' + f.opens + ':00–' + f.closes + ':00 ' + f.zone),
+        para(f.name + ' · ' + hours(f)),
         para(
           f.restriction
-            ? f.restriction.reason + ' · ' + f.restriction.starts_at + ' – ' + f.restriction.ends_at
+            ? f.restriction.reason +
+                ' · ' +
+                instant(f.restriction.starts_at, f.zone) +
+                ' – ' +
+                instant(f.restriction.ends_at, f.zone)
             : 'No published gate restriction.'
         ),
         para('Gate access: ' + state.access[r.id].replaceAll('_', ' ')),
@@ -259,7 +482,7 @@ function storage() {
           'At move-in, use the tenant gate control during facility hours and proceed to unit ' +
             r.unit +
             '. Access starts ' +
-            r.terms.starts_at +
+            instant(r.terms.starts_at, f.zone) +
             '.'
         ),
         el(
@@ -272,7 +495,11 @@ function storage() {
         ),
         para('Authorized people: ' + (r.people.join(', ') || 'None')),
         field('Authorized person', person),
-        action('Add person', 'people', () => ({ rental_id: r.id, name: person.value, remove: false })),
+        action('Add person', 'people', () => ({
+          rental_id: r.id,
+          name: required(person, 'Enter the authorized person’s name.'),
+          remove: false
+        })),
         ...r.people.map((name) =>
           action('Remove ' + name, 'people', () => ({ rental_id: r.id, name, remove: true }))
         ),
@@ -284,37 +511,125 @@ function storage() {
     );
   }
 }
+function statementMonths(statement) {
+  const months = new Map();
+  const key = new Intl.DateTimeFormat('sv-SE', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: billingZone
+  });
+  for (const row of statement.rows.filter((row) => row.cents > 0)) {
+    const month = key.format(new Date(row.at)).slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(row);
+  }
+  const groups = [];
+  for (const month of [...months.keys()].sort().reverse()) {
+    const entries = [];
+    let charges = 0;
+    function line(name, detail, value, kind = '') {
+      entries.push(
+        el(
+          'div',
+          { class: 'entry ' + kind },
+          el('div', {}, name, el('small', {}, detail)),
+          el('strong', {}, money(value))
+        )
+      );
+    }
+    for (const charge of months.get(month)) {
+      charges += charge.cents;
+      line(
+        charge.kind === 'move_in' ? 'Move-in rent, setup and lock' : 'Monthly rent',
+        instant(charge.at),
+        charge.cents
+      );
+      for (const credit of statement.rows.filter((c) => c.applies_to === charge.id)) {
+        charges += credit.cents;
+        line(
+          credit.kind === 'cancellation_credit' ? 'Cancellation credit' : 'First-month credit',
+          instant(credit.at),
+          credit.cents
+        );
+      }
+      for (const payment of statement.payments) {
+        for (const part of payment.allocations.filter((a) => a.charge_id === charge.id)) {
+          const source = payment.id.startsWith('auto:')
+            ? 'AutoPay'
+            : payment.id.startsWith('paid:')
+              ? 'Move-in payment'
+              : 'Payment';
+          const status = { submitted: 'Pending', failed: 'Failed', posted: 'Posted' }[payment.status];
+          const detail = [
+            methodName(payment.method),
+            instant(payment.decided_at || payment.at),
+            payment.reason
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          line(
+            source + ' · ' + status,
+            detail,
+            payment.status === 'posted' ? -part.cents : part.cents,
+            'payment'
+          );
+        }
+      }
+    }
+    groups.push(
+      el(
+        'details',
+        { class: 'statement-month', open: groups.length === 0 ? true : null },
+        el('summary', {}, el('span', {}, monthName(month)), 'Charges ' + money(charges)),
+        ...entries
+      )
+    );
+  }
+  return groups;
+}
 function payments() {
   if (!state.rentals.length) content.append(para('Your first statement appears after checkout.'));
   for (const r of state.rentals) {
-    const s = state.statements[r.id],
-      method = select('Payment method', state.methods),
-      amount = input('Amount in cents', 'number', s.available);
+    const bill = state.statements[r.id],
+      method = select('Payment method', state.methods);
+    const amount = input('Amount in dollars', 'number', (bill.available / 100).toFixed(2));
+    amount.step = '0.01';
+    amount.min = '0.01';
+    amount.max = (bill.available / 100).toFixed(2);
+    function paymentArgs() {
+      if (!/^\d+(?:\.\d{1,2})?$/.test(amount.value) || !amount.checkValidity()) {
+        invalid(amount, 'Enter a dollar amount from $0.01 to ' + money(bill.available) + '.');
+      }
+      return { rental_id: r.id, method: method.value, cents: Math.round(Number(amount.value) * 100) };
+    }
+    const ended = ['closed', 'cancelled'].includes(r.status);
+    const autoLabel = r.autopay ? 'Disable AutoPay' : 'Enable AutoPay';
     content.append(
       section(
-        'Statement · ' + r.unit,
-        details([
-          ['Balance due', money(s.balance)],
-          ['Pending', money(s.reserved)],
-          ['Available to pay', money(s.available)],
-          ['AutoPay', r.autopay || 'Off']
+        facilityFor(r.terms).name + ' · Unit ' + r.unit,
+        summary([
+          ['Balance due', money(bill.balance)],
+          ['Payment pending', money(bill.reserved)],
+          ['Available to pay', money(bill.available)],
+          ['AutoPay', methodName(r.autopay)]
         ]),
-        ...s.rows.map((x) => para(x.at.slice(0, 10) + ' · ' + x.kind + ' · ' + money(x.cents))),
-        ...s.payments.map((p) => para(p.id + ' · ' + p.status + ' · ' + money(p.cents))),
-        field('Payment method', method),
-        field('Amount in cents', amount),
-        action('Review payment', 'payment', () => ({
-          rental_id: r.id,
-          method: method.value,
-          cents: Number(amount.value)
-        })),
-        ...['Enable', 'Disable'].map((label) =>
-          action(label + ' AutoPay', 'autopay', () => ({
-            rental_id: r.id,
-            enabled: label === 'Enable',
-            method: method.value
-          }))
-        )
+        el(
+          'div',
+          { class: 'actions' },
+          bill.available || !ended ? field('Payment method', method) : null,
+          bill.available ? field('Amount in dollars', amount) : null,
+          bill.available ? action('Review payment', 'payment', paymentArgs) : null,
+          ended
+            ? null
+            : action(autoLabel, 'autopay', () => ({
+                rental_id: r.id,
+                enabled: !r.autopay,
+                method: method.value
+              }))
+        ),
+        el('h3', {}, 'Monthly statements'),
+        ...statementMonths(bill)
       )
     );
   }
@@ -327,14 +642,18 @@ function moveOut() {
       content.append(
         section(
           'Unit ' + r.unit + ' · ' + r.status,
-          para('Rental ended ' + r.closed_at + '. Future rent and AutoPay have stopped.'),
+          para(
+            'Rental ended ' +
+              instant(r.closed_at, facilityFor(r.terms).zone) +
+              '. Future rent and AutoPay have stopped.'
+          ),
           details([
             ['Final balance', money(bill.balance)],
             ['Payment pending', money(bill.reserved)]
           ]),
           ...state.reports
             .filter((report) => report.rental_id === r.id)
-            .map((report) => para(report.id + ' · ' + report.status))
+            .map((report) => para('Completion report · ' + report.status))
         )
       );
       continue;
@@ -344,14 +663,17 @@ function moveOut() {
     content.append(
       section(
         'Move out · ' + r.unit,
-        para(r.status + ' · Next rent date ' + r.next_month + '-01 (Pacific)'),
+        para(r.status + ' · Next rent date ' + day(r.next_month + '-01') + ' (Pacific)'),
         para(
           r.notice
-            ? r.notice.date + ' · ' + r.notice.status + ' ' + (r.notice.reason || '')
+            ? day(r.notice.date) + ' · ' + r.notice.status + ' ' + (r.notice.reason || '')
             : 'Give at least seven days’ notice.'
         ),
         field('Move-out date', date),
-        action('Save notice', 'notice', () => ({ rental_id: r.id, date: date.value })),
+        action('Save notice', 'notice', () => ({
+          rental_id: r.id,
+          date: required(date, 'Choose a move-out date.')
+        })),
         action('Cancel notice', 'cancel_notice', () => ({ rental_id: r.id })),
         ...checks.map((c, i) => field(['Empty', 'Clean', 'Lock removed'][i], c)),
         action('Report completion', 'report', () => ({
@@ -362,7 +684,7 @@ function moveOut() {
         })),
         ...state.reports
           .filter((x) => x.rental_id === r.id)
-          .map((x) => para(x.id + ' · ' + x.status + ' ' + (x.reason || '')))
+          .map((x) => para('Completion report · ' + x.status + ' ' + (x.reason || '')))
       )
     );
   }
@@ -375,6 +697,8 @@ run(async () => {
   document
     .querySelector('nav')
     .append(...areas.map((n) => button(n, () => go(n))), button('Refresh', render));
+  window.addEventListener('popstate', restoreRoute);
+  window.addEventListener('hashchange', restoreRoute);
   document.querySelector('#confirm').onclick = () => run(confirmAction);
   await render();
 });

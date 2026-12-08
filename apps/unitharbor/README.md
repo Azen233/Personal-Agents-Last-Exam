@@ -23,7 +23,7 @@ Every operation below has the prefix `unitharbor.`. Three read tools serve the p
 | Payments | account | payment, autopay |
 | Move Out | account | notice, cancel_notice, report |
 
-Inputs and exact schemas are in [tools.json](tools.json). Core runtime 1.6.0 / API 1.2.0 and Web Host v1 are pinned to baseline `6933c430942c64f94874083815829e4a4b20920a`. There are no sibling-App or live-service dependencies. The browser test uses the repository's Playwright lockfile.
+Inputs and exact schemas are in [tools.json](tools.json). Core runtime 1.6.0 / API 1.2.0 and Web Host v1 use upstream `40393ae0b3678ed39435542f184b6b4c48c08ea4` with App-local CSS and [licensed facility photographs](gui/photos/CREDITS.md). There are no sibling-App or live-service dependencies. The browser test uses the repository's Playwright lockfile.
 
 ## Billing, events and the clock
 

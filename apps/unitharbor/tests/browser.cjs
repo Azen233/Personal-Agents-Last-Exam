@@ -72,7 +72,17 @@ async function main() {
     const time = (at) => admin('advance_time', { virtual_now: at, request_id: 'clock-' + ++seq });
     await page.goto(host.accessUrl);
     await idle();
+    await page.locator('img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+    assert.equal(await page.locator('.facility img').count(), 3);
     await shot('01-find');
+    await page.getByLabel('Drive-up access').check();
+    assert.equal(await page.locator('.unit').count(), 3);
+    await click('Clear filters');
+    assert.equal(await page.locator('.unit').count(), 9);
+    await page.getByLabel('Sort by').selectOption('high');
+    await page.reload();
+    await idle();
+    assert.equal(await page.getByLabel('Sort by').inputValue(), 'high');
     await page.getByLabel('City or postal code').fill('no-match');
     await click('Find units');
     assert.match(await page.locator('main').innerText(), /No facilities/);
@@ -82,6 +92,15 @@ async function main() {
     await click('Estimate 5x10 indoor');
     await confirm('Reserve 5x10 indoor');
     await click('Reservations');
+    await shot('02-reservation');
+    await page.goBack();
+    await page.getByRole('heading', { name: 'Find Storage', exact: true }).waitFor();
+    await idle();
+    assert.equal(await page.getByLabel('City or postal code').inputValue(), 'Bayhaven');
+    assert.equal(await page.getByLabel('Move-in date').inputValue(), '2026-11-15');
+    await page.goForward();
+    await page.getByRole('heading', { name: 'Reservations', exact: true }).waitFor();
+    await idle();
     await click('Review eRental');
     await shot('02-checkout');
     await click('Confirm');
@@ -90,6 +109,8 @@ async function main() {
     await click('Storage Units');
     await time('2026-11-15T18:00:00Z');
     await click('Refresh');
+    await click('Add person');
+    assert.match(await page.locator('.form-error').innerText(), /name/);
     await page.getByLabel('Authorized person').fill('Avery Lake');
     await confirm('Add person');
     await confirm('Open gate');
@@ -116,9 +137,25 @@ async function main() {
       }
     });
     await click('Refresh');
+    const amount = page.getByLabel('Amount in dollars'),
+      value = await amount.inputValue();
+    for (const invalid of ['', '-2', '1.999', '90000']) {
+      await amount.fill(invalid);
+      await click('Review payment');
+      assert.match(await page.locator('.form-error').innerText(), /dollar amount/);
+      assert.ok(!(await page.locator('dialog').isVisible()));
+    }
+    await amount.fill(value);
     await confirm('Review payment');
+    const statement = await page.locator('main').innerText();
+    assert.match(statement, /AutoPay · Failed/);
+    assert.match(statement, /Payment · Pending/);
+    assert.match(statement, /Card expired/);
+    assert.doesNotMatch(statement, /auto:rental-|paid:rental-|card-valid|monthly_rent|payment-\d/);
     await shot('04-payments');
     await click('Move Out');
+    await click('Save notice');
+    assert.match(await page.locator('.form-error').innerText(), /move-out date/);
     await page.getByLabel('Move-out date').fill('2026-12-08');
     await confirm('Save notice');
     await time('2026-12-08T18:00:00Z');
@@ -139,6 +176,23 @@ async function main() {
     await shot('05-moveout');
     assert.match(await page.locator('main').innerText(), /closed/);
     const final = (await snap()).snapshot.data;
+    await admin('load_seed', { ...build('history', 1), request_id: 'long-history' });
+    await page.evaluate(() => {
+      location.hash = 'Payments';
+    });
+    await page.getByRole('heading', { name: 'Payments', exact: true }).waitFor();
+    await idle();
+    const months = await page.locator('.statement-month').count();
+    assert.ok(months > 10);
+    await page.locator('.statement-month summary').last().click();
+    assert.match(await page.locator('.statement-month').last().innerText(), /Move-in payment · Posted/);
+    await shot('04-history');
+    await page.reload();
+    await idle();
+    assert.equal(await page.locator('.statement-month').count(), months);
+    await click('Reservations');
+    assert.doesNotMatch(await page.locator('main').innerText(), /reservation-1|consumed|T[0-9]{2}:/);
+    await shot('02-rented');
     assert.deepEqual(errors, []);
     assert.equal(final.rentals[0].autopay, null);
     console.log(
@@ -147,6 +201,7 @@ async function main() {
           passed: true,
           browser: browser.version(),
           viewport: [1280, 900],
+          statement_months: months,
           tenant: final.account_id,
           unit: r.unit,
           auto_attempt: pending.id,
