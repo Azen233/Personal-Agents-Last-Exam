@@ -1,0 +1,230 @@
+{
+  "schema": "pale.app-verification.v1",
+  "runtime_version": "1.6.0",
+  "core_api_version": "1.2.0",
+  "app_id": "unitharbor",
+  "app_version": "1.0.0",
+  "package_sha256": "185af34c32d1fbd3331ec39233bb2942864e8336fbf2d9fb8eeb620b4881154b",
+  "node": "v22.16.0",
+  "verified_at": "2026-12-08T06:25:42.090Z",
+  "checks": [
+    {
+      "name": "Manifest, schemas, seed, references, media and declarations load",
+      "status": "passed"
+    },
+    {
+      "name": "business standalone command succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "event-example standalone command succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "Agent discovery excludes administrative tools",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.account",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.search",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.estimate",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_reserve",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_cancel_reservation",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_checkout",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_cancel_rental",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_contact",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_people",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_gate",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_payment",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_autopay",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_notice",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_cancel_notice",
+      "status": "passed"
+    },
+    {
+      "name": "Published input/output for unitharbor.preview_report",
+      "status": "passed"
+    },
+    {
+      "name": "Infra exposes the lifecycle interface and host clock operation",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.advance_time",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.apply_event",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.event_status",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.load_seed",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.reset",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "Agent cannot call env.validate_bundle",
+      "status": "passed"
+    },
+    {
+      "name": "Real MCP business read succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "MCP content and structured result agree",
+      "status": "passed"
+    },
+    {
+      "name": "MCP envelope remains unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Read does not change business data",
+      "status": "passed"
+    },
+    {
+      "name": "Caller cannot override run or role",
+      "status": "passed"
+    },
+    {
+      "name": "Infra loads history, relationships and assets",
+      "status": "passed"
+    },
+    {
+      "name": "Loaded historical records match input",
+      "status": "passed"
+    },
+    {
+      "name": "Invalid history is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Rejected history leaves business state unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Declared incoming event commits",
+      "status": "passed"
+    },
+    {
+      "name": "Event changes business data",
+      "status": "passed"
+    },
+    {
+      "name": "Committed event is queryable",
+      "status": "passed"
+    },
+    {
+      "name": "Identical event retry is deduplicated",
+      "status": "passed"
+    },
+    {
+      "name": "Duplicate has no additional state change",
+      "status": "passed"
+    },
+    {
+      "name": "Same event ID with changed content is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Old version cannot reset a changed App",
+      "status": "passed"
+    },
+    {
+      "name": "A separate run retains its own initial data",
+      "status": "passed"
+    },
+    {
+      "name": "Reset returns ready",
+      "status": "passed"
+    },
+    {
+      "name": "Reset restores the loaded business baseline",
+      "status": "passed"
+    },
+    {
+      "name": "Reset advances epoch",
+      "status": "passed"
+    },
+    {
+      "name": "New MCP process reads persisted App state",
+      "status": "passed"
+    },
+    {
+      "name": "Submitted package remains unchanged",
+      "status": "passed"
+    }
+  ],
+  "stages": [
+    {
+      "name": "business",
+      "status": "passed",
+      "exit_code": 0,
+      "output": "TAP version 13\n# Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation\nok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation\n  ---\n  duration_ms: 84.96776\n  type: 'test'\n  ...\n# Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry\nok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry\n  ---\n  duration_ms: 12.509969\n  type: 'test'\n  ...\n# Subtest: contact, authorized people, facility hours and operator restrictions\nok 3 - contact, authorized people, facility hours and operator restrictions\n  ---\n  duration_ms: 5.221821\n  type: 'test'\n  ...\n# Subtest: report rejection, operator completion and retained balance across rent date\nok 4 - report rejection, operator completion and retained balance across rent date\n  ---\n  duration_ms: 4.279135\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 193.850978\n",
+      "errors": ""
+    },
+    {
+      "name": "event-example",
+      "status": "passed",
+      "exit_code": 0,
+      "output": "Inventory revision 2: facility-02 has no available 5x10 indoor units.\n",
+      "errors": ""
+    }
+  ],
+  "passed": true,
+  "remaining": [
+    "App-specific approved workflow coverage",
+    "Human data/media/provenance review",
+    "Production remote authentication and deployment checks when applicable"
+  ]
+}

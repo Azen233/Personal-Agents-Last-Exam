@@ -1,0 +1,55 @@
+[
+  {
+    "source": "https://www.publicstorage.com/access-reservation",
+    "observed": "2026-12-08T06:19:28.507Z",
+    "title": "Access Your Reservation | Public Storage",
+    "chain": [
+      [
+        200,
+        "https://www.publicstorage.com/access-reservation"
+      ]
+    ],
+    "final": "https://www.publicstorage.com/access-reservation",
+    "passwordFields": 0,
+    "visible_requirements": [
+      "Reservation number",
+      "Matching email or phone"
+    ]
+  },
+  {
+    "source": "https://www.publicstorage.com/simplified/bill-pay/login",
+    "observed": "2026-12-08T06:19:32.308Z",
+    "title": "Pay Your Bill | Public Storage",
+    "chain": [
+      [
+        200,
+        "https://www.publicstorage.com/simplified/bill-pay/login"
+      ]
+    ],
+    "final": "https://www.publicstorage.com/simplified/bill-pay/login",
+    "passwordFields": 0,
+    "visible_requirements": [
+      "Phone number",
+      "ZIP code"
+    ]
+  },
+  {
+    "source": "https://www.publicstorage.com/access-reservation",
+    "actions": [
+      "Open your account flyout menu",
+      "Log In"
+    ],
+    "observed": "2026-12-08T06:20:40.317Z",
+    "title": "Account Log In | Public Storage",
+    "final": "https://www.publicstorage.com/lease/sign-elease",
+    "inputs": [
+      "text",
+      "password",
+      "checkbox"
+    ],
+    "visible_requirements": [
+      "Username",
+      "Password"
+    ]
+  }
+]

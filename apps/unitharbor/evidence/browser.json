@@ -5,6 +5,7 @@
     1280,
     900
   ],
+  "statement_months": 24,
   "tenant": "tenant-01",
   "unit": "F1-201",
   "auto_attempt": "auto:rental-2:2026-12",

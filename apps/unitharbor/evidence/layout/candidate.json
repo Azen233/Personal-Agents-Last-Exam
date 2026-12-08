@@ -1,38 +1,34 @@
 {
  "find": {
   "facts_version": 9,
-  "url": "http://127.0.0.1:63478/",
+  "url": "http://127.0.0.1:64607/",
   "viewport": 1280,
-  "scroll_h": 1520,
+  "scroll_h": 2547,
   "top": {
-   "h": 82,
+   "h": 85,
    "bg": "rgb(255, 255, 255)"
   },
   "side": {
    "w": 0
   },
   "columns": {
-   "n": 1,
-   "w": 844
+   "n": 2,
+   "w": 722
   },
   "content": {
-   "x": 135,
-   "w": 844
+   "x": 133,
+   "w": 841
   },
-  "cards": {
-   "cols": 3,
-   "w": 327,
-   "h": 249
-  },
+  "cards": null,
   "rows": {
-   "w": 1052,
-   "h": 353,
-   "cells": 5
+   "w": 690,
+   "h": 165,
+   "cells": 4
   },
-  "pictures": 0,
+  "pictures": 0.03,
   "type": {
    "body_px": 14,
-   "heading_px": 50
+   "heading_px": 36
   },
   "palette": {
    "page_bg": "rgb(246, 245, 239)",
