@@ -18,9 +18,11 @@ import sys
 from urllib.parse import quote, urlparse
 
 try:
+    from .proposal_reconciliation import audit_summary, read_reconciliation_snapshots, select_scheduled_prs
     from .review_identity import can_self_review
     from .sync_proposals import APIError, GitHub, RateLimited, rate_limit_notice, PROPOSAL_PATH, decode_file, field, track
 except ImportError:
+    from proposal_reconciliation import audit_summary, read_reconciliation_snapshots, select_scheduled_prs
     from review_identity import can_self_review
     from sync_proposals import APIError, GitHub, RateLimited, rate_limit_notice, PROPOSAL_PATH, decode_file, field, track
 
@@ -463,14 +465,13 @@ class Lifecycle:
         # Check every PR sharing a head: GitHub statuses belong to commits, not PRs.
         opened = list(self.api.pages(f"{self.base}/pulls", state="open", base="main"))
         if scheduled and numbers is None:
-            # Recent activity catches dropped events; an hourly shard revisits
-            # every open PR daily without 188 full validations every hour.
-            cutoff = self.now - timedelta(hours=2)
-            numbers = {p["number"] for p in opened if p["number"] % 24 == self.now.hour
-                       or timestamp(p.get("updated_at", "1970-01-01T00:00:00Z")) >= cutoff}
+            snapshots = read_reconciliation_snapshots(self.api, opened, self.rules)
+            numbers = select_scheduled_prs(opened, snapshots, self.now,
+                                          limit=self.rules.get("scheduled_head_limit", 40))
         heads = {p["head"]["sha"] for p in opened if numbers is None or p["number"] in numbers}
         groups = {}
         errors = []
+        failed_heads = set()
         for pr in opened:
             if pr["head"]["sha"] not in heads:
                 continue
@@ -478,6 +479,7 @@ class Lifecycle:
                 context = self.context(pr)
             except (ValueError, UnicodeError) as error:
                 errors.append(f"#{pr['number']}: {error}")
+                failed_heads.add(pr["head"]["sha"])
                 groups.setdefault(pr["head"]["sha"], []).append((pr["number"], "pending", "Lifecycle metadata requires maintainer review"))
                 continue
             # The comment log, not workflow delivery order, determines transitions.
@@ -539,18 +541,25 @@ class Lifecycle:
                 # GitHub retains a completed check's old conclusion when only
                 # status is changed. Always replace the conclusion explicitly.
                 "status": "completed",
+                "completed_at": iso(self.now),
                 "conclusion": "success" if status == "success" else "action_required",
                 "details_url": f"https://github.com/{self.api.repository}/pull/{number}",
-                "output": {"title": description, "summary": "\n".join(f"PR #{n}: {d}" for n, _, d in rows)}}
+                "output": {"title": description, "summary": audit_summary(
+                    "\n".join(f"PR #{n}: {d}" for n, _, d in rows), head,
+                    [n for n, _, _ in rows], self.now, successful=head not in failed_heads)}}
             if existing:
                 previous = max(existing, key=lambda x: x["id"])
                 if (previous.get("status") == payload["status"]
                         and previous.get("conclusion") == payload.get("conclusion")
-                        and (previous.get("output") or {}).get("title") == description):
+                        and previous.get("completed_at") == payload["completed_at"]
+                        and previous.get("output") == payload["output"]):
                     continue
                 payload.pop("head_sha")
                 self.api.request(f"{self.base}/check-runs/{previous['id']}", "PATCH", payload)
             else:
+                # The audit time is captured at run start; avoid relying on a
+                # later server-default started_at when creating a completed check.
+                payload["started_at"] = iso(self.now)
                 self.api.request(f"{self.base}/check-runs", "POST", payload)
             print(f"{head[:10]}: {status}: {description}")
         if errors:
@@ -561,13 +570,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "MatrAIx-ai/Personal-Agents-Last-Exam"))
     parser.add_argument("--prs", default=os.environ.get("PR_NUMBERS", ""), help="Comma-separated PR numbers for targeted recovery")
+    parser.add_argument("--scheduled-scan", action="store_true", default=os.environ.get("SCHEDULED_SCAN") == "true",
+                        help="Use the bounded, fair scheduled scan for manual recovery")
     parser.add_argument("--recover-rejected", action="store_true", default=os.environ.get("RECOVER_REJECTED") == "true")
     args = parser.parse_args()
+    numbers = parse_pr_numbers(args.prs)
+    if args.scheduled_scan and numbers is not None:
+        raise ValueError("Scheduled scan cannot be combined with explicit PR numbers")
     api = GitHub(args.repository, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
     lifecycle = Lifecycle(api, policy())
     event_name = os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()) if os.environ.get("GITHUB_EVENT_PATH") else {}
-    numbers = parse_pr_numbers(args.prs)
     if args.recover_rejected and not numbers:
         raise ValueError("Recovery of previously rejected commands requires explicit PR numbers")
     if event_name == "issue_comment":
@@ -584,7 +597,8 @@ def main():
         if not numbers:
             opened = list(api.pages(f"/repos/{args.repository}/pulls", state="open", base="main"))
             numbers = {p["number"] for p in opened if p["head"]["sha"] == trusted_run["head_sha"]}
-    lifecycle.reconcile(numbers, scheduled=event_name == "schedule", recover_rejected=args.recover_rejected)
+    lifecycle.reconcile(numbers, scheduled=event_name == "schedule" or args.scheduled_scan,
+                        recover_rejected=args.recover_rejected)
 
 
 def parse_pr_numbers(value):
