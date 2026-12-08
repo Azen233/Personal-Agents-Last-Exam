@@ -5,13 +5,15 @@
 ## 1. App and domains
 
 - **Authors / GitHub handles (required):** [@Azen233](https://github.com/Azen233), proposal author and proposed App maintainer. Prepared with AI assistance.
-- **Reference app or website / URL (required):** The Google Maps driving directions page puts an editable list of destinations beside a map. ErrandLoop adds pickup windows, time at each counter and a record of what the driver actually collected. [Google Maps Directions](https://www.google.com/maps/dir/) · [Example Seattle drive with two intermediate stops](https://www.google.com/maps/dir/?api=1&origin=Seattle+Center%2C+Seattle%2C+WA&destination=Gas+Works+Park%2C+Seattle%2C+WA&waypoints=Pike+Place+Market%2C+Seattle%2C+WA%7CBallard+Locks%2C+Seattle%2C+WA&travelmode=driving)
+- **Reference app or website / URL (required):** Google Maps https://www.google.com/maps/dir/
 - **Primary domain (required):** Travel & commuting
 - **Secondary domains (optional):** None
 
 ## 2. What you plan to build
 
 **✍️ Your answer (required):** ErrandLoop is a small route planner for a person driving home with several things to do. A shopper can give the assistant a tailor's closing time, a cake pickup window and a request to buy ice cream last. The assistant can compare stop orders, save one, then revise the unfinished part of the trip when a shop sends a delay. The traveler can open the trip later and see what still needs doing and why the route changed.
+
+The Google Maps driving directions page puts an editable list of destinations beside a map. ErrandLoop adds pickup windows, time at each counter and a record of what the driver actually collected. [Google Maps Directions](https://www.google.com/maps/dir/) · [Example Seattle drive with two intermediate stops](https://www.google.com/maps/dir/?api=1&origin=Seattle+Center%2C+Seattle%2C+WA&destination=Gas+Works+Park%2C+Seattle%2C+WA&waypoints=Pike+Place+Market%2C+Seattle%2C+WA%7CBallard+Locks%2C+Seattle%2C+WA&travelmode=driving)
 
 | Workflow | Actions available to the assistant | Result the user can inspect |
 | --- | --- | --- |
