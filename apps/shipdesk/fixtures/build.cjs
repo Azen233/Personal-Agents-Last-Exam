@@ -323,8 +323,20 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
               outcome: variant === 2 ? 'completed' : 'missed',
               reason:
                 variant === 2
-                  ? pick('visit', ['Collected at reception', 'Handed over by sender'])
-                  : pick('miss', ['Side gate locked', 'Parcel was not set out'])
+                  ? pick('visit', [
+                      'Handed over by ' + source.name,
+                      'Collected at the designated location',
+                      'Sender met carrier outside',
+                      'Picked up the marked ' + package_type,
+                      origin === 'addr-home' ? 'Collected at the front entrance' : 'Released by reception'
+                    ])
+                  : pick('miss', [
+                      'Parcel was not set out',
+                      'No matching ' + package_type + ' found',
+                      'Sender requested a later visit',
+                      'Access blocked during the route',
+                      origin === 'addr-home' ? 'Side gate locked' : 'Office closed when carrier arrived'
+                    ])
             })
           );
           if (variant === 2) {

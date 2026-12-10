@@ -54,6 +54,7 @@ const bySource = {},
   books = new Set(),
   sizes = new Set(),
   weights = new Set(),
+  reasons = new Set(),
   instructions = {},
   lags = new Set(),
   used = {},
@@ -88,7 +89,10 @@ for (let sender = 1; sender <= 6; sender++) {
       synthetic++;
       if (type === 'labels' || type === 'ledger') modeled++;
     }
-  for (const p of data.pickups) inc(instructions, p.instructions);
+  for (const p of data.pickups) {
+    inc(instructions, p.instructions);
+    if (p.reason) reasons.add(p.reason);
+  }
   for (const l of data.labels) {
     const p = l.parcel;
     const q = postage(p, l.origin, l.destination, l.service);
@@ -114,6 +118,7 @@ assert.ok(
     sizes.size > 100 &&
     weights.size > 100 &&
     lags.size > 30 &&
+    reasons.size > 8 &&
     Object.keys(instructions).length > 25
 );
 assert.ok(Object.values(months).every((m) => m.authored.labels > 0));
@@ -154,6 +159,7 @@ console.log(
       weights: weights.size,
       scans,
       distinct_scan_hour_offsets: lags.size,
+      distinct_pickup_reasons: reasons.size,
       distinct_instructions: Object.keys(instructions).length,
       max_instruction_frequency: Math.max(...Object.values(instructions)),
       ...census

@@ -88,6 +88,13 @@ async function main() {
     );
     assert.ok(new Set(Object.values(monthly)).size > 1);
     assert.ok(partial.data.labels.every((l) => l.purchased_at < partial.virtual_now));
+    const publicDates = {};
+    for (const row of require('../postal.cjs').records) {
+      const source = (publicDates[row.source_id] ??= new Set());
+      const date = row.date || row.effective;
+      if (date && date >= '2025-01-01' && date <= '2026-12-31') source.add(date);
+    }
+    const combined = new Set([...dates, ...Object.values(publicDates).flatMap((set) => [...set])]);
     console.log(
       JSON.stringify(
         {
@@ -95,6 +102,13 @@ async function main() {
           provenance: 'Synthetic sender transactions only. Exclude the shared postal catalog from sender totals.',
           public_calendar: require('../fixtures/postal-holidays.json'),
           distinct_utc_dates: dates.size,
+          public_dates_in_window: Object.fromEntries(
+            Object.entries(publicDates).map(([id, set]) => [id, { count: set.size, dates: [...set].sort() }])
+          ),
+          distinct_dates_including_public: combined.size,
+          monthly_combined_dates: Object.fromEntries(
+            Object.keys(monthlyRecords).sort().map((m) => [m, [...combined].filter((d) => d.startsWith(m)).length])
+          ),
           first_date: [...dates].sort()[0],
           last_date: [...dates].sort().at(-1),
           monthly_distinct_dates: Object.fromEntries(
