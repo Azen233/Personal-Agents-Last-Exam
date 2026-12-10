@@ -4,11 +4,7 @@ const { createHash } = require('node:crypto');
 const { purchaseRoute } = require('./label-target.cjs');
 
 const day = 86400000;
-const services = [
-  { id: 'ground', base: 420, days: 5 },
-  { id: 'priority', base: 720, days: 3 },
-  { id: 'express', base: 1290, days: 1 }
-];
+const { services, postage, businessDate } = require('./postal.cjs');
 const fail = (code, message = code.replaceAll('_', ' ')) => {
   throw Object.assign(new Error(message), { code });
 };
@@ -38,10 +34,9 @@ function rates(data, parcel, now) {
     fail('invalid_ship_date');
   const dimensions = [parcel.length_cm, parcel.width_cm, parcel.height_cm];
   if (!dimensions.every((v) => Number.isInteger(v) && v > 0 && v <= 100)) fail('invalid_dimensions');
-  const grams = Math.max(parcel.weight_g, Math.ceil(dimensions.reduce((a, b) => a * b, 1) / 5));
-  if (!Number.isInteger(parcel.weight_g) || parcel.weight_g < 1 || grams > 30000) fail('invalid_weight');
-  const packaging = { envelope: 0, box: 60, tube: 120 }[parcel.package_type];
-  if (!Number.isInteger(packaging)) fail('invalid_package_type');
+  if (!Number.isInteger(parcel.weight_g) || parcel.weight_g < 1 || parcel.weight_g > 30000)
+    fail('invalid_weight');
+  if (!['envelope', 'box', 'tube'].includes(parcel.package_type)) fail('invalid_package_type');
   return services.map((service) => ({
     ...route,
     service: service.id,
@@ -49,16 +44,11 @@ function rates(data, parcel, now) {
     destination: { ...to },
     parcel: { ...parcel },
     tariff_revision: data.tariff_revision,
-    cents:
-      service.base +
-      Math.abs(to.zone - from.zone) * 45 +
-      Math.ceil(grams / 500) * 35 +
-      packaging +
-      (data.tariff_revision - 1) * 50,
+    cents: postage(parcel, from, to, service.id).cents,
     handover_at: iso(midnight + 18 * 3600000),
     print_until: iso(midnight + 18 * 3600000),
-    estimated_from: iso(midnight + service.days * day).slice(0, 10),
-    estimated_to: iso(midnight + (service.days + 1) * day).slice(0, 10),
+    estimated_from: businessDate(midnight, service.min),
+    estimated_to: businessDate(midnight, service.days),
     pickup_eligible: true
   }));
 }
@@ -79,13 +69,16 @@ function makePdf(label) {
     'Postage: USD ' + (label.cents / 100).toFixed(2),
     'Label ' + label.id
   ];
-  const bars = Array.from(label.tracking_id.slice(3), (digit, i) =>
-    (42 + 8 * i) + ' 100 ' + (1 + parseInt(digit, 16) % 4) + ' 28 re f'
+  const bars = Array.from(
+    label.tracking_id.slice(3),
+    (digit, i) => 42 + 8 * i + ' 100 ' + (1 + (parseInt(digit, 16) % 4)) + ' 28 re f'
   ).join(' ');
   const stream =
     'BT /F1 10 Tf 38 360 Td 20 TL ' +
     lines.map((s) => '(' + s.split('—').map(escape).join('\\227') + ') Tj T*').join('\n') +
-    ' ET\n' + bars + '\n';
+    ' ET\n' +
+    bars +
+    '\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -136,7 +129,13 @@ function purchase(ctx, data, quote, service) {
     purchase_sequence: sequence,
     purchased_at: ctx.virtual_now,
     refund_before: iso(Date.parse(ctx.virtual_now) + 30 * day),
-    tracking_id: 'SD-' + createHash('sha256').update(data.account_id + '/' + sequence).digest('hex').slice(0, 12).toUpperCase(),
+    tracking_id:
+      'SD-' +
+      createHash('sha256')
+        .update(data.account_id + '/' + sequence)
+        .digest('hex')
+        .slice(0, 12)
+        .toUpperCase(),
     status: 'awaiting_handover',
     scans: [],
     provenance: 'synthetic'

@@ -11,6 +11,10 @@ async function main() {
   const s = await session(),
     evidence = [];
   try {
+    const publicPage = (await s.read('dashboard', { view: 'postal', offset: 68 })).details;
+    assert.equal(publicPage.total, 1788);
+    assert.equal(publicPage.records[0].provenance, 'real');
+    assert.equal(publicPage.records[0].cents.length, 8);
     let baseline;
     for (let pass = 0; pass < 2; pass++) {
       const first = await s.buy(),
@@ -29,9 +33,12 @@ async function main() {
       const refund = s.success(await s.write('refund_request', { id: second.id }));
       // The task was written for Apt 4. Moving the saved entry after purchase
       // must not retarget either the scan or the refund to Apt 5.
-      s.success(await s.write('address_save', {
-        saved_address_id: 'saved-family', catalog_address_id: 'addr-apt5'
-      }));
+      s.success(
+        await s.write('address_save', {
+          saved_address_id: 'saved-family',
+          catalog_address_id: 'addr-apt5'
+        })
+      );
       const before = (await s.snap()).snapshot;
       for (const [key, code] of [
         [route, 'ambiguous_target'],
@@ -53,8 +60,11 @@ async function main() {
         )
       );
       const visited = (await s.read('dashboard')).details;
-      assert.equal(visited.pickups.find(p => p.id === pick.id).status, 'completed');
-      assert.deepEqual(visited.labels.map(l => l.status), ['awaiting_handover', 'awaiting_handover']);
+      assert.equal(visited.pickups.find((p) => p.id === pick.id).status, 'completed');
+      assert.deepEqual(
+        visited.labels.map((l) => l.status),
+        ['awaiting_handover', 'awaiting_handover']
+      );
       s.success(
         await s.event('carrier_scan', {
           ...route,
@@ -64,8 +74,8 @@ async function main() {
         })
       );
       const scanned = (await s.read('dashboard')).details;
-      assert.equal(scanned.labels.find(l => l.id === first.id).status, 'accepted');
-      assert.equal(scanned.labels.find(l => l.id === second.id).status, 'awaiting_handover');
+      assert.equal(scanned.labels.find((l) => l.id === first.id).status, 'accepted');
+      assert.equal(scanned.labels.find((l) => l.id === second.id).status, 'awaiting_handover');
       const decision = { ...route, select: 'latest', outcome: 'approved', provider_reference: 'ref-001' };
       s.success(await s.event('refund_result', decision));
       s.success(await s.event('refund_result', decision));
@@ -73,7 +83,7 @@ async function main() {
       assert.equal(result.ledger.length, 3);
       assert.equal(result.ledger[2].cents, -second.cents);
       assert.equal(result.ledger[2].label_id, second.id);
-      assert.equal(result.refunds.find(r => r.id === refund.id).status, 'approved');
+      assert.equal(result.refunds.find((r) => r.id === refund.id).status, 'approved');
       if (pass === 0) baseline = result;
       else {
         for (const records of ['labels', 'pickups', 'refunds', 'ledger']) {
@@ -100,7 +110,12 @@ async function main() {
     const label = await s.buy();
     s.success(await s.write('refund_request', { id: label.id }));
     s.success(
-      await s.event('carrier_scan', { ...route, select: 'latest', status: 'accepted', facility_id: 'depot' })
+      await s.event('carrier_scan', {
+        ...route,
+        select: 'latest',
+        status: 'accepted',
+        facility_id: 'depot'
+      })
     );
     const pending = (await s.snap()).snapshot;
     assert.equal(pending.data.refunds[0].ineligible_reason, 'carrier_accepted');
@@ -137,6 +152,7 @@ async function main() {
           passed: true,
           replays: evidence,
           checks: [
+            'paged public postal rates',
             'original bytes',
             'foreign run denied',
             'parent permission denied',

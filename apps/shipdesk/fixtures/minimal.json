@@ -10,7 +10,7 @@
       "name": "Rowan Lake",
       "street": "48 Alder Walk",
       "unit": "",
-      "city": "Fernhaven",
+      "city": "Eugene, OR",
       "postal": "97403",
       "zone": 1,
       "requires_unit": false
@@ -20,7 +20,7 @@
       "name": "Morgan Reed",
       "street": "701 Orchard Way",
       "unit": "Apt 4",
-      "city": "Larkspur Falls",
+      "city": "Hubbard, OR",
       "postal": "97032",
       "zone": 2,
       "requires_unit": true
@@ -30,7 +30,7 @@
       "name": "Lee Hart",
       "street": "215 Mill Court",
       "unit": "",
-      "city": "Westmere",
+      "city": "Lopez Island, WA",
       "postal": "98261",
       "zone": 3,
       "requires_unit": false
@@ -40,7 +40,7 @@
       "name": "Sam Bay",
       "street": "9 Switchback Trail",
       "unit": "",
-      "city": "Juniper Ridge",
+      "city": "Sisters, OR",
       "postal": "97759",
       "zone": 4,
       "requires_unit": false
@@ -50,7 +50,7 @@
       "name": "Avery Park",
       "street": "82 Foundry Mews",
       "unit": "",
-      "city": "Westmere",
+      "city": "Lopez Island, WA",
       "postal": "98261",
       "zone": 5,
       "requires_unit": false
@@ -60,7 +60,7 @@
       "name": "Riley Glen",
       "street": "340 Harbor Arcade",
       "unit": "",
-      "city": "Rainport",
+      "city": "Port Townsend, WA",
       "postal": "98368",
       "zone": 6,
       "requires_unit": false
@@ -70,7 +70,7 @@
       "name": "Morgan Reed",
       "street": "701 Orchard Way",
       "unit": "Apt 5",
-      "city": "Larkspur Falls",
+      "city": "Hubbard, OR",
       "postal": "97032",
       "zone": 1,
       "requires_unit": true
@@ -80,7 +80,7 @@
       "name": "Casey Brook",
       "street": "72 Wren Terrace",
       "unit": "",
-      "city": "Elmstead",
+      "city": "Silverton, OR",
       "postal": "97381",
       "zone": 2,
       "requires_unit": true

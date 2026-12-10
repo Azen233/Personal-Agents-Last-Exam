@@ -37,15 +37,22 @@ async function main() {
         d = (await s.read('dashboard')).details;
       assert.ok(d.labels.length > 0);
       if (sender === 1) {
-        const holiday = d.labels.find(l => l.purchased_at.startsWith('2026-11-25'));
+        const holiday = d.labels.find((l) => l.purchased_at.startsWith('2026-11-25'));
         assert.equal(holiday.ship_date, '2026-11-27');
       }
-      const records = require('../plugin.cjs').records(snapshot.data);
+      const records = require('../plugin.cjs')
+        .records(snapshot.data)
+        .filter((r) => r.provenance === 'synthetic');
       for (const r of records) {
         const at =
           r.created_at || r.purchased_at || r.at || r.requested_at || r.visited_at || r.pickup_date;
         dates.add(at.slice(0, 10));
-        for (const other of [r.visited_at, r.decided_at, r.accepted_at, ...(r.scans || []).map(scan => scan.at)]) {
+        for (const other of [
+          r.visited_at,
+          r.decided_at,
+          r.accepted_at,
+          ...(r.scans || []).map((scan) => scan.at)
+        ]) {
           if (other) dates.add(other.slice(0, 10));
         }
         const month = at.slice(0, 7);
@@ -62,7 +69,8 @@ async function main() {
       }
       senders.push({
         account: d.account_id,
-        records: snapshot.resources.quality.counts.records,
+        records: records.length,
+        loaded_including_shared_catalog: snapshot.resources.quality.counts.records,
         assets: snapshot.resources.quality.counts.assets,
         data_sha256: crypto.createHash('sha256').update(JSON.stringify(snapshot.data)).digest('hex')
       });
@@ -84,13 +92,16 @@ async function main() {
       JSON.stringify(
         {
           passed: true,
-          provenance: 'synthetic sender transactions',
+          provenance: 'Synthetic sender transactions only. Exclude the shared postal catalog from sender totals.',
           public_calendar: require('../fixtures/postal-holidays.json'),
           distinct_utc_dates: dates.size,
           first_date: [...dates].sort()[0],
           last_date: [...dates].sort().at(-1),
-          monthly_distinct_dates: Object.fromEntries(Object.keys(monthlyRecords).sort().map(month =>
-            [month, [...dates].filter(date => date.startsWith(month)).length])),
+          monthly_distinct_dates: Object.fromEntries(
+            Object.keys(monthlyRecords)
+              .sort()
+              .map((month) => [month, [...dates].filter((date) => date.startsWith(month)).length])
+          ),
           monthly_purchases: monthly,
           monthly_records: monthlyRecords,
           total,

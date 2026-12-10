@@ -5,7 +5,84 @@ const { iso, day } = require('../shipping.cjs');
 const initial = require('./minimal.json'),
   identity = require('./binding.json'),
   policies = require('./policies.json');
-const holidays = require('./postal-holidays.json').dates;
+const { businessDate, zoneFor } = require('../postal.cjs');
+const places = require('./places.json');
+const books = [
+  '97403 97032 98261 97759 97205 98368 97032 97381',
+  '98101 94103 98109 83702 98103 99201 94103 98004',
+  '10001 11201 10003 02108 10011 19103 11201 07030',
+  '60601 53202 60614 48226 60607 55401 53202 60201',
+  '78701 75201 78704 77002 78702 85004 75201 78664',
+  '80202 84101 80203 80302 80204 80903 84101 80521'
+];
+function addressBook(data, sender, choose) {
+  const zips = books[sender - 1].split(' ');
+  // A saved apartment pair deliberately shares a building but not a unit.
+  const first = [
+    'Terry',
+    'Jules',
+    'Quinn',
+    'Robin',
+    'Jo',
+    'Reese',
+    'Drew',
+    'Kit',
+    'Charlie',
+    'Rio',
+    'Lynn',
+    'Dana'
+  ];
+  const last = [
+    'West',
+    'Quill',
+    'Stone',
+    'Hill',
+    'Reed',
+    'Shore',
+    'Lake',
+    'Vega',
+    'Sage',
+    'Hale',
+    'Perry',
+    'Dale'
+  ];
+  const streets = [
+    'Aster',
+    'Grove',
+    'Vale',
+    'Petal',
+    'Orchid',
+    'Bluff',
+    'Wren',
+    'Clay',
+    'Garland',
+    'Maple',
+    'Dune'
+  ];
+  data.catalog.forEach((a, i) => {
+    const k = i === 6 ? 1 : i;
+    const postal = zips[i];
+    Object.assign(a, {
+      postal,
+      city: places[postal][0],
+      zone: zoneFor(zips[0], postal),
+      street:
+        33 +
+        sender * 117 +
+        k * 13 +
+        ' ' +
+        choose('street' + k, streets) +
+        ' ' +
+        choose('suffix' + k, ['Way', 'Court', 'Lane', 'Place']),
+      name: i ? choose('first' + k, first) + ' ' + choose('last' + k, last) : a.name
+    });
+    if (a.unit) a.unit = 'Apt ' + (sender * 3 + (i === 6 ? 2 : 1));
+  });
+  data.saved_addresses = data.saved_addresses.filter(
+    (_, i) => i !== 7 && i !== [3, 4, 5, 2, 6, 1][sender - 1]
+  );
+}
+
 const names = [
   'ordinary',
   'incomplete-address',
@@ -85,6 +162,7 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
         .digest();
       return choices[hash.readUInt32BE() % choices.length];
     }
+    addressBook(data, sender, choose);
     // Explicit boundary mailings and a pre-Thanksgiving parcel exercise the calendar.
     const plannedDays = { '5/0/0': 1, '1/22/1': 25, '1/23/1': 30 };
     for (let month = 0; month < 24; month++) {
@@ -92,14 +170,22 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
       for (let slot = 0; slot < count; slot++) {
         const key = month + '/' + slot;
         const pick = (column, values) => choose(key + '/' + column, values);
-        const date = plannedDays[sender + '/' + key] ?? (1 + slot * 14 + pick('day', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
+        const date =
+          plannedDays[sender + '/' + key] ??
+          1 + slot * 14 + pick('day', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
         const at = Date.UTC(
           2025,
           month,
           date,
           pick('hour', [7, 8, 9, 11, 12, 14, 15, 17, 19, 20]),
-          pick('minute', Array.from({ length: 60 }, (_, m) => m)),
-          pick('second', Array.from({ length: 60 }, (_, s) => s))
+          pick(
+            'minute',
+            Array.from({ length: 60 }, (_, m) => m)
+          ),
+          pick(
+            'second',
+            Array.from({ length: 60 }, (_, s) => s)
+          )
         );
         if (at >= Date.parse(cutoff)) continue;
         ctx.virtual_now = iso(at);
@@ -114,42 +200,59 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
           'recipient',
           data.catalog.filter((a) => a.id !== origin && a.id !== 'addr-incomplete')
         );
-        const [package_type, length_cm, width_cm, height_cm, weight_g] = pick('contents', [
-          ['envelope', 24, 17, 1, 85],
-          ['envelope', 32, 24, 2, 215],
-          ['tube', 64, 8, 8, 470],
-          ['box', 23, 15, 11, 840],
-          ['box', 32, 26, 18, 1750],
-          ['box', 14, 12, 8, 325],
-          ['box', 45, 29, 24, 4100]
-        ]);
-        // Historical senders postpone handover on published postal holidays.
-        const deferred = holidays.includes(iso(at + day).slice(0, 10));
-        const draft = createDraft(
-          recipient.id,
-          iso(at + (deferred ? 2 : 1) * day).slice(0, 10),
-          weight_g + pick('packing', [0, 7, 24, 38]),
-          {
-            origin: { catalog_address_id: origin },
-            package_type,
-            length_cm,
-            width_cm,
-            height_cm
-          }
-        );
+        const integer = (key, lo, hi) =>
+          lo +
+          pick(
+            key,
+            Array.from({ length: hi - lo + 1 }, (_, i) => i)
+          );
+        const package_type = pick('contents', ['envelope', 'envelope', 'tube', 'box', 'box', 'box', 'box']);
+        const [length_cm, width_cm, height_cm, weight_g] =
+          package_type === 'envelope'
+            ? [
+                integer('long', 20, 36),
+                integer('short', 12, 19),
+                integer('thick', 1, 3),
+                integer('mass', 54, 363)
+              ]
+            : package_type === 'tube'
+              ? ((diameter) => [integer('roll', 35, 81), diameter, diameter, integer('mass', 250, 1080)])(
+                  integer('diameter', 5, 12)
+                )
+              : ((length, width, height) => [
+                  length,
+                  width,
+                  height,
+                  Math.ceil((length * width * height * integer('density', 42, 225)) / 1000) +
+                    integer('packing', 45, 210)
+                ])(integer('long', 25, 53), integer('short', 15, 24), integer('thick', 6, 15));
+        const shipDate = businessDate(at, 1);
+        const draft = createDraft(recipient.id, shipDate, weight_g, {
+          origin: { catalog_address_id: origin },
+          package_type,
+          length_cm,
+          width_cm,
+          height_cm
+        });
         const label = purchase(
           draft,
           pick('service', ['ground', 'ground', 'ground', 'priority', 'priority', 'express'])
         );
         const variant = pick('outcome', [0, 1, 2, 2, 2, 3, 4, 5]);
-        const facility = pick('facility', [
-          'Fernhaven depot',
-          'Westmere sorting office',
-          'Rainport station'
-        ]);
-        function after(hours, action) {
-          const delay = pick('delay-' + hours, Array.from({ length: 60 }, (_, minute) => minute));
-          const timestamp = at + hours * 3600000 + delay * 60000 + (deferred && hours >= 24 ? day : 0);
+        const source = data.catalog.find((a) => a.id === origin);
+        const facility = source.city + ' station';
+        const handover = Date.parse(shipDate) + integer('arrival', 510, 920) * 60000;
+        const accepted = handover + integer('intake', 9, 128) * 60000;
+        const delivered =
+          Date.parse(
+            businessDate(
+              Date.parse(shipDate),
+              integer('days', label.service === 'express' ? 1 : 2, label.service === 'ground' ? 5 : 3)
+            )
+          ) +
+          integer('delivery', 540, 1130) * 60000;
+        const transit = accepted + Math.floor(((delivered - accepted) * integer('progress', 18, 79)) / 100);
+        function after(timestamp, action) {
           if (timestamp < Date.parse(cutoff)) {
             ctx.virtual_now = iso(timestamp);
             action();
@@ -172,14 +275,14 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
         }
         if (variant < 2) {
           let refund;
-          after(1, () => {
+          after(at + integer('request', 8, 290) * 60000, () => {
             refund = call('refund_request', { id: label.id });
           });
           if (variant === 1)
-            after(24, () =>
+            after(accepted, () =>
               event('carrier_scan', { label_id: label.id, status: 'accepted', facility_id: facility })
             );
-          after(30, () =>
+          after(accepted + integer('decision', 93, 2470) * 60000, () =>
             event('refund_result', {
               refund_request_id: refund.id,
               outcome: variant ? 'denied' : 'approved',
@@ -191,14 +294,30 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
         } else if (variant < 4) {
           const pickup = call('pickup_book', {
             label_ids: [label.id],
-            instructions: pick('instructions', [
-              'Ring at reception',
-              'Blue bin by side door',
-              'Mailroom shelf B',
-              'Ask for the studio manager'
-            ])
+            instructions:
+              pick(
+                'where',
+                origin === 'addr-home'
+                  ? [
+                      'Under the porch bench',
+                      'Inside the screen door',
+                      'Beside the planter',
+                      'In the covered bin',
+                      'At the side gate'
+                    ]
+                  : ['At reception', 'On the dispatch cart', 'In the parcel room', 'At the loading desk']
+              ) +
+              pick('note', [
+                '. Ring once.',
+                '. Please avoid the bell.',
+                '. Use the ramp.',
+                '. Ask for ' + source.name.split(' ')[0] + '.',
+                '. Take only the marked ' + package_type + '.',
+                '. Call on arrival.',
+                '. Look for the ' + pick('color', ['red', 'blue', 'green', 'white']) + ' tag.'
+              ])
           });
-          after(26, () =>
+          after(handover, () =>
             event('pickup_result', {
               pickup_id: pickup.id,
               outcome: variant === 2 ? 'completed' : 'missed',
@@ -209,18 +328,18 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
             })
           );
           if (variant === 2) {
-            for (const [hours, status] of [
-              [27, 'accepted'],
-              [48, 'in_transit'],
-              [72, 'delivered']
+            for (const [timestamp, status, site] of [
+              [accepted, 'accepted', facility],
+              [transit, 'in_transit', source.city + ' processing center'],
+              [delivered, 'delivered', recipient.city + ' delivery unit']
             ]) {
-              after(hours, () =>
-                event('carrier_scan', { label_id: label.id, status, facility_id: facility })
+              after(timestamp, () =>
+                event('carrier_scan', { label_id: label.id, status, facility_id: site })
               );
             }
           }
         } else if (variant === 4)
-          after(24, () =>
+          after(accepted, () =>
             event('carrier_scan', { label_id: label.id, status: 'accepted', facility_id: facility })
           );
       }
@@ -247,7 +366,8 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
   };
   bundle.dataset.dataset_id = 'shipdesk-' + kind + '-' + sender;
   if (kind === 'history') {
-    bundle.dataset.description = 'Synthetic domestic postage history for ' + account;
+    bundle.dataset.description =
+      'Shared postal catalog plus synthetic domestic postage history for ' + account;
     bundle.dataset.sources[0].generation.parameters = { sender, cutoff };
   }
   for (const label of data.labels) {
@@ -280,6 +400,7 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
       extensions: []
     });
   }
+
   const assets = bundle.catalog.assets;
   if (
     assets.length > 32 ||

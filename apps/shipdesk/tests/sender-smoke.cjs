@@ -43,7 +43,7 @@ async function trial(fixture) {
     const { labels, ledger, refunds } = result.details;
     assert.equal(labels.length, 1);
     assert.equal(ledger.length, 1);
-    assert.equal(ledger[0].cents, 595);
+    assert.equal(ledger[0].cents, 1200);
     if (fixture === 'refund-race') {
       assert.equal(refunds[0].status, 'pending');
       assert.equal(refunds[0].ineligible_reason, 'carrier_accepted');

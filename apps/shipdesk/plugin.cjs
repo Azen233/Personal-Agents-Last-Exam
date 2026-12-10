@@ -1,4 +1,5 @@
 'use strict';
+const { records: publicRecords } = require('./postal.cjs');
 const { saveAddress } = require('./label-target.cjs');
 const { rates, purchase, next, find, fail, iso, services } = require('./shipping.cjs');
 const { refundReason, requestRefund, pickupTerms, applyEvent } = require('./handover.cjs');
@@ -67,6 +68,8 @@ function summary(d, now) {
 function workspace(d, now, view, offset = 0) {
   if (!view) return summary(d, now);
   const page = (rows) => rows.slice(offset, offset + 8);
+  if (view === 'postal')
+    return { total: publicRecords.length, records: structuredClone(page(publicRecords)) };
   const recent = (rows) => [...rows].reverse();
   const result = {
     now,
@@ -266,7 +269,14 @@ function handleTool(ctx, d, name, a) {
   }
   return { data: d, result: { details } };
 }
-const records = (d) => [...d.drafts, ...d.labels, ...d.ledger, ...d.refunds, ...d.pickups];
+const records = (d) => [
+  ...publicRecords,
+  ...d.drafts,
+  ...d.labels,
+  ...d.ledger,
+  ...d.refunds,
+  ...d.pickups
+];
 module.exports = {
   validateSeed,
   handleTool,

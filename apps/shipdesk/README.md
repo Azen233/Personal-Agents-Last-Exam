@@ -16,7 +16,7 @@ Open the private URL it prints. The command uses an isolated temporary run. The 
 
 Open the access link printed by the host. In Prepare shipment, confirm both addresses, save the parcel and compare rates. Review a service and confirm the purchase, then download the synthetic PDF in Shipping history. Book pickup or preview and request a refund in their respective views. Refresh reads the same Agent MCP state. Use a fresh run with the scenario profile for read-only access. The Agent cannot call Infra operations.
 
-Rates are integer USD cents. Ground, priority and express start at 420, 720 and 1290 cents. Add 45 cents per zone difference and 35 cents per started 500 g of billable weight. Billable grams are the larger of actual grams and cubic centimetres divided by five, rounded up. Envelope, box and tube surcharges are 0, 60 and 120 cents. The only tariff update accepts revision 1 to 2 under schedule `tariff-2026-12` and adds 50 cents. Each dimension is 1–100 cm, with a 30 kg billable limit. Estimates span 5–6, 3–4 and 1–2 calendar days respectively. Pickup closes at 08:00 UTC and print/handover at 18:00 UTC on the ship date. Open quotes expire after 15 minutes. Charge and credit are simulated.
+Quotes use the [dated retail tables](fixtures/retail.json) in USD cents. The [source and model notes](POSTAL.md) explain zone estimation, dimensions, holiday handling and historical limits. The scenario tariff revision invalidates open quotes without inventing a price increase. Each dimension is 1–100 cm, actual weight is at most 30 kg and only regular parcel sizes are supported. Pickup closes at 08:00 UTC and print/handover at 18:00 UTC on the ship date. Open quotes expire after 15 minutes. Charge and credit are simulated.
 
 A saved address refers to the seed catalog. Purchase freezes both address IDs and their postal terms. For one matching purchase the route selector accepts either ordering or none. For multiple matches it orders by purchase time and sequence. The Infra connection supplies events and clock advances. A completed pickup records a visit. Only an explicit scan changes custody.
 
@@ -35,7 +35,7 @@ npx playwright install chromium
 node apps/shipdesk/tests/browser.cjs .artifacts/shipdesk-browser
 ```
 
-The registration maps PDF reads to the parent label permission. Direct resource reads also honor the optional relationship expiry checked against the runtime clock. The registration and shared access check require Infra review. Public USPS materials cited in the approved proposal informed workflows. All identities, tariffs, addresses and PDFs are synthetic.
+The registration maps PDF reads to the parent label permission. Direct resource reads also honor the optional relationship expiry checked against the runtime clock. The registration and shared access check require Infra review. Public USPS materials cited in the approved proposal informed workflows. Identities, street addresses and PDFs are synthetic. The shared reference catalog is available through shipdesk.dashboard with view postal and offset.
 
 ### Loading another starting situation
 

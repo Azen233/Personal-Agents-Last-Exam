@@ -55,7 +55,7 @@ test('quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
   const { ctx, data, call, quote, event } = desk();
   const q = quote();
   assert.equal(q.options.length, 3);
-  assert.equal(q.options[0].cents, 595);
+  assert.equal(q.options[0].cents, 1200);
   data.payment = 'declined';
   assert.throws(() => call('purchase', { id: q.id, service: 'ground' }), { code: 'payment_declined' });
   assert.equal(data.ledger.length, 0);
