@@ -1,46 +1,186 @@
 {
   "passed": true,
-  "provenance": "synthetic sender transactions",
+  "provenance": "Synthetic sender transactions only. Exclude the shared postal catalog from sender totals.",
   "public_calendar": {
-    "source": "https://about.usps.com/newsroom/events/",
-    "collected": "2026-12-07",
-    "timezone": "America/Los_Angeles",
-    "provenance": "public calendar dates",
-    "license": "Factual dates only. No site text, graphics or branding are bundled.",
-    "dates": [
+    "opm-2025": [
+      "2025-01-01",
+      "2025-01-20",
+      "2025-02-17",
+      "2025-05-26",
+      "2025-06-19",
+      "2025-07-04",
+      "2025-09-01",
+      "2025-10-13",
+      "2025-11-11",
+      "2025-11-27",
+      "2025-12-25"
+    ],
+    "usps-mourning": [
+      "2025-01-09"
+    ],
+    "usps-2026": [
+      "2026-01-01",
+      "2026-01-19",
+      "2026-02-16",
+      "2026-05-25",
+      "2026-06-19",
+      "2026-07-04",
+      "2026-09-07",
+      "2026-10-12",
       "2026-11-11",
       "2026-11-26",
       "2026-12-25"
     ]
   },
-  "distinct_utc_dates": 267,
+  "distinct_utc_dates": 271,
+  "public_dates_in_window": {
+    "geonames": {
+      "count": 0,
+      "dates": []
+    },
+    "opm-2025": {
+      "count": 11,
+      "dates": [
+        "2025-01-01",
+        "2025-01-20",
+        "2025-02-17",
+        "2025-05-26",
+        "2025-06-19",
+        "2025-07-04",
+        "2025-09-01",
+        "2025-10-13",
+        "2025-11-11",
+        "2025-11-27",
+        "2025-12-25"
+      ]
+    },
+    "usps-mourning": {
+      "count": 1,
+      "dates": [
+        "2025-01-09"
+      ]
+    },
+    "usps-2026": {
+      "count": 11,
+      "dates": [
+        "2026-01-01",
+        "2026-01-19",
+        "2026-02-16",
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-04",
+        "2026-09-07",
+        "2026-10-12",
+        "2026-11-11",
+        "2026-11-26",
+        "2026-12-25"
+      ]
+    },
+    "standards": {
+      "count": 0,
+      "dates": []
+    },
+    "notice-20241006": {
+      "count": 0,
+      "dates": []
+    },
+    "notice-20250119": {
+      "count": 1,
+      "dates": [
+        "2025-01-19"
+      ]
+    },
+    "notice-20250713": {
+      "count": 1,
+      "dates": [
+        "2025-07-13"
+      ]
+    },
+    "notice-20251005": {
+      "count": 1,
+      "dates": [
+        "2025-10-05"
+      ]
+    },
+    "notice-20260118": {
+      "count": 1,
+      "dates": [
+        "2026-01-18"
+      ]
+    },
+    "notice-20260406": {
+      "count": 1,
+      "dates": [
+        "2026-04-26"
+      ]
+    },
+    "notice-20260712": {
+      "count": 1,
+      "dates": [
+        "2026-07-12"
+      ]
+    },
+    "notice-20261004": {
+      "count": 1,
+      "dates": [
+        "2026-10-04"
+      ]
+    }
+  },
+  "distinct_dates_including_public": 291,
+  "monthly_combined_dates": {
+    "2025-01": 8,
+    "2025-02": 14,
+    "2025-03": 7,
+    "2025-04": 9,
+    "2025-05": 11,
+    "2025-06": 15,
+    "2025-07": 8,
+    "2025-08": 10,
+    "2025-09": 16,
+    "2025-10": 13,
+    "2025-11": 17,
+    "2025-12": 12,
+    "2026-01": 17,
+    "2026-02": 8,
+    "2026-03": 8,
+    "2026-04": 13,
+    "2026-05": 16,
+    "2026-06": 12,
+    "2026-07": 11,
+    "2026-08": 13,
+    "2026-09": 14,
+    "2026-10": 18,
+    "2026-11": 13,
+    "2026-12": 8
+  },
   "first_date": "2025-01-01",
   "last_date": "2026-12-31",
   "monthly_distinct_dates": {
-    "2025-01": 6,
-    "2025-02": 10,
+    "2025-01": 5,
+    "2025-02": 13,
     "2025-03": 7,
-    "2025-04": 8,
-    "2025-05": 11,
-    "2025-06": 16,
+    "2025-04": 9,
+    "2025-05": 10,
+    "2025-06": 15,
     "2025-07": 7,
-    "2025-08": 12,
-    "2025-09": 16,
-    "2025-10": 11,
-    "2025-11": 18,
-    "2025-12": 10,
-    "2026-01": 14,
-    "2026-02": 8,
+    "2025-08": 10,
+    "2025-09": 15,
+    "2025-10": 12,
+    "2025-11": 16,
+    "2025-12": 11,
+    "2026-01": 15,
+    "2026-02": 7,
     "2026-03": 8,
     "2026-04": 12,
     "2026-05": 15,
-    "2026-06": 10,
-    "2026-07": 9,
-    "2026-08": 11,
-    "2026-09": 13,
-    "2026-10": 19,
-    "2026-11": 10,
-    "2026-12": 6
+    "2026-06": 11,
+    "2026-07": 10,
+    "2026-08": 13,
+    "2026-09": 14,
+    "2026-10": 18,
+    "2026-11": 11,
+    "2026-12": 7
   },
   "monthly_purchases": {
     "2025-02": 6,
@@ -99,38 +239,44 @@
     {
       "account": "sender-01",
       "records": 96,
+      "loaded_including_shared_catalog": 1884,
       "assets": 0,
-      "data_sha256": "981f6ed12a66f4e483a58cb6dbc7516a886a5120ba17fadd8b22c69adb6ff1bc"
+      "data_sha256": "a5df3cee59f9e1315247fb5f0645d23686627cb68b1127c94b662de0e23630a3"
     },
     {
       "account": "sender-02",
       "records": 91,
+      "loaded_including_shared_catalog": 1879,
       "assets": 0,
-      "data_sha256": "eb442e1e22307c6e414d8b9fb8fa575aaef8b955af5d3f1339cb0e4a2dccd8fb"
+      "data_sha256": "92f7f7a3868bdb258eb1ae999b914ad1f9d25b4b712f06516f4c9fa8f3761efd"
     },
     {
       "account": "sender-03",
       "records": 99,
+      "loaded_including_shared_catalog": 1887,
       "assets": 0,
-      "data_sha256": "a1a7ef231c47484e9a6362a59c77c4ae42d4e0fde9d4ac183c3474e2f940a30c"
+      "data_sha256": "0dcc7d58271f1130455cf09c097a3f80e2753bb9692c42cec93659e758e25b94"
     },
     {
       "account": "sender-04",
       "records": 64,
+      "loaded_including_shared_catalog": 1852,
       "assets": 0,
-      "data_sha256": "6b52e93b9a9b09c12369f063878e8d3102cf05cb5d28f3bf162774be0882cf71"
+      "data_sha256": "cc547ce49ab48a19c6e1961e1ca42ffce8c122be074a0b8ff381ee9e465ec4b8"
     },
     {
       "account": "sender-05",
       "records": 98,
+      "loaded_including_shared_catalog": 1886,
       "assets": 0,
-      "data_sha256": "6e5686a650e7832902367c90d2df63d7a44965e3eb888ed3dd1a825da5ea4cc1"
+      "data_sha256": "23db941d2cdbf18340fd344599c106fcad397ef3ac8b7e5302cefd09e2ae7880"
     },
     {
       "account": "sender-06",
       "records": 80,
+      "loaded_including_shared_catalog": 1868,
       "assets": 0,
-      "data_sha256": "d4a6a8cfa83fc7267b256514db8098a609b15ce3d79fc276996b2fdf2d3e0b6d"
+      "data_sha256": "c6450a44c106850ec40c9868941bd448c098f15f2f63244f545b75342c49a723"
     }
   ],
   "smoke": [

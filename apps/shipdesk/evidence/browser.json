@@ -1,1 +1,11 @@
-{"passed":true,"browser":"158.0.8127.37","viewport":[1280,900],"workflows":5,"pdf_sha256":"78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c","page_errors":[]}
+{
+  "passed": true,
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1280,
+    900
+  ],
+  "workflows": 5,
+  "pdf_sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+  "page_errors": []
+}

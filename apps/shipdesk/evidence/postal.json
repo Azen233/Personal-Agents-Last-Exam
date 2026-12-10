@@ -1,0 +1,498 @@
+{
+  "passed": true,
+  "labels": 135,
+  "byService": {
+    "ground": 69,
+    "priority": 44,
+    "express": 22
+  },
+  "distinct_rate_rows_used": 76,
+  "books": 6,
+  "sizes": 131,
+  "weights": 132,
+  "scans": 179,
+  "distinct_scan_hour_offsets": 93,
+  "distinct_pickup_reasons": 26,
+  "distinct_instructions": 44,
+  "max_instruction_frequency": 3,
+  "public_by_source": {
+    "geonames": 42,
+    "opm-2025": 11,
+    "usps-mourning": 1,
+    "usps-2026": 11,
+    "standards": 3,
+    "notice-20241006": 215,
+    "notice-20250119": 215,
+    "notice-20250713": 215,
+    "notice-20251005": 215,
+    "notice-20260118": 215,
+    "notice-20260406": 215,
+    "notice-20260712": 215,
+    "notice-20261004": 215
+  },
+  "shared_public": 1788,
+  "synthetic": 528,
+  "modeled_labels_and_ledger": 292,
+  "other_synthetic": 236,
+  "public_percent": 77.2,
+  "real_private": 0,
+  "monthly": {
+    "2025-01": {
+      "available": {
+        "notice-20241006": 215,
+        "notice-20250119": 215,
+        "opm-2025": 2,
+        "usps-mourning": 1
+      },
+      "authored": {
+        "drafts": 2,
+        "labels": 2,
+        "pickups": 1,
+        "refunds": 1,
+        "ledger": 3
+      },
+      "purchases_by_table": {
+        "notice-20241006": 1,
+        "notice-20250119": 1
+      },
+      "new_dated_public": 218,
+      "dated_public_percent": 96.04,
+      "real_private": 0
+    },
+    "2025-02": {
+      "available": {
+        "notice-20250119": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 6,
+        "labels": 6,
+        "pickups": 1,
+        "ledger": 8,
+        "refunds": 4
+      },
+      "purchases_by_table": {
+        "notice-20250119": 6
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 3.85,
+      "real_private": 0
+    },
+    "2025-03": {
+      "available": {
+        "notice-20250119": 215
+      },
+      "authored": {
+        "drafts": 4,
+        "labels": 4,
+        "refunds": 2,
+        "ledger": 6,
+        "pickups": 2
+      },
+      "purchases_by_table": {
+        "notice-20250119": 4
+      },
+      "new_dated_public": 0,
+      "dated_public_percent": 0,
+      "real_private": 0
+    },
+    "2025-04": {
+      "available": {
+        "notice-20250119": 215
+      },
+      "authored": {
+        "drafts": 6,
+        "labels": 6,
+        "pickups": 2,
+        "ledger": 7,
+        "refunds": 2
+      },
+      "purchases_by_table": {
+        "notice-20250119": 6
+      },
+      "new_dated_public": 0,
+      "dated_public_percent": 0,
+      "real_private": 0
+    },
+    "2025-05": {
+      "available": {
+        "notice-20250119": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "pickups": 4,
+        "ledger": 5
+      },
+      "purchases_by_table": {
+        "notice-20250119": 5
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 5,
+      "real_private": 0
+    },
+    "2025-06": {
+      "available": {
+        "notice-20250119": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 10,
+        "labels": 10,
+        "ledger": 12,
+        "refunds": 3,
+        "pickups": 4
+      },
+      "purchases_by_table": {
+        "notice-20250119": 10
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 2.5,
+      "real_private": 0
+    },
+    "2025-07": {
+      "available": {
+        "notice-20250119": 215,
+        "notice-20250713": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 3,
+        "labels": 3,
+        "ledger": 3,
+        "pickups": 2
+      },
+      "purchases_by_table": {
+        "notice-20250119": 3
+      },
+      "new_dated_public": 216,
+      "dated_public_percent": 95.15,
+      "real_private": 0
+    },
+    "2025-08": {
+      "available": {
+        "notice-20250713": 215
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "refunds": 2,
+        "ledger": 7,
+        "pickups": 2
+      },
+      "purchases_by_table": {
+        "notice-20250713": 5
+      },
+      "new_dated_public": 0,
+      "dated_public_percent": 0,
+      "real_private": 0
+    },
+    "2025-09": {
+      "available": {
+        "notice-20250713": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 7,
+        "labels": 7,
+        "pickups": 3,
+        "ledger": 7,
+        "refunds": 2
+      },
+      "purchases_by_table": {
+        "notice-20250713": 7
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 3.7,
+      "real_private": 0
+    },
+    "2025-10": {
+      "available": {
+        "notice-20250713": 215,
+        "notice-20251005": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "pickups": 4,
+        "ledger": 6,
+        "refunds": 1
+      },
+      "purchases_by_table": {
+        "notice-20251005": 5
+      },
+      "new_dated_public": 216,
+      "dated_public_percent": 91.14,
+      "real_private": 0
+    },
+    "2025-11": {
+      "available": {
+        "notice-20251005": 215,
+        "opm-2025": 2
+      },
+      "authored": {
+        "drafts": 10,
+        "labels": 10,
+        "ledger": 11,
+        "pickups": 3,
+        "refunds": 2
+      },
+      "purchases_by_table": {
+        "notice-20251005": 10
+      },
+      "new_dated_public": 2,
+      "dated_public_percent": 5.26,
+      "real_private": 0
+    },
+    "2025-12": {
+      "available": {
+        "notice-20251005": 215,
+        "opm-2025": 1
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "refunds": 2,
+        "ledger": 6,
+        "pickups": 1
+      },
+      "purchases_by_table": {
+        "notice-20251005": 5
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 5,
+      "real_private": 0
+    },
+    "2026-01": {
+      "available": {
+        "notice-20251005": 215,
+        "notice-20260118": 215,
+        "usps-2026": 2
+      },
+      "authored": {
+        "drafts": 7,
+        "labels": 7,
+        "ledger": 9,
+        "pickups": 2,
+        "refunds": 2
+      },
+      "purchases_by_table": {
+        "notice-20251005": 5,
+        "notice-20260118": 2
+      },
+      "new_dated_public": 217,
+      "dated_public_percent": 88.93,
+      "real_private": 0
+    },
+    "2026-02": {
+      "available": {
+        "notice-20260118": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "pickups": 4,
+        "ledger": 5
+      },
+      "purchases_by_table": {
+        "notice-20260118": 5
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 5,
+      "real_private": 0
+    },
+    "2026-03": {
+      "available": {
+        "notice-20260118": 215
+      },
+      "authored": {
+        "drafts": 3,
+        "labels": 3,
+        "ledger": 3,
+        "pickups": 2
+      },
+      "purchases_by_table": {
+        "notice-20260118": 3
+      },
+      "new_dated_public": 0,
+      "dated_public_percent": 0,
+      "real_private": 0
+    },
+    "2026-04": {
+      "available": {
+        "notice-20260118": 215,
+        "notice-20260406": 215
+      },
+      "authored": {
+        "drafts": 5,
+        "labels": 5,
+        "pickups": 3,
+        "ledger": 5,
+        "refunds": 1
+      },
+      "purchases_by_table": {
+        "notice-20260118": 5
+      },
+      "new_dated_public": 215,
+      "dated_public_percent": 91.88,
+      "real_private": 0
+    },
+    "2026-05": {
+      "available": {
+        "notice-20260406": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 7,
+        "labels": 7,
+        "pickups": 3,
+        "ledger": 9,
+        "refunds": 3
+      },
+      "purchases_by_table": {
+        "notice-20260406": 7
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 3.33,
+      "real_private": 0
+    },
+    "2026-06": {
+      "available": {
+        "notice-20260406": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 4,
+        "labels": 4,
+        "pickups": 4,
+        "ledger": 4
+      },
+      "purchases_by_table": {
+        "notice-20260406": 4
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 5.88,
+      "real_private": 0
+    },
+    "2026-07": {
+      "available": {
+        "notice-20260406": 215,
+        "notice-20260712": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 6,
+        "labels": 6,
+        "ledger": 7,
+        "refunds": 3,
+        "pickups": 2
+      },
+      "purchases_by_table": {
+        "notice-20260406": 4,
+        "notice-20260712": 2
+      },
+      "new_dated_public": 216,
+      "dated_public_percent": 90,
+      "real_private": 0
+    },
+    "2026-08": {
+      "available": {
+        "notice-20260712": 215
+      },
+      "authored": {
+        "drafts": 7,
+        "labels": 7,
+        "refunds": 2,
+        "ledger": 8,
+        "pickups": 3
+      },
+      "purchases_by_table": {
+        "notice-20260712": 7
+      },
+      "new_dated_public": 0,
+      "dated_public_percent": 0,
+      "real_private": 0
+    },
+    "2026-09": {
+      "available": {
+        "notice-20260712": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 6,
+        "labels": 6,
+        "pickups": 3,
+        "ledger": 7,
+        "refunds": 2
+      },
+      "purchases_by_table": {
+        "notice-20260712": 6
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 4,
+      "real_private": 0
+    },
+    "2026-10": {
+      "available": {
+        "notice-20260712": 215,
+        "notice-20261004": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 9,
+        "labels": 9,
+        "pickups": 4,
+        "ledger": 10,
+        "refunds": 1
+      },
+      "purchases_by_table": {
+        "notice-20261004": 8,
+        "notice-20260712": 1
+      },
+      "new_dated_public": 216,
+      "dated_public_percent": 86.75,
+      "real_private": 0
+    },
+    "2026-11": {
+      "available": {
+        "notice-20261004": 215,
+        "usps-2026": 2
+      },
+      "authored": {
+        "drafts": 6,
+        "labels": 6,
+        "pickups": 4,
+        "refunds": 1,
+        "ledger": 7
+      },
+      "purchases_by_table": {
+        "notice-20261004": 6
+      },
+      "new_dated_public": 2,
+      "dated_public_percent": 7.69,
+      "real_private": 0
+    },
+    "2026-12": {
+      "available": {
+        "notice-20261004": 215,
+        "usps-2026": 1
+      },
+      "authored": {
+        "drafts": 2,
+        "labels": 2,
+        "pickups": 1,
+        "refunds": 1,
+        "ledger": 2
+      },
+      "purchases_by_table": {
+        "notice-20261004": 2
+      },
+      "new_dated_public": 1,
+      "dated_public_percent": 11.11,
+      "real_private": 0
+    }
+  }
+}

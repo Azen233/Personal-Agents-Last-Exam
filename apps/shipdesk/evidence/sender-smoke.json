@@ -41,8 +41,8 @@
             "id": "label-3"
           },
           "status": "ok",
-          "bytes": 1167,
-          "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c"
+          "bytes": 1166,
+          "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0"
         },
         {
           "tool": "shipdesk.dashboard",
@@ -53,7 +53,7 @@
             {
               "id": "charge-4",
               "label_id": "label-3",
-              "cents": 595,
+              "cents": 1200,
               "at": "2026-11-27T12:00:00Z",
               "provenance": "synthetic"
             }
@@ -96,7 +96,7 @@
             {
               "id": "charge-4",
               "label_id": "label-3",
-              "cents": 595,
+              "cents": 1200,
               "at": "2026-11-27T12:00:00Z",
               "provenance": "synthetic"
             }

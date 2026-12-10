@@ -6,21 +6,22 @@
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 1167,
-      "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c",
-      "net_cents": 595
+      "pdf_bytes": 1166,
+      "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+      "net_cents": 1200
     },
     {
       "run": 2,
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 1167,
-      "sha256": "78c56384d358dc111e88b745f466a00ace95d15ac8889ebf3ea35d297cb1296c",
-      "net_cents": 595
+      "pdf_bytes": 1166,
+      "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+      "net_cents": 1200
     }
   ],
   "checks": [
+    "paged public postal rates",
     "original bytes",
     "foreign run denied",
     "parent permission denied",

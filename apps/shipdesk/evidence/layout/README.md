@@ -4,7 +4,7 @@
 
 The public [USPS pickup form](https://tools.usps.com/schedule-pickup-steps.htm) and ShipDesk's `/pickup` were opened before a booking at 1280 × 900. The repository's `gui-layout-compare` skill measured one live pair at **0.58** against its **0.50** threshold. Both show a single-column pickup form. USPS collects the address from the visitor. ShipDesk uses the sender's saved locations and additionally asks which eligible packages to collect. Its header and taller form sections account for much of the difference.
 
-## Four signed-in states submitted for N/A agreement
+## Four signed-in states accepted as N/A in the [December 9 review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7549785787)
 
 On December 7, 2026 Pacific I opened the official [Click-N-Ship entry](https://cns.usps.com/) from [USPS online shipping](https://www.usps.com/ship/online-shipping.htm) in a new Chrome context. The entry returned HTTP 200, then the identity provider issued two redirects and the browser showed the Click-N-Ship sign-in screen. The [observed navigation chain](access.json) retains HTTP statuses and the page title with all query strings and fragments removed. The four workflows share that gate. No account, payment or shipment was created. Their matching states are documented individually below. A redacted same-state capture from a consenting account holder would allow further comparison.
 
