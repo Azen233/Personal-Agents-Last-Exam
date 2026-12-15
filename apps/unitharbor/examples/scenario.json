@@ -4,7 +4,7 @@
   "operation": "unitharbor.inventory_update",
   "payload": {
     "facility_id": "facility-02",
-    "unit_type_id": "type-5x10-indoor",
+    "unit_type_id": "offer-02-02",
     "expected_revision": 1,
     "new_revision": 2,
     "available_unit_ids": []
