@@ -1,0 +1,185 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "unitharbor",
+  "timezone": "America/Los_Angeles",
+  "product": "Public Storage",
+  "seed_files": [
+    "evidence/data/audit-seed.json"
+  ],
+  "labels": "evidence/data/labels.json",
+  "selection": "Seven California facility snapshots with uniform 6am–10pm access, a self rating at zero miles and explicit four-month offers. 71 of 74 qualifying offers after excluding three vehicle listings, no listing links. Historical price views use the same published terms. One shared catalogue across eight history accounts.",
+  "product_counts": [
+    {
+      "kind": "facilities",
+      "query": "San Francisco reference results, before anonymization. Seed combines one SF and six Sacramento sites.",
+      "count": 69,
+      "captured": "2026-12-01"
+    },
+    {
+      "kind": "offers",
+      "query": "Qualifying published offers across the seven selected facility extracts",
+      "count": 74,
+      "captured": "2026-12-14"
+    }
+  ],
+  "clocks": {
+    "evidence/data/audit-seed.json": "2026-12-31T23:59:59-08:00"
+  },
+  "product_domains": [
+    "publicstorage.com"
+  ],
+  "pictures": {
+    "policy": "Unbranded illustrative corridor photographs, details in gui/photos/CREDITS.md",
+    "licence": "CC BY 4.0, CC0 and public domain"
+  },
+  "kinds": [
+    {
+      "kind": "facilities",
+      "path": "facilities",
+      "id_field": "id",
+      "date_field": "observed",
+      "public": true,
+      "catalogue": true,
+      "time_sensitive": true,
+      "text_policy": "facts-only",
+      "identifying_fields": [
+        "address",
+        "phone",
+        "url"
+      ],
+      "picture_fields": [
+        "photo"
+      ]
+    },
+    {
+      "kind": "offers",
+      "path": "offers",
+      "id_field": "id",
+      "date_field": "observed",
+      "public": true,
+      "catalogue": true,
+      "time_sensitive": true,
+      "text_policy": "facts-only",
+      "filters": [
+        "band",
+        "ground",
+        "lift",
+        "climate",
+        "driveup"
+      ],
+      "distribution_fields": [
+        "band",
+        "size"
+      ]
+    },
+    {
+      "kind": "reservations",
+      "path": "reservations",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant reservations are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "rentals",
+      "path": "rentals",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant rentals are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "ledger",
+      "path": "ledger",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant ledger are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "payments",
+      "path": "payments",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant payments are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "reports",
+      "path": "reports",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant reports are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "changes",
+      "path": "changes",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant changes are not published by the operator. Generated through the App."
+    },
+    {
+      "kind": "events",
+      "path": "events",
+      "id_field": "id",
+      "date_field": "day",
+      "public": false,
+      "people": "invented",
+      "reason": "Private tenant events are not published by the operator. Generated through the App."
+    }
+  ],
+  "local_collection": [
+    {
+      "kind": "facilities",
+      "records": 7,
+      "pages": 7,
+      "raw_files": 7,
+      "raw_bytes": 30247,
+      "raw_list_sha256": "a71edcabe2ad1f0fda9b42b2f3cc75812b146919eff2287e865593dd72f6fe63",
+      "by_source": {
+        "storage-public": 7
+      },
+      "by_month": {
+        "2026-12": 7
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "kind": "offers",
+      "records": 74,
+      "pages": 7,
+      "raw_files": 7,
+      "raw_bytes": 30247,
+      "raw_list_sha256": "a71edcabe2ad1f0fda9b42b2f3cc75812b146919eff2287e865593dd72f6fe63",
+      "by_source": {
+        "storage-public": 74
+      },
+      "by_month": {
+        "2026-12": 74
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    }
+  ],
+  "leak_scan": {
+    "run_at": "2026-12-14",
+    "terms": 21,
+    "hits": 0,
+    "covers": [
+      "address",
+      "phone",
+      "url"
+    ]
+  }
+}

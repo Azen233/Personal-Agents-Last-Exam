@@ -30,7 +30,7 @@ function build(kind = 'new', tenantNumber = 1, cutoff = '2027-01-01T07:59:59Z') 
   Object.assign(binding.accounts[0], { account_id: data.account_id, owner_person_id: data.owner_person_id });
   const historic = kind === 'history',
     start = historic ? '2025-01-' + String(1 + (tenantNumber - 1) * 3).padStart(2, '0') : '2026-11-15';
-  const facility = data.facilities[(tenantNumber - 1) % 3],
+  const facility = data.facilities[(tenantNumber - 1) % data.facilities.length],
     type = facility.types[tenantNumber % 3];
   const now = historic
     ? cutoff

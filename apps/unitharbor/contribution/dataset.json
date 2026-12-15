@@ -4,13 +4,14 @@
   "version": "1.0.0",
   "description": "Revised scope agreed on 2026-12-14 before collection (PR 278, comment 7719349795). Supersedes proposal line 44. Use public Public Storage facility facts, hours, unit sizes and features, online and in-store rents, promotions and fees. Replace names and relocate addresses. Keep raw pages local. Mark earlier rates filled unless documented by a dated observation. Tenant bookings, ledgers, access and move-outs remain synthetic because they are private.",
   "record_source_ids": [
-    "authored"
+    "authored",
+    "storage-public"
   ],
   "sources": [
     {
       "source_id": "authored",
       "kind": "synthetic",
-      "description": "Hand-authored synthetic records; no external collection.",
+      "description": "Invented tenants, occupancy and payment events. Earlier rent terms are filled from current offers.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
@@ -22,13 +23,26 @@
         "seed": null,
         "parameters": {}
       }
+    },
+    {
+      "source_id": "storage-public",
+      "kind": "collected",
+      "description": "Public Storage California facility pages. Seven indexed extracts, observed 2026-12-14. Anonymized facilities and current offers. Historical terms are estimates.",
+      "uri": "https://www.publicstorage.com/",
+      "license": "Published factual values only. No redistribution of product prose, images or raw pages.",
+      "usage": "permitted",
+      "collection": {
+        "method": "Public search index facility results. Local line extracts only. Day precision, Pacific midnight.",
+        "collected_at": "2026-12-14T08:00:00Z"
+      },
+      "generation": null
     }
   ],
   "transformations": [
     "Normalized timestamps and account IDs; records and assets declared separately."
   ],
   "expected_counts": {
-    "records": 0,
+    "records": 78,
     "assets": 0
   },
   "quality_policy": {

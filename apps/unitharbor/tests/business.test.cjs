@@ -34,8 +34,8 @@ const choice = { facility_id: 'facility-01', unit_type_id: 'type-5x10-indoor', d
 test('reservation, immutable quote, failed competing checkout and scheduled cancellation', () => {
   const s = session(),
     q = s.call('reserve', choice);
-  assert.equal(q.terms.first, 3450);
-  assert.equal(q.terms.credit, 3335);
+  assert.equal(q.terms.first, 12500);
+  assert.equal(q.terms.credit, 12083);
   assert.equal(s.data.ledger.length, 0);
   assert.throws(() => s.call('checkout', { reservation_id: q.id, method: 'card-declined' }), {
     code: 'payment_declined'
@@ -49,7 +49,7 @@ test('reservation, immutable quote, failed competing checkout and scheduled canc
     code: 'reservation_consumed'
   });
   s.call('cancel_rental', { rental_id: r.id });
-  assert.equal(s.data.ledger.at(-1).cents, -7350);
+  assert.equal(s.data.ledger.at(-1).cents, -16900);
   const lost = session('lost-inventory');
   assert.throws(
     () => lost.call('checkout', { reservation_id: lost.data.reservations[0].id, method: 'card-valid' }),
@@ -120,4 +120,22 @@ test('report rejection, operator completion and retained balance across rent dat
   assert.equal(d.rentals[0].status, 'closed');
   assert.ok(d.statements[id].balance > 0);
   assert.equal(d.ledger.filter((c) => c.kind === 'monthly_rent').length, 1);
+});
+
+test('advertised offers apply to four rental months and include the published fee', () => {
+  const s = session('active');
+  s.time('2027-03-02T08:00:00Z');
+  const charges = s.call('account').ledger.filter((row) => row.kind === 'monthly_rent');
+  assert.deepEqual(
+    charges.map((row) => row.cents),
+    [12500, 12500, 12500, 17900]
+  );
+  const free = session().call('estimate', {
+    ...choice,
+    facility_id: 'facility-04',
+    unit_type_id: 'offer-04-01'
+  });
+  assert.equal(free.lock, 0);
+  assert.equal(free.setup, 2900);
+  assert.equal(free.total, 4200);
 });

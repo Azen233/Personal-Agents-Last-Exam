@@ -90,7 +90,13 @@ function project(d, now) {
   for (const { month, r } of bills) {
     const at = localHour(month + '-01', 0, BILL_ZONE);
     const id = 'rent:' + r.id + ':' + month;
-    const charge = { id, rental_id: r.id, at, kind: 'monthly_rent', cents: r.terms.regular };
+    const charge = {
+      id,
+      rental_id: r.id,
+      at,
+      kind: 'monthly_rent',
+      cents: month <= r.terms.promo_through ? r.terms.first : r.terms.regular
+    };
     d.ledger.push(charge);
     const credit = month === r.terms.second_month ? r.terms.credit : 0;
     if (credit)

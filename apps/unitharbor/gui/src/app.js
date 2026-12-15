@@ -30,9 +30,55 @@ const methodName = (value) =>
 const facilityFor = (terms) => state.facilities.find((f) => f.id === terms.facility_id);
 const photo = (f) =>
   el('img', {
-    src: '/photos/' + f.id + '.jpg',
+    src: '/photos/' + f.photo,
     alt: 'Illustrative self-storage facility in the ' + f.name + ' listing'
   });
+const statusWord = (value) =>
+  ({
+    open: 'Reserved',
+    scheduled: 'Scheduled',
+    active: 'Active',
+    closed: 'Closed',
+    cancelled: 'Cancelled',
+    submitted: 'Pending review',
+    completed: 'Completed',
+    outside_access_hours: 'Outside access hours',
+    access_restricted: 'Restricted',
+    rental_not_active: 'Rental inactive',
+    available: 'Available',
+    rejected: 'Rejected',
+    pending: 'Pending',
+    acknowledged: 'Acknowledged',
+    approved: 'Approved'
+  })[value] ||
+  String(value)
+    .replaceAll('_', ' ')
+    .replace(/^./, (c) => c.toUpperCase());
+function rentalCard(r) {
+  const f = facilityFor(r.terms);
+  return el(
+    'div',
+    { class: 'rental-card' },
+    el(
+      'div',
+      { class: 'facility' },
+      photo(f),
+      el(
+        'div',
+        {},
+        el('span', { class: 'status' }, statusWord(r.status)),
+        el('h3', {}, f.name),
+        para(f.street + ' · ' + f.city),
+        para(hours(f))
+      )
+    ),
+    summary([
+      ['Monthly base', money(r.terms.regular)],
+      ['Balance', money(state.statements[r.id].balance)],
+      ['Move-in', day(r.terms.date)]
+    ])
+  );
+}
 function required(node, message) {
   const value = node.value.trim();
   if (!value || !node.checkValidity()) invalid(node, message);
@@ -159,16 +205,18 @@ function action(title, op, args) {
     preview.append(
       details(
         Object.entries(labels)
-          .filter(([k]) => out[k] != null)
+          .filter(([k]) => out[k] != null && (k !== 'people' || out[k].length))
           .map(([k, l]) => [
             l,
-            k === 'cents'
-              ? money(out[k])
-              : k === 'method'
-                ? methodName(out[k])
-                : k === 'date'
-                  ? day(out[k])
-                  : out[k]
+            k === 'status'
+              ? statusWord(out[k])
+              : k === 'cents'
+                ? money(out[k])
+                : k === 'method'
+                  ? methodName(out[k])
+                  : k === 'date'
+                    ? day(out[k])
+                    : out[k]
           ])
       )
     );
@@ -207,7 +255,8 @@ async function render() {
   state = await call('account');
   content.replaceChildren();
   document.querySelector('h1').textContent = area;
-  document.querySelector('#identity').textContent = 'Welcome, ' + state.contact.name;
+  document.querySelector('h1').hidden = area === areas[0];
+  document.querySelector('#identity').textContent = state.contact.name;
   for (const n of document.querySelectorAll('nav button'))
     n.setAttribute('aria-current', n.textContent === area ? 'page' : 'false');
   if (area === areas[0]) await findStorage();
@@ -218,43 +267,45 @@ async function render() {
 }
 async function findStorage() {
   const params = new URLSearchParams(location.search);
-  const search = input('City or postal code', 'search', params.get('city') || '');
-  const date = input('Move-in date', 'date', params.get('date') || state.now.slice(0, 10));
+  const search = input('Address, city or ZIP', 'search', params.get('city') || '');
+  search.placeholder = 'Street, city or ZIP code';
   const results = el('div', { class: 'facilities' });
-  const sort = el(
-    'select',
-    { 'aria-label': 'Sort by' },
-    el('option', { value: 'default' }, 'Recommended'),
-    el('option', { value: 'low' }, 'Lowest rent first'),
-    el('option', { value: 'high' }, 'Highest rent first')
-  );
-  sort.value = params.get('sort') || 'default';
   const filters = [
     ['climate', 'Climate control'],
     ['driveup', 'Drive-up access'],
-    ['floor', 'Ground floor']
+    ['ground', 'Ground floor'],
+    ['lift', 'Elevator access'],
+    ['Small', 'Small'],
+    ['Medium', 'Medium'],
+    ['Large', 'Large']
   ].map(([key, name]) => {
     const check = input(name, 'checkbox', 'yes');
-    check.checked = params.get(key) === 'yes';
+    check.checked = params.has(key);
     return { key, name, check };
+  });
+  const sorts = [
+    ['default', 'Recommended'],
+    ['low', 'Lowest price'],
+    ['rating', 'Highest rating']
+  ].map(([key, name]) => {
+    const radio = input(name, 'radio', key);
+    radio.name = 'order';
+    radio.checked = (params.get('sort') || 'default') === key;
+    return { key, name, radio };
   });
   function remember() {
     const url = new URL(location.href);
-    for (const [key, value] of [
-      ['city', search.value.trim()],
-      ['date', date.value],
-      ['sort', sort.value],
-      ...filters.map((f) => [f.key, f.check.checked ? 'yes' : ''])
-    ]) {
-      if (value) url.searchParams.set(key, value);
+    url.searchParams.set('city', search.value.trim());
+    url.searchParams.set('sort', sorts.find((s) => s.radio.checked).key);
+    for (const { key, check } of filters)
+      if (check.checked) url.searchParams.set(key, 'yes');
       else url.searchParams.delete(key);
-    }
     history.replaceState(null, '', url);
   }
-  const searchForm = el(
+  const form = el(
     'form',
     {
-      class: 'row panel search',
+      class: 'search-hero',
       onsubmit: (e) => {
         e.preventDefault();
         run(async () => {
@@ -263,38 +314,73 @@ async function findStorage() {
         });
       }
     },
-    field('City or postal code', search),
-    field('Move-in date', date),
-    el('button', { type: 'submit' }, 'Find units')
+    el(
+      'div',
+      {},
+      el('h1', {}, 'Find Storage Near You'),
+      el('div', { class: 'search-bar' }, search, el('button', { type: 'submit' }, 'Find units'))
+    ),
+    el(
+      'ul',
+      {},
+      el('li', {}, 'Month-to-month rentals'),
+      el('li', {}, 'Free, no-obligation holds'),
+      el('li', {}, 'No card needed to reserve')
+    )
   );
-  date.onchange = remember;
   const { facilities } = await call('search', { query: search.value.trim() });
   const side = el(
     'aside',
     { class: 'filters' },
-    el('h2', {}, 'Narrow your search'),
-    field('Sort by', sort),
-    ...filters.map((f) => field(f.name, f.check)),
+    el('h2', {}, 'Sort by'),
+    ...sorts.map((s) => field(s.name, s.radio)),
     el('hr'),
-    el('h3', {}, 'Move-in costs'),
-    para('Reserve for free. A rental includes a $24 setup fee and a $15 lock.'),
+    el('h2', {}, 'Unit features'),
+    ...filters.slice(0, 4).map((f) => field(f.name, f.check)),
+    el('hr'),
+    el('h2', {}, 'Unit sizes'),
+    ...filters.slice(4).map((f) => field(f.name, f.check)),
+    el(
+      'details',
+      {},
+      el('summary', {}, 'Size guide'),
+      para('Small · under 75 sq ft'),
+      para('Medium · 75–149 sq ft'),
+      para('Large · 150 sq ft or more')
+    ),
     button('Clear filters', async () => {
       for (const f of filters) f.check.checked = false;
-      sort.value = 'default';
+      sorts[0].radio.checked = true;
       remember();
       display();
     })
   );
   function display() {
     results.replaceChildren();
-    for (const f of facilities) {
-      const types = f.types.filter((t) =>
-        filters.every(({ key, check }) => !check.checked || (key === 'floor' ? t.floor === 1 : t[key]))
-      );
-      if (!types.length) continue;
-      if (sort.value !== 'default')
-        types.sort((a, b) => (a.regular - b.regular) * (sort.value === 'low' ? 1 : -1));
-      const location = el(
+    const order = sorts.find((s) => s.radio.checked).key;
+    const bands = filters
+      .slice(4)
+      .filter((f) => f.check.checked)
+      .map((f) => f.key);
+    const matches = facilities
+      .map((f) => ({
+        f,
+        types: f.types.filter(
+          (t) =>
+            (!bands.length || bands.includes(t.band)) &&
+            filters
+              .slice(0, 4)
+              .every(({ key, check }) => !check.checked || (key === 'ground' ? t.floor === 1 : t[key]))
+        )
+      }))
+      .filter((g) => g.types.length);
+    if (order === 'low') {
+      for (const g of matches) g.types.sort((a, b) => a.online - b.online);
+      matches.sort((a, b) => a.types[0].online - b.types[0].online);
+    }
+    if (order === 'rating') matches.sort((a, b) => b.f.rating - a.f.rating);
+    for (const { f, types } of matches) {
+      const card = el(
         'article',
         { class: 'location' },
         el(
@@ -305,64 +391,100 @@ async function findStorage() {
             'div',
             {},
             el('h2', {}, f.name),
-            para(f.city + ' · ' + f.postal),
+            para(f.street + ', ' + f.city + ' ' + f.postal),
+            el('strong', { class: 'stars' }, '★ ' + f.rating.toFixed(1) + ' · ' + f.reviews + ' reviews'),
             para('Daily access ' + hours(f))
           )
         )
       );
       for (const t of types) {
-        const args = () => ({
-          facility_id: f.id,
-          unit_type_id: t.id,
-          date: required(date, 'Choose a move-in date.')
+        const name = t.size + ' ' + (t.driveup ? 'drive-up' : 'indoor');
+        const box = el('div', { class: 'hold-form' });
+        const hold = button('Hold now', async () => {
+          const date = input('Move-in date', 'date', params.get('date') || '');
+          const next = action(
+            editReservation ? 'Replace reservation' : 'Review reservation',
+            'reserve',
+            () => {
+              const selected = required(date, 'Choose a move-in date.');
+              const url = new URL(location.href);
+              url.searchParams.set('date', selected);
+              history.replaceState(null, '', url);
+              return {
+                facility_id: f.id,
+                unit_type_id: t.id,
+                date: selected,
+                ...(editReservation ? { reservation_id: editReservation } : {})
+              };
+            }
+          );
+          for (const old of results.querySelectorAll('.hold-form')) old.replaceChildren();
+          box.replaceChildren(field('Move-in date', date), next);
+          date.focus();
         });
-        const info = el('div', { class: 'estimate' }),
-          name = t.size + ' ' + (t.driveup ? 'drive-up' : 'indoor');
-        const reserve = action(
-          editReservation ? 'Replace reservation' : 'Reserve ' + name,
-          'reserve',
-          () => ({ ...args(), ...(editReservation ? { reservation_id: editReservation } : {}) })
-        );
-        const choice = el(
-          'section',
-          { class: 'unit' },
+        const features = [
+          t.lift ? '↑ Elevator' : null,
+          t.floor === 1 ? 'Ground floor' : null,
+          t.climate ? '❄ Climate controlled' : null,
+          t.driveup ? 'Drive-up access' : null,
+          t.door + ' door',
+          t.near ? 'Near entrance or lift' : null,
+          t.enclosed ? 'Enclosed' : null
+        ].filter(Boolean);
+        card.append(
           el(
-            'div',
-            {},
-            el('h3', {}, name),
-            para(
-              'Floor ' + t.floor + (t.lift ? ' · Lift' : '') + (t.climate ? ' · Climate controlled' : '')
+            'section',
+            { class: 'unit' },
+            el(
+              'div',
+              {},
+              el('small', {}, t.band + ' · ' + (t.driveup ? 'Outdoor' : 'Indoor')),
+              el('h3', {}, name),
+              para(features.join(' · '))
             ),
-            el('small', {}, t.available.length + ' available')
-          ),
-          el(
-            'div',
-            {},
-            el('p', { class: 'price' }, money(t.regular) + ' / month'),
-            t.intro ? el('small', {}, 'Half price for the first month') : null
-          ),
-          t.available.length
-            ? button('Estimate ' + name, async () =>
-                info.replaceChildren(quote(await call('estimate', args())))
-              )
-            : para('Currently full'),
-          t.available.length ? reserve : null,
-          info
+            el(
+              'div',
+              { class: 'rent' },
+              el('small', {}, 'ONLINE MONTHLY RENT'),
+              el('strong', {}, money(t.online) + '/mo'),
+              el('span', {}, 'In-store ', el('s', {}, money(t.regular)))
+            ),
+            el(
+              'div',
+              { class: 'hold' },
+              el('strong', {}, t.discount + '% OFF · 4 months'),
+              t.free_lock ? el('small', {}, 'Free lock') : null,
+              t.available.length
+                ? allowed.includes('unitharbor.reserve')
+                  ? hold
+                  : para('Available')
+                : para('Currently full')
+            ),
+            box
+          )
         );
-        location.append(choice);
       }
-      results.append(location);
+      results.append(card);
     }
-    if (!results.childElementCount)
-      results.append(para('No facilities match this city or postal code and the selected features.'));
+    if (!matches.length) results.append(para('No facilities match this address or the selected features.'));
   }
-  for (const node of [sort, ...filters.map((f) => f.check)])
+  for (const node of [...sorts.map((s) => s.radio), ...filters.map((f) => f.check)])
     node.onchange = () => {
       remember();
       display();
     };
   display();
-  content.append(searchForm, el('div', { class: 'results' }, results, side));
+  content.append(
+    form,
+    el('p', { class: 'crumb' }, 'Storage  /  California  /  ' + (search.value || 'All locations')),
+    el('h2', { class: 'city-title' }, 'Storage units in ' + (search.value || 'California')),
+    el(
+      'p',
+      { class: 'fee-note' },
+      'One-time $29 administration fee at move-in. Locks are $15 unless included in the offer.'
+    ),
+    el('div', { class: 'results' }, results, side)
+  );
 }
 function hours(f) {
   const clock = (h) => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
@@ -414,7 +536,7 @@ function reservations() {
           )
         ),
         summary([
-          ['Monthly rent', money(t.regular)],
+          ['Online monthly rent', money(t.first)],
           ['Move-in total', money(t.total)],
           [monthName(t.second_month) + ' bill', money(t.next_bill)]
         ]),
@@ -466,7 +588,8 @@ function storage() {
       person = input('Authorized person', 'text', '');
     content.append(
       section(
-        'Unit ' + r.unit + ' · ' + r.status,
+        'Unit ' + r.unit + ' · ' + statusWord(r.status),
+        rentalCard(r),
         para(f.name + ' · ' + hours(f)),
         para(
           f.restriction
@@ -477,7 +600,7 @@ function storage() {
                 instant(f.restriction.ends_at, f.zone)
             : 'No published gate restriction.'
         ),
-        para('Gate access: ' + state.access[r.id].replaceAll('_', ' ')),
+        para('Gate access: ' + statusWord(state.access[r.id])),
         para(
           'At move-in, use the tenant gate control during facility hours and proceed to unit ' +
             r.unit +
@@ -641,7 +764,8 @@ function moveOut() {
       const bill = state.statements[r.id];
       content.append(
         section(
-          'Unit ' + r.unit + ' · ' + r.status,
+          'Unit ' + r.unit + ' · ' + statusWord(r.status),
+          rentalCard(r),
           para(
             'Rental ended ' +
               instant(r.closed_at, facilityFor(r.terms).zone) +
@@ -653,7 +777,7 @@ function moveOut() {
           ]),
           ...state.reports
             .filter((report) => report.rental_id === r.id)
-            .map((report) => para('Completion report · ' + report.status))
+            .map((report) => para('Completion report · ' + statusWord(report.status)))
         )
       );
       continue;
@@ -663,10 +787,11 @@ function moveOut() {
     content.append(
       section(
         'Move out · ' + r.unit,
-        para(r.status + ' · Next rent date ' + day(r.next_month + '-01') + ' (Pacific)'),
+        rentalCard(r),
+        para('Next rent date ' + day(r.next_month + '-01') + ' (Pacific)'),
         para(
           r.notice
-            ? day(r.notice.date) + ' · ' + r.notice.status + ' ' + (r.notice.reason || '')
+            ? day(r.notice.date) + ' · ' + statusWord(r.notice.status) + ' ' + (r.notice.reason || '')
             : 'Give at least seven days’ notice.'
         ),
         field('Move-out date', date),
@@ -684,7 +809,7 @@ function moveOut() {
         })),
         ...state.reports
           .filter((x) => x.rental_id === r.id)
-          .map((x) => para('Completion report · ' + x.status + ' ' + (x.reason || '')))
+          .map((x) => para('Completion report · ' + statusWord(x.status) + ' ' + (x.reason || '')))
       )
     );
   }
@@ -694,9 +819,10 @@ run(async () => {
   if (token) history.replaceState(null, '', location.pathname);
   csrf = (await request('/session', token ? { token } : undefined)).csrf;
   allowed = (await request('/api/tools')).tools.map((t) => t.name);
-  document
-    .querySelector('nav')
-    .append(...areas.map((n) => button(n, () => go(n))), button('Refresh', render));
+  document.querySelector('nav').append(
+    ...areas.map((n) => button(n, () => go(n))),
+    button('Pay Bill', () => go('Payments'))
+  );
   window.addEventListener('popstate', restoreRoute);
   window.addEventListener('hashchange', restoreRoute);
   document.querySelector('#confirm').onclick = () => run(confirmAction);

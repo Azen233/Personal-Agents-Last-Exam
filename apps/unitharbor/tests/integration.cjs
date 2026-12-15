@@ -123,7 +123,7 @@ async function main() {
       JSON.stringify(
         {
           passed: true,
-          provenance: 'synthetic',
+          provenance: 'Synthetic private events only. The shared public catalogue is counted once in the separate data audit.',
           timezone: 'America/Los_Angeles',
           total,
           distinct_dates: dates.size,

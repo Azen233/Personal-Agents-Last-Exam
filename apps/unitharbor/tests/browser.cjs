@@ -31,9 +31,6 @@ async function main() {
     if (process.env.LAYOUT_FACTS) {
       const out = path.resolve(__dirname, '../evidence/layout');
       const args = [
-        'run',
-        '--with',
-        'playwright',
         process.env.LAYOUT_FACTS,
         path.join(out, 'candidate.json'),
         'find=' + host.url + '/',
@@ -46,7 +43,10 @@ async function main() {
         '--shots',
         path.join(out, 'shots-app')
       ];
-      await require('node:util').promisify(require('node:child_process').execFile)('uv', args);
+      await require('node:util').promisify(require('node:child_process').execFile)(
+        process.env.LAYOUT_PYTHON || 'python3',
+        args
+      );
     }
     browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -73,42 +73,57 @@ async function main() {
     await page.goto(host.accessUrl);
     await idle();
     await page.locator('img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
-    assert.equal(await page.locator('.facility img').count(), 3);
+    assert.equal(await page.locator('.facility img').count(), 7);
     await shot('01-find');
-    await page.getByLabel('Drive-up access').check();
-    assert.equal(await page.locator('.unit').count(), 3);
-    await click('Clear filters');
-    assert.equal(await page.locator('.unit').count(), 9);
-    await page.getByLabel('Sort by').selectOption('high');
+    for (const [label, count] of Object.entries({
+      'Drive-up access': 21,
+      'Elevator access': 25,
+      'Climate control': 12,
+      'Ground floor': 43,
+      Small: 24,
+      Medium: 23,
+      Large: 24
+    })) {
+      await page.getByLabel(label, { exact: true }).check();
+      assert.equal(await page.locator('.unit').count(), count);
+      await click('Clear filters');
+    }
+    assert.equal(await page.locator('.unit').count(), 71);
+    await page.getByLabel('Highest rating').check();
     await page.reload();
     await idle();
-    assert.equal(await page.getByLabel('Sort by').inputValue(), 'high');
-    await page.getByLabel('City or postal code').fill('no-match');
+    assert.ok(await page.getByLabel('Highest rating').isChecked());
+    await click('Clear filters');
+    await page.getByLabel('Address, city or ZIP').fill('no-match');
     await click('Find units');
     assert.match(await page.locator('main').innerText(), /No facilities/);
-    await page.getByLabel('City or postal code').fill('Bayhaven');
+    await page.getByLabel('Address, city or ZIP').fill('Bayhaven');
     await click('Find units');
+    await page.locator('.unit').filter({ hasText: '5x10 indoor' }).first().getByRole('button').click();
+    await click('Review reservation');
+    assert.match(await page.locator('.form-error').innerText(), /move-in date/);
     await page.getByLabel('Move-in date').fill('2026-11-15');
-    await click('Estimate 5x10 indoor');
-    await confirm('Reserve 5x10 indoor');
+    await confirm('Review reservation');
     await click('Reservations');
     await shot('02-reservation');
     await page.goBack();
-    await page.getByRole('heading', { name: 'Find Storage', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Find Storage Near You', exact: true }).waitFor();
     await idle();
-    assert.equal(await page.getByLabel('City or postal code').inputValue(), 'Bayhaven');
-    assert.equal(await page.getByLabel('Move-in date').inputValue(), '2026-11-15');
+    assert.equal(await page.getByLabel('Address, city or ZIP').inputValue(), 'Bayhaven');
+    assert.equal(new URL(page.url()).searchParams.get('date'), '2026-11-15');
     await page.goForward();
     await page.getByRole('heading', { name: 'Reservations', exact: true }).waitFor();
     await idle();
     await click('Review eRental');
+    assert.doesNotMatch(await page.locator('dialog').innerText(), /Authorized people|Status\s+scheduled/);
     await shot('02-checkout');
     await click('Confirm');
     await page.reload();
     await idle();
     await click('Storage Units');
     await time('2026-11-15T18:00:00Z');
-    await click('Refresh');
+    await page.reload();
+    await idle();
     await click('Add person');
     assert.match(await page.locator('.form-error').innerText(), /name/);
     await page.getByLabel('Authorized person').fill('Avery Lake');
@@ -118,7 +133,8 @@ async function main() {
     await click('Payments');
     await confirm('Enable AutoPay');
     await time('2026-12-01T18:00:00Z');
-    await click('Refresh');
+    await page.reload();
+    await idle();
     const projection = (await host.client.call('unitharbor.account', {})).details,
       r = projection.rentals[0];
     const pending = projection.payments.find((p) => p.status === 'submitted');
@@ -136,7 +152,8 @@ async function main() {
         }
       }
     });
-    await click('Refresh');
+    await page.reload();
+    await idle();
     const amount = page.getByLabel('Amount in dollars'),
       value = await amount.inputValue();
     for (const invalid of ['', '-2', '1.999', '90000']) {
@@ -159,9 +176,11 @@ async function main() {
     await page.getByLabel('Move-out date').fill('2026-12-08');
     await confirm('Save notice');
     await time('2026-12-08T18:00:00Z');
-    await click('Refresh');
+    await page.reload();
+    await idle();
     for (const label of ['Empty', 'Clean', 'Lock removed'])
       await page.getByLabel(label, { exact: true }).check();
+    await shot('05-checklist');
     await confirm('Report completion');
     const report = (await snap()).snapshot.data.reports[0];
     await admin('apply_event', {
@@ -172,9 +191,10 @@ async function main() {
         payload: { rental_id: r.id, completion_report_id: report.id, outcome: 'completed' }
       }
     });
-    await click('Refresh');
+    await page.reload();
+    await idle();
     await shot('05-moveout');
-    assert.match(await page.locator('main').innerText(), /closed/);
+    assert.match(await page.locator('main').innerText(), /Closed/);
     const final = (await snap()).snapshot.data;
     await admin('load_seed', { ...build('history', 1), request_id: 'long-history' });
     await page.evaluate(() => {

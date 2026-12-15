@@ -14,210 +14,1972 @@
     {
       "id": "facility-01",
       "name": "Mariner Point",
+      "street": "84 Fern Quay",
       "city": "Bayhaven",
       "postal": "94001",
       "zone": "America/Los_Angeles",
       "opens": 6,
-      "closes": 21,
+      "closes": 22,
       "access_revision": 1,
       "restriction": null,
+      "rating": 4.7,
+      "reviews": 534,
+      "photo": "facility-01.jpg",
+      "provenance": "mixed",
       "types": [
         {
-          "id": "type-5x5-indoor",
+          "id": "offer-01-01",
           "size": "5x5",
-          "floor": 1,
-          "lift": false,
-          "climate": true,
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
           "driveup": false,
-          "regular": 7400,
-          "intro": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 12500,
+          "online": 6300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F1-101",
-            "F1-102"
+            "F1-101"
           ],
           "available": [
-            "F1-101",
-            "F1-102"
-          ]
+            "F1-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         },
         {
           "id": "type-5x10-indoor",
           "size": "5x10",
-          "floor": 2,
+          "band": "Small",
+          "floor": null,
           "lift": true,
           "climate": false,
           "driveup": false,
-          "regular": 6900,
-          "intro": true,
+          "door": "Swing",
+          "near": false,
+          "regular": 17900,
+          "online": 12500,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F1-201",
-            "F1-202"
+            "F1-401"
           ],
           "available": [
-            "F1-201",
-            "F1-202"
-          ]
+            "F1-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         },
         {
-          "id": "type-10x10-driveup",
+          "id": "offer-01-02",
+          "size": "5x5",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 12500,
+          "online": 7500,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-201"
+          ],
+          "available": [
+            "F1-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-03",
+          "size": "5x15",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 21900,
+          "online": 11000,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-301"
+          ],
+          "available": [
+            "F1-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-05",
           "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 32700,
+          "online": 16400,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-501"
+          ],
+          "available": [
+            "F1-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-06",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 32800,
+          "online": 16400,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-601"
+          ],
+          "available": [
+            "F1-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-07",
+          "size": "10x15",
+          "band": "Large",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 39200,
+          "online": 19600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-701"
+          ],
+          "available": [
+            "F1-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-08",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 32700,
+          "online": 22900,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-801"
+          ],
+          "available": [
+            "F1-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-09",
+          "size": "10x20",
+          "band": "Large",
           "floor": 1,
           "lift": false,
           "climate": false,
-          "driveup": true,
-          "regular": 11900,
-          "intro": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 51600,
+          "online": 25800,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F1-301",
-            "F1-302"
+            "F1-901"
           ],
           "available": [
-            "F1-301",
-            "F1-302"
-          ]
+            "F1-901"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-10",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 52900,
+          "online": 26500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-1001"
+          ],
+          "available": [
+            "F1-1001"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-11",
+          "size": "10x15",
+          "band": "Large",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 52900,
+          "online": 26500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-1101"
+          ],
+          "available": [
+            "F1-1101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-01-12",
+          "size": "10x15",
+          "band": "Large",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 47700,
+          "online": 28600,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F1-1201"
+          ],
+          "available": [
+            "F1-1201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         }
       ]
     },
     {
       "id": "facility-02",
-      "name": "Lake Crossing",
+      "name": "Cedar Junction",
+      "street": "76 Tern Street",
       "city": "Lakeport",
-      "postal": "97201",
+      "postal": "94002",
       "zone": "America/Los_Angeles",
       "opens": 6,
-      "closes": 21,
+      "closes": 22,
       "access_revision": 1,
       "restriction": null,
+      "rating": 4.6,
+      "reviews": 628,
+      "photo": "facility-02.jpg",
+      "provenance": "mixed",
       "types": [
         {
-          "id": "type-5x5-indoor",
+          "id": "offer-02-01",
           "size": "5x5",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 5000,
+          "online": 2500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-101"
+          ],
+          "available": [
+            "F2-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-02",
+          "size": "5x10",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 6900,
+          "online": 3500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-201"
+          ],
+          "available": [
+            "F2-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-03",
+          "size": "5x5",
+          "band": "Small",
           "floor": 1,
           "lift": false,
           "climate": true,
           "driveup": false,
-          "regular": 8300,
-          "intro": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 6100,
+          "online": 3700,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F2-101",
-            "F2-102"
+            "F2-301"
           ],
           "available": [
-            "F2-101",
-            "F2-102"
-          ]
+            "F2-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         },
         {
-          "id": "type-5x10-indoor",
-          "size": "5x10",
-          "floor": 2,
+          "id": "offer-02-04",
+          "size": "7.5x10",
+          "band": "Medium",
+          "floor": null,
           "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 8600,
+          "online": 4300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-401"
+          ],
+          "available": [
+            "F2-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-05",
+          "size": "7.5x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 8800,
+          "online": 4400,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-501"
+          ],
+          "available": [
+            "F2-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-06",
+          "size": "7.5x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 10500,
+          "online": 5300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-601"
+          ],
+          "available": [
+            "F2-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-07",
+          "size": "5x10",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 8900,
+          "online": 5300,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-701"
+          ],
+          "available": [
+            "F2-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-08",
+          "size": "5x15",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 10800,
+          "online": 5400,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-801"
+          ],
+          "available": [
+            "F2-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-09",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 11300,
+          "online": 5700,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-901"
+          ],
+          "available": [
+            "F2-901"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-10",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 11400,
+          "online": 5700,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-1001"
+          ],
+          "available": [
+            "F2-1001"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-11",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": true,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 11700,
+          "online": 5900,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-1101"
+          ],
+          "available": [
+            "F2-1101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-12",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
           "climate": false,
           "driveup": false,
-          "regular": 7800,
-          "intro": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 11300,
+          "online": 6800,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F2-201",
-            "F2-202"
+            "F2-1201"
           ],
           "available": [
-            "F2-201",
-            "F2-202"
-          ]
+            "F2-1201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         },
         {
-          "id": "type-10x10-driveup",
-          "size": "10x10",
+          "id": "offer-02-13",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": true,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 18500,
+          "online": 9300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F2-1301"
+          ],
+          "available": [
+            "F2-1301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-02-14",
+          "size": "10x20",
+          "band": "Large",
           "floor": 1,
           "lift": false,
           "climate": false,
           "driveup": true,
-          "regular": 12800,
-          "intro": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 24100,
+          "online": 16900,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F2-301",
-            "F2-302"
+            "F2-1401"
           ],
           "available": [
-            "F2-301",
-            "F2-302"
-          ]
+            "F2-1401"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
         }
       ]
     },
     {
       "id": "facility-03",
       "name": "Hill Station",
+      "street": "203 Finch Place",
       "city": "Hillview",
-      "postal": "80201",
-      "zone": "America/Denver",
+      "postal": "94003",
+      "zone": "America/Los_Angeles",
       "opens": 6,
-      "closes": 21,
+      "closes": 22,
       "access_revision": 1,
       "restriction": null,
+      "rating": 4.9,
+      "reviews": 481,
+      "photo": "facility-03.jpg",
+      "provenance": "mixed",
       "types": [
         {
-          "id": "type-5x5-indoor",
+          "id": "offer-03-01",
           "size": "5x5",
-          "floor": 1,
-          "lift": false,
-          "climate": true,
-          "driveup": false,
-          "regular": 9200,
-          "intro": false,
-          "revision": 1,
-          "units": [
-            "F3-101",
-            "F3-102"
-          ],
-          "available": [
-            "F3-101",
-            "F3-102"
-          ]
-        },
-        {
-          "id": "type-5x10-indoor",
-          "size": "5x10",
-          "floor": 2,
+          "band": "Small",
+          "floor": null,
           "lift": true,
           "climate": false,
           "driveup": false,
-          "regular": 8700,
-          "intro": true,
+          "door": "Swing",
+          "near": false,
+          "regular": 6100,
+          "online": 3100,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F3-201",
-            "F3-202"
+            "F3-101"
           ],
           "available": [
-            "F3-201",
-            "F3-202"
-          ]
+            "F3-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
         },
         {
-          "id": "type-10x10-driveup",
+          "id": "offer-03-02",
+          "size": "5x5",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 6500,
+          "online": 3300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-201"
+          ],
+          "available": [
+            "F3-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-03",
+          "size": "5x5",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 6100,
+          "online": 3700,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-301"
+          ],
+          "available": [
+            "F3-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        },
+        {
+          "id": "offer-03-04",
+          "size": "5x5",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 6500,
+          "online": 3900,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-401"
+          ],
+          "available": [
+            "F3-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-05",
+          "size": "5x10",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 9100,
+          "online": 4600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-501"
+          ],
+          "available": [
+            "F3-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-06",
+          "size": "5x15",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 10100,
+          "online": 5100,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-601"
+          ],
+          "available": [
+            "F3-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-07",
+          "size": "5x10",
+          "band": "Small",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 10300,
+          "online": 6200,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-701"
+          ],
+          "available": [
+            "F3-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-08",
           "size": "10x10",
+          "band": "Medium",
+          "floor": null,
+          "lift": true,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 13100,
+          "online": 9200,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-801"
+          ],
+          "available": [
+            "F3-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-09",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 26000,
+          "online": 13000,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-901"
+          ],
+          "available": [
+            "F3-901"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-10",
+          "size": "10x25",
+          "band": "Large",
           "floor": 1,
           "lift": false,
           "climate": false,
           "driveup": true,
-          "regular": 13700,
-          "intro": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 32600,
+          "online": 19600,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
           "revision": 1,
           "units": [
-            "F3-301",
-            "F3-302"
+            "F3-1001"
           ],
           "available": [
-            "F3-301",
-            "F3-302"
-          ]
+            "F3-1001"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-03-11",
+          "size": "10x20",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 33800,
+          "online": 20300,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F3-1101"
+          ],
+          "available": [
+            "F3-1101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        }
+      ]
+    },
+    {
+      "id": "facility-04",
+      "name": "Grove Landing",
+      "street": "61 Willow Arcade",
+      "city": "Bayhaven",
+      "postal": "94004",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 22,
+      "access_revision": 1,
+      "restriction": null,
+      "rating": 4.8,
+      "reviews": 646,
+      "photo": "facility-01.jpg",
+      "provenance": "mixed",
+      "types": [
+        {
+          "id": "offer-04-01",
+          "size": "5x5",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 2600,
+          "online": 1300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-101"
+          ],
+          "available": [
+            "F4-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-02",
+          "size": "5x10",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 5900,
+          "online": 3000,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-201"
+          ],
+          "available": [
+            "F4-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-03",
+          "size": "5x10",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 6400,
+          "online": 3200,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-301"
+          ],
+          "available": [
+            "F4-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-04",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 11000,
+          "online": 5500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-401"
+          ],
+          "available": [
+            "F4-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-05",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 11000,
+          "online": 5500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-501"
+          ],
+          "available": [
+            "F4-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-06",
+          "size": "7x20",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 15000,
+          "online": 7500,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-601"
+          ],
+          "available": [
+            "F4-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-07",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 15200,
+          "online": 7600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-701"
+          ],
+          "available": [
+            "F4-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-04-08",
+          "size": "10x20",
+          "band": "Large",
+          "floor": null,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 17700,
+          "online": 8900,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-801"
+          ],
+          "available": [
+            "F4-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        },
+        {
+          "id": "offer-04-09",
+          "size": "10x30",
+          "band": "Large",
+          "floor": null,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 27100,
+          "online": 13600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F4-901"
+          ],
+          "available": [
+            "F4-901"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        }
+      ]
+    },
+    {
+      "id": "facility-05",
+      "name": "Ferry Yard",
+      "street": "8 Bell Row",
+      "city": "Lakeport",
+      "postal": "94005",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 22,
+      "access_revision": 1,
+      "restriction": null,
+      "rating": 4.7,
+      "reviews": 432,
+      "photo": "facility-02.jpg",
+      "provenance": "mixed",
+      "types": [
+        {
+          "id": "offer-05-01",
+          "size": "5x10",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 7200,
+          "online": 3600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-101"
+          ],
+          "available": [
+            "F5-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-02",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 9700,
+          "online": 4900,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-201"
+          ],
+          "available": [
+            "F5-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-03",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 9700,
+          "online": 4900,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-301"
+          ],
+          "available": [
+            "F5-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-04",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 10400,
+          "online": 5200,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-401"
+          ],
+          "available": [
+            "F5-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-05",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 12000,
+          "online": 6000,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-501"
+          ],
+          "available": [
+            "F5-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-06",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 13200,
+          "online": 6600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-601"
+          ],
+          "available": [
+            "F5-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-07",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 15100,
+          "online": 7600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-701"
+          ],
+          "available": [
+            "F5-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-08",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": true,
+          "regular": 15100,
+          "online": 7600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-801"
+          ],
+          "available": [
+            "F5-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-09",
+          "size": "10x20",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 21600,
+          "online": 10800,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-901"
+          ],
+          "available": [
+            "F5-901"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-05-10",
+          "size": "10x25",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 23200,
+          "online": 11600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-1001"
+          ],
+          "available": [
+            "F5-1001"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        },
+        {
+          "id": "offer-05-11",
+          "size": "10x20",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 23900,
+          "online": 12000,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F5-1101"
+          ],
+          "available": [
+            "F5-1101"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        }
+      ]
+    },
+    {
+      "id": "facility-06",
+      "name": "Harbor East",
+      "street": "302 Orchard Way",
+      "city": "Hillview",
+      "postal": "94006",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 22,
+      "access_revision": 1,
+      "restriction": null,
+      "rating": 4.8,
+      "reviews": 416,
+      "photo": "facility-03.jpg",
+      "provenance": "mixed",
+      "types": [
+        {
+          "id": "offer-06-01",
+          "size": "5x5",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 7200,
+          "online": 3600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-101"
+          ],
+          "available": [
+            "F6-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-06-02",
+          "size": "5x5",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": false,
+          "regular": 7800,
+          "online": 4700,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-201"
+          ],
+          "available": [
+            "F6-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-06-03",
+          "size": "10x15",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 24200,
+          "online": 12100,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-301"
+          ],
+          "available": [
+            "F6-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-06-04",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 22300,
+          "online": 13400,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-401"
+          ],
+          "available": [
+            "F6-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-06-05",
+          "size": "10x20",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 29200,
+          "online": 14600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-501"
+          ],
+          "available": [
+            "F6-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        },
+        {
+          "id": "offer-06-07",
+          "size": "10x20",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 28500,
+          "online": 17100,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F6-701"
+          ],
+          "available": [
+            "F6-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        }
+      ]
+    },
+    {
+      "id": "facility-07",
+      "name": "Orchard Row",
+      "street": "179 Lake Walk",
+      "city": "Bayhaven",
+      "postal": "94007",
+      "zone": "America/Los_Angeles",
+      "opens": 6,
+      "closes": 22,
+      "access_revision": 1,
+      "restriction": null,
+      "rating": 4.9,
+      "reviews": 442,
+      "photo": "facility-01.jpg",
+      "provenance": "mixed",
+      "types": [
+        {
+          "id": "offer-07-01",
+          "size": "5x6",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 6400,
+          "online": 3200,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-101"
+          ],
+          "available": [
+            "F7-101"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-02",
+          "size": "5x5",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 5400,
+          "online": 3200,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-201"
+          ],
+          "available": [
+            "F7-201"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-03",
+          "size": "5x6",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": false,
+          "door": "Swing",
+          "near": true,
+          "regular": 5500,
+          "online": 3300,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-301"
+          ],
+          "available": [
+            "F7-301"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-04",
+          "size": "5x6",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 6700,
+          "online": 4000,
+          "discount": 40,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-401"
+          ],
+          "available": [
+            "F7-401"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
+        },
+        {
+          "id": "offer-07-05",
+          "size": "5x9",
+          "band": "Small",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 9700,
+          "online": 6800,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-501"
+          ],
+          "available": [
+            "F7-501"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-06",
+          "size": "9x19",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 22600,
+          "online": 11300,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-601"
+          ],
+          "available": [
+            "F7-601"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-07",
+          "size": "10x10",
+          "band": "Medium",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 16900,
+          "online": 11800,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-701"
+          ],
+          "available": [
+            "F7-701"
+          ],
+          "provenance": "mixed",
+          "enclosed": false
+        },
+        {
+          "id": "offer-07-08",
+          "size": "10x20",
+          "band": "Large",
+          "floor": null,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 23200,
+          "online": 16200,
+          "discount": 30,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "F7-801"
+          ],
+          "available": [
+            "F7-801"
+          ],
+          "provenance": "mixed",
+          "enclosed": true
         }
       ]
     }

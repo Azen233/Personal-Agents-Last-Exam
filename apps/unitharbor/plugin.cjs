@@ -12,13 +12,19 @@ const {
   project
 } = require('./billing.cjs');
 const tables = ['reservations', 'rentals', 'ledger', 'payments', 'reports', 'changes', 'events'];
-const records = (d) => tables.flatMap((k) => d[k]);
+const records = (d) => [
+  ...d.facilities,
+  ...d.facilities.flatMap((f) => f.types),
+  ...tables.flatMap((k) => d[k])
+];
 const next = (d, prefix) => prefix + '-' + d.sequence++;
 function validateSeed(ctx, d) {
   if (
     !ctx.binding.accounts.some(
       (a) =>
-        a.app_id === 'unitharbor' && a.account_id === d.account_id && a.owner_person_id === d.owner_person_id
+        a.app_id === 'unitharbor' &&
+        a.account_id === d.account_id &&
+        a.owner_person_id === d.owner_person_id
     )
   )
     fail('unbound_account');
@@ -27,7 +33,10 @@ function validateSeed(ctx, d) {
   const assigned = new Set();
   for (const f of d.facilities)
     for (const t of f.types) {
-      if (new Set(t.available).size !== t.available.length || t.available.some((id) => !t.units.includes(id)))
+      if (
+        new Set(t.available).size !== t.available.length ||
+        t.available.some((id) => !t.units.includes(id))
+      )
         fail('invalid_inventory');
     }
   for (const r of d.rentals) {
@@ -46,7 +55,13 @@ function estimate(d, a, now) {
     t = find(f.types, a.unit_type_id);
   if (!t.available.length) fail('unit_type_sold_out');
   if (dayNumber(a.date) < dayNumber(localDate(now, f.zone))) fail('move_in_in_past');
-  const first = t.intro ? Math.floor(t.regular / 2) : t.regular;
+  const first = t.online;
+  const lock = t.free_lock ? 0 : 1500;
+  const lastPromo = new Date(
+    Date.UTC(Number(a.date.slice(0, 4)), Number(a.date.slice(5, 7)) + t.months - 2, 1)
+  )
+    .toISOString()
+    .slice(0, 7);
   const [y, m, day] = a.date.split('-').map(Number);
   const credit = Math.floor((first * (day - 1)) / new Date(Date.UTC(y, m, 0)).getUTCDate());
   const tomorrow = new Date((dayNumber(a.date) + 1) * 86400000).toISOString().slice(0, 10);
@@ -58,13 +73,15 @@ function estimate(d, a, now) {
     expires_at: localHour(tomorrow, 0, f.zone),
     first,
     regular: t.regular,
-    setup: 2400,
-    lock: 1500,
-    total: first + 3900,
-    offer: t.intro ? 'Introductory half rate' : 'Standard',
+    setup: t.setup,
+    lock,
+    total: first + t.setup + lock,
+    promo_through: lastPromo,
+    price_basis: a.date.slice(0, 7) === '2026-12' ? 'mixed' : 'filled',
+    offer: t.discount + '% off for ' + t.months + ' months' + (t.free_lock ? ' · Free lock' : ''),
     credit,
     second_month: nextMonth(a.date.slice(0, 7)),
-    next_bill: t.regular - credit,
+    next_bill: first - credit,
     inventory_revision: t.revision
   };
 }
@@ -238,7 +255,7 @@ function handleTool(ctx, data, name, args) {
     const query = (args.query || '').trim().toLowerCase();
     details = {
       facilities: d.facilities.filter((f) =>
-        [f.city, f.postal, f.name].some((s) => s.toLowerCase().includes(query))
+        [f.city, f.postal, f.name, f.street].some((s) => s.toLowerCase().includes(query))
       )
     };
   } else if (op === 'estimate') details = estimate(d, args, now);
@@ -256,7 +273,8 @@ function applyEvent(ctx, data, e) {
     case 'unitharbor.inventory_update': {
       const f = find(d.facilities, p.facility_id),
         t = find(f.types, p.unit_type_id);
-      if (t.revision !== p.expected_revision || p.new_revision !== t.revision + 1) fail('revision_conflict');
+      if (t.revision !== p.expected_revision || p.new_revision !== t.revision + 1)
+        fail('revision_conflict');
       const ids = p.available_unit_ids;
       if (
         new Set(ids).size !== ids.length ||
