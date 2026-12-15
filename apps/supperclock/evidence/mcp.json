@@ -1,0 +1,163 @@
+{
+  "transport": "stdio MCP",
+  "runtime": "1.6.0",
+  "account": "sc-mina",
+  "meal": {
+    "sharedClock": "2026-11-18T09:00:00-08:00",
+    "loadedClock": "2026-11-30T18:45:00-08:00",
+    "loadedVersion": {
+      "epoch": 2,
+      "revision": 0
+    },
+    "authority": {
+      "readTools": [
+        "supperclock.get_kitchen",
+        "supperclock.get_session",
+        "supperclock.list_sessions",
+        "supperclock.preview_plan"
+      ],
+      "agentClock": "permission_denied"
+    },
+    "publishedReference": {
+      "menus": 3,
+      "facts": 53
+    },
+    "plan": {
+      "receipt": "initial-plan",
+      "version": {
+        "epoch": 3,
+        "revision": 1
+      },
+      "retried": true,
+      "changedRetry": "idempotency_conflict",
+      "staleConfirmation": "stale_preview"
+    },
+    "fishReport": {
+      "eventId": "fish-reported",
+      "reportId": "cook-01",
+      "duplicateReportCount": 1
+    },
+    "initial": {
+      "fish": "2026-12-01T02:48:00.000Z",
+      "greens": "2026-12-01T02:56:00.000Z"
+    },
+    "revised": {
+      "target": "2026-11-30T19:00:00-08:00",
+      "greens": "2026-12-01T03:01:00.000Z",
+      "service": "2026-12-01T03:05:00.000Z"
+    },
+    "atDue": {
+      "promptCountBeforeEvent": 0,
+      "occupied": [
+        "burner-a",
+        "steamer"
+      ],
+      "observedFinish": false,
+      "promptCountAfterRepeat": 1
+    },
+    "served": {
+      "status": "served",
+      "version": {
+        "epoch": 3,
+        "revision": 21
+      },
+      "receiptIds": [
+        "clock:clock-18:53",
+        "clock:clock-18:59",
+        "clock:clock-19:01",
+        "clock:clock-19:05",
+        "event:fish-reported",
+        "event:one-ring",
+        "event:same-physical-report",
+        "event:same-revision-again",
+        "request:ack",
+        "request:finish-demo-fish",
+        "request:finish-demo-greens",
+        "request:greens-start",
+        "request:initial-plan",
+        "request:ready-demo-fish",
+        "request:ready-demo-greens",
+        "request:rice-finished",
+        "request:rice-ready",
+        "request:save-late-plan",
+        "request:serve-demo-fish",
+        "request:serve-demo-greens",
+        "request:serve-demo-rice"
+      ]
+    },
+    "reset": {
+      "version": {
+        "epoch": 4,
+        "revision": 0
+      },
+      "restored": "supperclock"
+    }
+  },
+  "oneBurner": {
+    "concurrentOutcomes": [
+      "committed",
+      "stale_version"
+    ],
+    "occupied": "resource_busy",
+    "ownersOfBurnerA": 1,
+    "servingAt": "2026-12-01T03:09:00.000Z",
+    "confirmedRelease": {
+      "receipt": "request:release",
+      "version": {
+        "epoch": 4,
+        "revision": 3
+      }
+    },
+    "greensDue": "2026-12-01T03:09:00.000Z"
+  },
+  "guards": {
+    "wrongHousehold": "invalid_seed",
+    "futureObservation": "invalid_seed",
+    "crossHouseholdEvent": "permission_denied",
+    "malformedEquipment": "invalid_arguments",
+    "failedEventMutations": 0,
+    "equipmentEvent": {
+      "id": "equipment",
+      "version": {
+        "epoch": 4,
+        "revision": 5
+      }
+    }
+  },
+  "timerRevisions": {
+    "revisions": [
+      {
+        "revision": 1,
+        "dueAt": "2026-12-01T03:03:00.000Z"
+      },
+      {
+        "revision": 2,
+        "dueAt": "2026-12-01T03:05:00.000Z"
+      },
+      {
+        "revision": 3,
+        "dueAt": "2026-12-01T03:08:00.000Z"
+      }
+    ],
+    "supersededNotices": 0,
+    "currentNotices": 1,
+    "activeAfterAcknowledgement": true,
+    "canceled": "canceled",
+    "version": {
+      "epoch": 5,
+      "revision": 9
+    },
+    "receiptIds": [
+      "event:current-ring",
+      "event:current-ring-repeat",
+      "event:obsolete-ring",
+      "request:ack-current",
+      "request:cancel",
+      "request:corrected-start",
+      "request:drop-greens",
+      "request:extend",
+      "request:observed-start"
+    ]
+  },
+  "independentRunIntact": true
+}

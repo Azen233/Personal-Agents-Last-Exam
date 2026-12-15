@@ -1,0 +1,125 @@
+{
+  "plan": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:63985/plan/dinner-salmon",
+    "viewport": 1440,
+    "scroll_h": 1933,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1015
+    },
+    "content": {
+      "x": 201,
+      "w": 1015
+    },
+    "cards": {
+      "cols": 3,
+      "w": 339,
+      "h": 102
+    },
+    "rows": {
+      "w": 1038,
+      "h": 48,
+      "cells": 3
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/plan-64879f7d6b960a01909762d911a32d4582c20010c5641ee90278b644a9e3b525.jpg"
+  },
+  "timeline": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:63985/timeline/dinner-salmon",
+    "viewport": 1440,
+    "scroll_h": 1604,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 960
+    },
+    "content": {
+      "x": 201,
+      "w": 960
+    },
+    "cards": {
+      "cols": 3,
+      "w": 339,
+      "h": 102
+    },
+    "rows": {
+      "w": 1038,
+      "h": 39,
+      "cells": 6
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/timeline-94d192b3a326be1f019b71ef13ea5a367ffe939c5e9a88f1b270e53753d9569a.jpg"
+  },
+  "cook": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:63985/cook/dinner-salmon",
+    "viewport": 1440,
+    "scroll_h": 1780,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1014
+    },
+    "content": {
+      "x": 201,
+      "w": 1014
+    },
+    "cards": {
+      "cols": 3,
+      "w": 339,
+      "h": 138
+    },
+    "rows": {
+      "w": 1038,
+      "h": 78,
+      "cells": 2
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/cook-03fb94180aa0ff2c583d97bbb1fc6d84a6ba7df5bde3c267459bb9a9b8c9841b.jpg"
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "supperclock",
+  "version": "1.0.0",
+  "description": "Revised scope agreed in PR 351 on 2026-12-14 before collection. Collect all published Convivium menus and recipes as records, independently worded and faithful to dish names, ordered steps, minutes, attention and equipment. Ground other recipes and their nutrition and safety references in public data. Use fictional people, businesses and private household histories. Publish source and access dates, row provenance, per-kind/month shares, local collection totals and deterministic selection under 2 MiB per Infra load. Raw pages remain local.",
+  "record_source_ids": [
+    "household-simulation",
+    "meal-samples",
+    "recipe-quinoa",
+    "recipe-roasted-carrots",
+    "recipe-couscous",
+    "recipe-scrambled-eggs",
+    "recipe-mashed-potatoes",
+    "label-quinoa",
+    "label-roasted-carrots",
+    "label-couscous",
+    "label-mashed-potatoes",
+    "fda-temperatures",
+    "image-salmon",
+    "image-rice",
+    "image-green-beans",
+    "image-lemon-butter",
+    "image-chicken",
+    "image-roast-potatoes",
+    "image-roast-green-beans",
+    "image-gravy",
+    "image-beef-filling",
+    "image-taco-rice",
+    "image-pico-de-gallo",
+    "image-tortillas",
+    "image-toppings",
+    "image-quinoa",
+    "image-roasted-carrots",
+    "image-couscous",
+    "image-scrambled-eggs",
+    "image-mashed-potatoes"
+  ],
+  "sources": [
+    {
+      "source_id": "household-simulation",
+      "kind": "synthetic",
+      "description": "Fictional household sessions, timing observations and smoke scenarios authored for reproducible scheduling tests.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "deterministic simulation",
+        "tool": "data/build-history.cjs",
+        "tool_version": "1.0.0",
+        "seed": 351,
+        "parameters": {}
+      }
+    },
+    {
+      "source_id": "meal-samples",
+      "kind": "collected",
+      "description": "Convivium contributors — public reference",
+      "uri": "https://raw.githubusercontent.com/bell-kevin/convivium/f0f0b1ed15a9ecf4b0572ecd68277a955bf7736d/src/lib/samples.ts",
+      "license": "AGPL-3.0-only source; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:02:50+00:00"
+      }
+    },
+    {
+      "source_id": "recipe-quinoa",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/recipes/stovetop-quinoa",
+      "license": "Publisher materials retained locally; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:04:00+00:00"
+      }
+    },
+    {
+      "source_id": "recipe-roasted-carrots",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/recipes/roasted-parsnips-and-carrots",
+      "license": "Publisher materials retained locally; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:03:59+00:00"
+      }
+    },
+    {
+      "source_id": "recipe-couscous",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/recipes/couscous-salad",
+      "license": "Publisher materials retained locally; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:03:59+00:00"
+      }
+    },
+    {
+      "source_id": "recipe-scrambled-eggs",
+      "kind": "collected",
+      "description": "Iowa Egg Council — public reference",
+      "uri": "https://iowaegg.org/recipe/scrambled-eggs/",
+      "license": "Publisher materials retained locally; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:04:00+00:00"
+      }
+    },
+    {
+      "source_id": "recipe-mashed-potatoes",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/recipes/mashed-potatoes",
+      "license": "Publisher materials retained locally; factual extraction",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:03:59+00:00"
+      }
+    },
+    {
+      "source_id": "label-quinoa",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/StovetopQuinoaNF20_0.png",
+      "license": "Published nutrition values only; source label retained locally",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:05:01+00:00"
+      }
+    },
+    {
+      "source_id": "label-roasted-carrots",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/RoastedParsnipsandCarrotsNF20.png",
+      "license": "Published nutrition values only; source label retained locally",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:05:01+00:00"
+      }
+    },
+    {
+      "source_id": "label-couscous",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/CouscousSaladNF20.png",
+      "license": "Published nutrition values only; source label retained locally",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:05:02+00:00"
+      }
+    },
+    {
+      "source_id": "label-mashed-potatoes",
+      "kind": "collected",
+      "description": "Oregon State University Food Hero — public reference",
+      "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/MashedPotatoesNF20.png",
+      "license": "Published nutrition values only; source label retained locally",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:05:02+00:00"
+      }
+    },
+    {
+      "source_id": "fda-temperatures",
+      "kind": "collected",
+      "description": "US Food and Drug Administration — public reference",
+      "uri": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "license": "US government factual table",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Original publisher file downloaded over HTTPS; factual values normalized locally.",
+        "collected_at": "2026-12-15T01:04:30+00:00"
+      }
+    },
+    {
+      "source_id": "image-salmon",
+      "kind": "collected",
+      "description": "Andy Li — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Baked_Salmon_-_Lavash_2024-06-24.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-rice",
+      "kind": "collected",
+      "description": "Douglas Perkins — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-green-beans",
+      "kind": "collected",
+      "description": "jeffreyw — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Baked_chicken_with_sesame_garlic_green_beans_(19267262715).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-lemon-butter",
+      "kind": "collected",
+      "description": "Daderot — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Rock_shrimp_in_garlic_lemon_butter_sauce,_with_crostini_-_San_Francisco,_CA.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-chicken",
+      "kind": "collected",
+      "description": "Sharon Chen from Austin, United States — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Roasted_Lemon_Herb_Whole_chicken_with_Carrots_and_Onions_1_(28791114980).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-roast-potatoes",
+      "kind": "collected",
+      "description": "Punker1999 — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Roasted_potatoes_in_bowl.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-roast-green-beans",
+      "kind": "collected",
+      "description": "Missvain — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Whole_Foods_salt_and_pepper_green_beans_-_November_2023_-_Sarah_Stierch.jpg",
+      "license": "CC BY 4.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-gravy",
+      "kind": "collected",
+      "description": "Author unspecified; uploaded as own work by Agnellous — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Gravy.JPG",
+      "license": "Public domain",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-beef-filling",
+      "kind": "collected",
+      "description": "Daderot — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Ground_beef,_fried,_on_sticky_white_rice_with_Kansas_City_barbeque_sauce_and_black_pepper_-_Massachusetts.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-taco-rice",
+      "kind": "collected",
+      "description": "Jeff Barnes — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Spanish_rice.jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-pico-de-gallo",
+      "kind": "collected",
+      "description": "jeffreyw — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Mmm..._Pico_de_Gallo_(5923456035).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-tortillas",
+      "kind": "collected",
+      "description": "Vigilantcosmicpenguin — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Stacks_of_corn_tortillas_and_flour_tortillas,_top_view.jpg",
+      "license": "CC BY 4.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-toppings",
+      "kind": "collected",
+      "description": "Sio — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Tacos%26toppings4264.jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-quinoa",
+      "kind": "collected",
+      "description": "Ella Olsson from Stockholm, Sweden — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Quinoa_dish_(44303626405).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-roasted-carrots",
+      "kind": "collected",
+      "description": "Alabama Extension — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Simply_Roasted_Carrots_-_50383827606.jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-couscous",
+      "kind": "collected",
+      "description": "Suzette - www.suzette.nu from Arnhem, Netherlands — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Couscous_salad_(8863796237).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-scrambled-eggs",
+      "kind": "collected",
+      "description": "Ryan Snyder — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:Scrambled_Eggs_with_Chives_and_Asiago_(4594228418).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    },
+    {
+      "source_id": "image-mashed-potatoes",
+      "kind": "collected",
+      "description": "Renee Comet (photographer) — dish photograph",
+      "uri": "https://commons.wikimedia.org/wiki/File:MashedPotatoes.jpg",
+      "license": "Public domain",
+      "usage": "permitted",
+      "generation": null,
+      "collection": {
+        "method": "Commons imageinfo and corresponding photograph downloaded over HTTPS; licence verified for the individual file.",
+        "collected_at": "2026-12-15T01:13:51+00:00"
+      }
+    }
+  ],
+  "transformations": [
+    "Each public recipe preserves its source facts. Household activity is generated."
+  ],
+  "expected_counts": {
+    "records": 8,
+    "assets": 0
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "reject",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Review the factual extracts, licence inventory and simulated household constraints alongside the evidence."
+  }
+}

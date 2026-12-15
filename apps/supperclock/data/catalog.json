@@ -1,0 +1,1671 @@
+{
+  "menus": [
+    {
+      "id": "salmon-dinner",
+      "name": "Weeknight salmon dinner",
+      "recipeIds": [
+        "salmon",
+        "rice",
+        "green-beans",
+        "lemon-butter"
+      ],
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "roast-chicken-dinner",
+      "name": "Sunday roast chicken",
+      "recipeIds": [
+        "chicken",
+        "roast-potatoes",
+        "roast-green-beans",
+        "gravy"
+      ],
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "taco-night",
+      "name": "Taco night",
+      "recipeIds": [
+        "beef-filling",
+        "taco-rice",
+        "pico-de-gallo",
+        "tortillas",
+        "toppings"
+      ],
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "revision": "1",
+      "photo": "/photos/salmon.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "salmon-1",
+          "label": "Heat the empty oven",
+          "minutes": 12,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [],
+          "sourceEquipment": "oven",
+          "ovenF": 425
+        },
+        {
+          "id": "salmon-2",
+          "label": "Prepare the fish",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "salmon-1"
+          ],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "salmon-3",
+          "label": "Bake the fillets",
+          "minutes": 13,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "salmon-2"
+          ],
+          "sourceEquipment": "oven",
+          "ovenF": 425
+        },
+        {
+          "id": "salmon-4",
+          "label": "Let the fish stand",
+          "minutes": 3,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "salmon-3"
+          ],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-salmon-1",
+        "timing-salmon-2",
+        "timing-salmon-3",
+        "timing-salmon-4",
+        "reference-salmon"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "revision": "1",
+      "photo": "/photos/rice.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "rice-1",
+          "label": "Wash the grains",
+          "minutes": 3,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "rice-2",
+          "label": "Cook under a lid",
+          "minutes": 18,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "rice-1"
+          ],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "rice-3",
+          "label": "Leave covered off the burner",
+          "minutes": 5,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "rice-2"
+          ],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "rice-4",
+          "label": "Separate the grains",
+          "minutes": 2,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "rice-3"
+          ],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-rice-1",
+        "timing-rice-2",
+        "timing-rice-3",
+        "timing-rice-4"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "green-beans",
+      "name": "Green beans",
+      "revision": "1",
+      "photo": "/photos/green-beans.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "green-beans-1",
+          "label": "Remove the stem ends",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "green-beans-2",
+          "label": "Pan-cook the beans with garlic",
+          "minutes": 8,
+          "attended": true,
+          "equipment": [
+            "burner-b"
+          ],
+          "after": [
+            "green-beans-1"
+          ],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-green-beans-1",
+        "timing-green-beans-2"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "lemon-butter",
+      "name": "Lemon butter",
+      "revision": "1",
+      "photo": "/photos/lemon-butter.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "lemon-butter-1",
+          "label": "Whisk butter into the lemon sauce",
+          "minutes": 6,
+          "attended": true,
+          "equipment": [
+            "burner-b"
+          ],
+          "after": [],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-lemon-butter-1"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "revision": "1",
+      "photo": "/photos/chicken.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "chicken-1",
+          "label": "Warm the oven",
+          "minutes": 15,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [],
+          "sourceEquipment": "oven",
+          "ovenF": 425
+        },
+        {
+          "id": "chicken-2",
+          "label": "Prepare the whole bird",
+          "minutes": 15,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "chicken-1"
+          ],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "chicken-3",
+          "label": "Cook the bird in the oven",
+          "minutes": 75,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "chicken-2"
+          ],
+          "sourceEquipment": "oven",
+          "ovenF": 425
+        },
+        {
+          "id": "chicken-4",
+          "label": "Cover loosely and rest",
+          "minutes": 15,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "chicken-3"
+          ],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "chicken-5",
+          "label": "Portion the bird",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "chicken-4"
+          ],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-chicken-1",
+        "timing-chicken-2",
+        "timing-chicken-3",
+        "timing-chicken-4",
+        "timing-chicken-5",
+        "reference-chicken"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "roast-potatoes",
+      "name": "Roast potatoes",
+      "revision": "1",
+      "photo": "/photos/roast-potatoes.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "roast-potatoes-1",
+          "label": "Skin and cut the potatoes",
+          "minutes": 10,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "roast-potatoes-2",
+          "label": "Boil briefly",
+          "minutes": 12,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "roast-potatoes-1"
+          ],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "roast-potatoes-3",
+          "label": "Drain and shake the pieces",
+          "minutes": 3,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "roast-potatoes-2"
+          ],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "roast-potatoes-4",
+          "label": "Brown the pieces in the oven",
+          "minutes": 35,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "roast-potatoes-3"
+          ],
+          "sourceEquipment": "oven",
+          "ovenF": 425
+        }
+      ],
+      "factIds": [
+        "timing-roast-potatoes-1",
+        "timing-roast-potatoes-2",
+        "timing-roast-potatoes-3",
+        "timing-roast-potatoes-4"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "roast-green-beans",
+      "name": "Green beans",
+      "revision": "1",
+      "photo": "/photos/roast-green-beans.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "roast-green-beans-1",
+          "label": "Remove the tips",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "roast-green-beans-2",
+          "label": "Briefly boil the beans",
+          "minutes": 4,
+          "attended": false,
+          "equipment": [
+            "burner-b"
+          ],
+          "after": [
+            "roast-green-beans-1"
+          ],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "roast-green-beans-3",
+          "label": "Toss the beans in hot butter",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [
+            "burner-b"
+          ],
+          "after": [
+            "roast-green-beans-2"
+          ],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-roast-green-beans-1",
+        "timing-roast-green-beans-2",
+        "timing-roast-green-beans-3"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "gravy",
+      "name": "Gravy",
+      "revision": "1",
+      "photo": "/photos/gravy.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "gravy-1",
+          "label": "Whisk the pan juices into gravy",
+          "minutes": 12,
+          "attended": true,
+          "equipment": [
+            "burner-b"
+          ],
+          "after": [],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-gravy-1"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "beef-filling",
+      "name": "Beef filling",
+      "revision": "1",
+      "photo": "/photos/beef-filling.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "beef-filling-1",
+          "label": "Prepare the aromatics",
+          "minutes": 6,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        },
+        {
+          "id": "beef-filling-2",
+          "label": "Sear the ground meat",
+          "minutes": 10,
+          "attended": true,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "beef-filling-1"
+          ],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "beef-filling-3",
+          "label": "Cook gently with the seasoning",
+          "minutes": 12,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "beef-filling-2"
+          ],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-beef-filling-1",
+        "timing-beef-filling-2",
+        "timing-beef-filling-3",
+        "reference-beef-filling"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "taco-rice",
+      "name": "Rice",
+      "revision": "1",
+      "photo": "/photos/taco-rice.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "taco-rice-1",
+          "label": "Stir the grains in hot oil",
+          "minutes": 4,
+          "attended": true,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "taco-rice-2",
+          "label": "Cook the rice at low heat",
+          "minutes": 16,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "taco-rice-1"
+          ],
+          "sourceEquipment": "stove"
+        },
+        {
+          "id": "taco-rice-3",
+          "label": "Leave the lid in place off heat",
+          "minutes": 5,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "taco-rice-2"
+          ],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-taco-rice-1",
+        "timing-taco-rice-2",
+        "timing-taco-rice-3"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "pico-de-gallo",
+      "name": "Pico de gallo",
+      "revision": "1",
+      "photo": "/photos/pico-de-gallo.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "pico-de-gallo-1",
+          "label": "Chop the vegetables and combine",
+          "minutes": 10,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-pico-de-gallo-1"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "tortillas",
+      "name": "Tortillas",
+      "revision": "1",
+      "photo": "/photos/tortillas.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "tortillas-1",
+          "label": "Heat the flatbreads on a griddle",
+          "minutes": 6,
+          "attended": true,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [],
+          "sourceEquipment": "stove"
+        }
+      ],
+      "factIds": [
+        "timing-tortillas-1"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "toppings",
+      "name": "Toppings",
+      "revision": "1",
+      "photo": "/photos/toppings.webp",
+      "holdingMinutes": 5,
+      "origin": "sample",
+      "sourceDate": "2026-11-24",
+      "steps": [
+        {
+          "id": "toppings-1",
+          "label": "Prepare the lettuce and cheese",
+          "minutes": 6,
+          "attended": true,
+          "equipment": [],
+          "after": [],
+          "sourceEquipment": "none"
+        }
+      ],
+      "factIds": [
+        "timing-toppings-1"
+      ],
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "quinoa",
+      "name": "Stovetop Quinoa",
+      "revision": "1",
+      "photo": "/photos/quinoa.webp",
+      "holdingMinutes": 5,
+      "origin": "extension",
+      "sourceDate": "2021-11-03",
+      "steps": [
+        {
+          "id": "quinoa-1",
+          "label": "Rinse and measure the grain",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": []
+        },
+        {
+          "id": "quinoa-2",
+          "label": "Heat the cooking water",
+          "minutes": 5,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "quinoa-1"
+          ]
+        },
+        {
+          "id": "quinoa-3",
+          "label": "Simmer under a lid",
+          "minutes": 12,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "quinoa-2"
+          ]
+        },
+        {
+          "id": "quinoa-4",
+          "label": "Let the grain absorb the liquid",
+          "minutes": 8,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "quinoa-3"
+          ]
+        }
+      ],
+      "factIds": [
+        "timing-quinoa-prep",
+        "timing-quinoa-cook",
+        "timing-quinoa-simmer",
+        "timing-quinoa-rest",
+        "nutrition-quinoa"
+      ],
+      "sourceId": "recipe-quinoa"
+    },
+    {
+      "id": "roasted-carrots",
+      "name": "Roasted Parsnips and Carrots",
+      "revision": "1",
+      "photo": "/photos/roasted-carrots.webp",
+      "holdingMinutes": 5,
+      "origin": "extension",
+      "sourceDate": "2020-02-26",
+      "steps": [
+        {
+          "id": "roasted-carrots-1",
+          "label": "Slice and season the roots",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": []
+        },
+        {
+          "id": "roasted-carrots-2",
+          "label": "Roast the first side",
+          "minutes": 14,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "roasted-carrots-1"
+          ],
+          "ovenF": 400
+        },
+        {
+          "id": "roasted-carrots-3",
+          "label": "Turn the vegetables",
+          "minutes": 1,
+          "attended": true,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "roasted-carrots-2"
+          ],
+          "ovenF": 400
+        },
+        {
+          "id": "roasted-carrots-4",
+          "label": "Finish roasting",
+          "minutes": 15,
+          "attended": false,
+          "equipment": [
+            "oven"
+          ],
+          "after": [
+            "roasted-carrots-3"
+          ],
+          "ovenF": 400
+        }
+      ],
+      "factIds": [
+        "timing-roasted-carrots-prep",
+        "timing-roasted-carrots-cook",
+        "timing-roasted-carrots-roast",
+        "nutrition-roasted-carrots"
+      ],
+      "sourceId": "recipe-roasted-carrots"
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous Salad",
+      "revision": "1",
+      "photo": "/photos/couscous.webp",
+      "holdingMinutes": 5,
+      "origin": "extension",
+      "sourceDate": "2020-02-26",
+      "steps": [
+        {
+          "id": "couscous-1",
+          "label": "Chop the vegetables and measure the grain",
+          "minutes": 11,
+          "attended": true,
+          "equipment": [],
+          "after": []
+        },
+        {
+          "id": "couscous-2",
+          "label": "Bring water to a boil",
+          "minutes": 3,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "couscous-1"
+          ]
+        },
+        {
+          "id": "couscous-3",
+          "label": "Cover the grain and let it hydrate",
+          "minutes": 10,
+          "attended": false,
+          "equipment": [],
+          "after": [
+            "couscous-2"
+          ]
+        },
+        {
+          "id": "couscous-4",
+          "label": "Fold in dressing and vegetables",
+          "minutes": 4,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "couscous-3"
+          ]
+        }
+      ],
+      "factIds": [
+        "timing-couscous-prep",
+        "timing-couscous-rest",
+        "nutrition-couscous"
+      ],
+      "sourceId": "recipe-couscous"
+    },
+    {
+      "id": "scrambled-eggs",
+      "name": "Scrambled Eggs",
+      "revision": "1",
+      "photo": "/photos/scrambled-eggs.webp",
+      "holdingMinutes": 5,
+      "origin": "egg-council",
+      "sourceDate": "2023-06-15",
+      "steps": [
+        {
+          "id": "scrambled-eggs-1",
+          "label": "Combine eggs and liquid",
+          "minutes": 2,
+          "attended": true,
+          "equipment": [],
+          "after": []
+        },
+        {
+          "id": "scrambled-eggs-2",
+          "label": "Warm the skillet",
+          "minutes": 1,
+          "attended": true,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "scrambled-eggs-1"
+          ]
+        },
+        {
+          "id": "scrambled-eggs-3",
+          "label": "Gently fold the eggs as they set",
+          "minutes": 4,
+          "attended": true,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "scrambled-eggs-2"
+          ]
+        }
+      ],
+      "factIds": [
+        "timing-scrambled-eggs-cook"
+      ],
+      "sourceId": "recipe-scrambled-eggs"
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "Mashed Potatoes",
+      "revision": "1",
+      "photo": "/photos/mashed-potatoes.webp",
+      "holdingMinutes": 5,
+      "origin": "extension",
+      "sourceDate": "2020-10-29",
+      "steps": [
+        {
+          "id": "mashed-potatoes-1",
+          "label": "Cut the peeled or scrubbed potatoes",
+          "minutes": 5,
+          "attended": true,
+          "equipment": [],
+          "after": []
+        },
+        {
+          "id": "mashed-potatoes-2",
+          "label": "Bring potatoes and water to a boil",
+          "minutes": 3,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "mashed-potatoes-1"
+          ]
+        },
+        {
+          "id": "mashed-potatoes-3",
+          "label": "Simmer until soft",
+          "minutes": 15,
+          "attended": false,
+          "equipment": [
+            "burner-a"
+          ],
+          "after": [
+            "mashed-potatoes-2"
+          ]
+        },
+        {
+          "id": "mashed-potatoes-4",
+          "label": "Drain and mash",
+          "minutes": 2,
+          "attended": true,
+          "equipment": [],
+          "after": [
+            "mashed-potatoes-3"
+          ]
+        }
+      ],
+      "factIds": [
+        "timing-mashed-potatoes-prep",
+        "timing-mashed-potatoes-cook",
+        "timing-mashed-potatoes-simmer",
+        "nutrition-mashed-potatoes"
+      ],
+      "sourceId": "recipe-mashed-potatoes"
+    }
+  ],
+  "facts": [
+    {
+      "id": "timing-salmon-1",
+      "category": "published step",
+      "recipeId": "salmon",
+      "stepIndex": 1,
+      "minutes": 12,
+      "attention": "passive",
+      "equipment": "oven",
+      "sourceDate": "2026-11-24",
+      "ovenF": 425,
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-salmon-2",
+      "category": "published step",
+      "recipeId": "salmon",
+      "stepIndex": 2,
+      "minutes": 5,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-salmon-3",
+      "category": "published step",
+      "recipeId": "salmon",
+      "stepIndex": 3,
+      "minutes": 13,
+      "attention": "passive",
+      "equipment": "oven",
+      "sourceDate": "2026-11-24",
+      "ovenF": 425,
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-salmon-4",
+      "category": "published step",
+      "recipeId": "salmon",
+      "stepIndex": 4,
+      "minutes": 3,
+      "attention": "passive",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-rice-1",
+      "category": "published step",
+      "recipeId": "rice",
+      "stepIndex": 1,
+      "minutes": 3,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-rice-2",
+      "category": "published step",
+      "recipeId": "rice",
+      "stepIndex": 2,
+      "minutes": 18,
+      "attention": "passive",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-rice-3",
+      "category": "published step",
+      "recipeId": "rice",
+      "stepIndex": 3,
+      "minutes": 5,
+      "attention": "passive",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-rice-4",
+      "category": "published step",
+      "recipeId": "rice",
+      "stepIndex": 4,
+      "minutes": 2,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-green-beans-1",
+      "category": "published step",
+      "recipeId": "green-beans",
+      "stepIndex": 1,
+      "minutes": 5,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-green-beans-2",
+      "category": "published step",
+      "recipeId": "green-beans",
+      "stepIndex": 2,
+      "minutes": 8,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-lemon-butter-1",
+      "category": "published step",
+      "recipeId": "lemon-butter",
+      "stepIndex": 1,
+      "minutes": 6,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-chicken-1",
+      "category": "published step",
+      "recipeId": "chicken",
+      "stepIndex": 1,
+      "minutes": 15,
+      "attention": "passive",
+      "equipment": "oven",
+      "sourceDate": "2026-11-24",
+      "ovenF": 425,
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-chicken-2",
+      "category": "published step",
+      "recipeId": "chicken",
+      "stepIndex": 2,
+      "minutes": 15,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-chicken-3",
+      "category": "published step",
+      "recipeId": "chicken",
+      "stepIndex": 3,
+      "minutes": 75,
+      "attention": "passive",
+      "equipment": "oven",
+      "sourceDate": "2026-11-24",
+      "ovenF": 425,
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-chicken-4",
+      "category": "published step",
+      "recipeId": "chicken",
+      "stepIndex": 4,
+      "minutes": 15,
+      "attention": "passive",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-chicken-5",
+      "category": "published step",
+      "recipeId": "chicken",
+      "stepIndex": 5,
+      "minutes": 5,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-potatoes-1",
+      "category": "published step",
+      "recipeId": "roast-potatoes",
+      "stepIndex": 1,
+      "minutes": 10,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-potatoes-2",
+      "category": "published step",
+      "recipeId": "roast-potatoes",
+      "stepIndex": 2,
+      "minutes": 12,
+      "attention": "passive",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-potatoes-3",
+      "category": "published step",
+      "recipeId": "roast-potatoes",
+      "stepIndex": 3,
+      "minutes": 3,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-potatoes-4",
+      "category": "published step",
+      "recipeId": "roast-potatoes",
+      "stepIndex": 4,
+      "minutes": 35,
+      "attention": "passive",
+      "equipment": "oven",
+      "sourceDate": "2026-11-24",
+      "ovenF": 425,
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-green-beans-1",
+      "category": "published step",
+      "recipeId": "roast-green-beans",
+      "stepIndex": 1,
+      "minutes": 5,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-green-beans-2",
+      "category": "published step",
+      "recipeId": "roast-green-beans",
+      "stepIndex": 2,
+      "minutes": 4,
+      "attention": "passive",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-roast-green-beans-3",
+      "category": "published step",
+      "recipeId": "roast-green-beans",
+      "stepIndex": 3,
+      "minutes": 5,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-gravy-1",
+      "category": "published step",
+      "recipeId": "gravy",
+      "stepIndex": 1,
+      "minutes": 12,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-beef-filling-1",
+      "category": "published step",
+      "recipeId": "beef-filling",
+      "stepIndex": 1,
+      "minutes": 6,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-beef-filling-2",
+      "category": "published step",
+      "recipeId": "beef-filling",
+      "stepIndex": 2,
+      "minutes": 10,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-beef-filling-3",
+      "category": "published step",
+      "recipeId": "beef-filling",
+      "stepIndex": 3,
+      "minutes": 12,
+      "attention": "passive",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-taco-rice-1",
+      "category": "published step",
+      "recipeId": "taco-rice",
+      "stepIndex": 1,
+      "minutes": 4,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-taco-rice-2",
+      "category": "published step",
+      "recipeId": "taco-rice",
+      "stepIndex": 2,
+      "minutes": 16,
+      "attention": "passive",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-taco-rice-3",
+      "category": "published step",
+      "recipeId": "taco-rice",
+      "stepIndex": 3,
+      "minutes": 5,
+      "attention": "passive",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-pico-de-gallo-1",
+      "category": "published step",
+      "recipeId": "pico-de-gallo",
+      "stepIndex": 1,
+      "minutes": 10,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-tortillas-1",
+      "category": "published step",
+      "recipeId": "tortillas",
+      "stepIndex": 1,
+      "minutes": 6,
+      "attention": "active",
+      "equipment": "stove",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-toppings-1",
+      "category": "published step",
+      "recipeId": "toppings",
+      "stepIndex": 1,
+      "minutes": 6,
+      "attention": "active",
+      "equipment": "none",
+      "sourceDate": "2026-11-24",
+      "sourceId": "meal-samples"
+    },
+    {
+      "id": "timing-quinoa-prep",
+      "category": "published range",
+      "recipeId": "quinoa",
+      "stage": "prep",
+      "minMinutes": 5,
+      "maxMinutes": 5,
+      "sourceDate": "2021-11-03",
+      "sourceId": "recipe-quinoa"
+    },
+    {
+      "id": "timing-quinoa-cook",
+      "category": "published range",
+      "recipeId": "quinoa",
+      "stage": "cook",
+      "minMinutes": 25,
+      "maxMinutes": 25,
+      "sourceDate": "2021-11-03",
+      "sourceId": "recipe-quinoa"
+    },
+    {
+      "id": "timing-quinoa-simmer",
+      "category": "published range",
+      "recipeId": "quinoa",
+      "stage": "simmer",
+      "minMinutes": 12,
+      "maxMinutes": 12,
+      "sourceDate": "2021-11-03",
+      "sourceId": "recipe-quinoa"
+    },
+    {
+      "id": "timing-quinoa-rest",
+      "category": "published range",
+      "recipeId": "quinoa",
+      "stage": "rest",
+      "minMinutes": 5,
+      "maxMinutes": 10,
+      "sourceDate": "2021-11-03",
+      "sourceId": "recipe-quinoa"
+    },
+    {
+      "id": "timing-roasted-carrots-prep",
+      "category": "published range",
+      "recipeId": "roasted-carrots",
+      "stage": "prep",
+      "minMinutes": 5,
+      "maxMinutes": 5,
+      "sourceDate": "2020-02-26",
+      "sourceId": "recipe-roasted-carrots"
+    },
+    {
+      "id": "timing-roasted-carrots-cook",
+      "category": "published range",
+      "recipeId": "roasted-carrots",
+      "stage": "cook",
+      "minMinutes": 30,
+      "maxMinutes": 30,
+      "sourceDate": "2020-02-26",
+      "sourceId": "recipe-roasted-carrots"
+    },
+    {
+      "id": "timing-roasted-carrots-roast",
+      "category": "published range",
+      "recipeId": "roasted-carrots",
+      "stage": "roast",
+      "minMinutes": 20,
+      "maxMinutes": 30,
+      "sourceDate": "2020-02-26",
+      "sourceId": "recipe-roasted-carrots"
+    },
+    {
+      "id": "timing-couscous-prep",
+      "category": "published range",
+      "recipeId": "couscous",
+      "stage": "prep",
+      "minMinutes": 15,
+      "maxMinutes": 15,
+      "sourceDate": "2020-02-26",
+      "sourceId": "recipe-couscous"
+    },
+    {
+      "id": "timing-couscous-rest",
+      "category": "published range",
+      "recipeId": "couscous",
+      "stage": "rest",
+      "minMinutes": 10,
+      "maxMinutes": 10,
+      "sourceDate": "2020-02-26",
+      "sourceId": "recipe-couscous"
+    },
+    {
+      "id": "timing-scrambled-eggs-cook",
+      "category": "published range",
+      "recipeId": "scrambled-eggs",
+      "stage": "cook",
+      "minMinutes": 5,
+      "maxMinutes": 5,
+      "sourceDate": "2023-06-15",
+      "sourceId": "recipe-scrambled-eggs"
+    },
+    {
+      "id": "timing-mashed-potatoes-prep",
+      "category": "published range",
+      "recipeId": "mashed-potatoes",
+      "stage": "prep",
+      "minMinutes": 5,
+      "maxMinutes": 5,
+      "sourceDate": "2020-10-29",
+      "sourceId": "recipe-mashed-potatoes"
+    },
+    {
+      "id": "timing-mashed-potatoes-cook",
+      "category": "published range",
+      "recipeId": "mashed-potatoes",
+      "stage": "cook",
+      "minMinutes": 20,
+      "maxMinutes": 20,
+      "sourceDate": "2020-10-29",
+      "sourceId": "recipe-mashed-potatoes"
+    },
+    {
+      "id": "timing-mashed-potatoes-simmer",
+      "category": "published range",
+      "recipeId": "mashed-potatoes",
+      "stage": "simmer",
+      "minMinutes": 15,
+      "maxMinutes": 15,
+      "sourceDate": "2020-10-29",
+      "sourceId": "recipe-mashed-potatoes"
+    },
+    {
+      "id": "nutrition-quinoa",
+      "recipeId": "quinoa",
+      "category": "nutrition",
+      "serving": "3/4 cup",
+      "servingGrams": 161,
+      "energyKcal": 160,
+      "proteinGrams": 6,
+      "sourceDate": "2026-12-14",
+      "dateBasis": "observation; source label is undated",
+      "sourceId": "label-quinoa"
+    },
+    {
+      "id": "nutrition-roasted-carrots",
+      "recipeId": "roasted-carrots",
+      "category": "nutrition",
+      "serving": "1/2 cup",
+      "servingGrams": 116,
+      "energyKcal": 90,
+      "proteinGrams": 1,
+      "sourceDate": "2026-12-14",
+      "dateBasis": "observation; source label is undated",
+      "sourceId": "label-roasted-carrots"
+    },
+    {
+      "id": "nutrition-couscous",
+      "recipeId": "couscous",
+      "category": "nutrition",
+      "serving": "1 cup",
+      "servingGrams": 120,
+      "energyKcal": 230,
+      "proteinGrams": 5,
+      "sourceDate": "2026-12-14",
+      "dateBasis": "observation; source label is undated",
+      "sourceId": "label-couscous"
+    },
+    {
+      "id": "nutrition-mashed-potatoes",
+      "recipeId": "mashed-potatoes",
+      "category": "nutrition",
+      "serving": "1/2 cup",
+      "servingGrams": 125,
+      "energyKcal": 90,
+      "proteinGrams": 3,
+      "sourceDate": "2026-12-14",
+      "dateBasis": "observation; source label is undated",
+      "sourceId": "label-mashed-potatoes"
+    },
+    {
+      "id": "reference-salmon",
+      "recipeId": "salmon",
+      "category": "safety reference",
+      "food": "fin fish",
+      "minInternalF": 145,
+      "sourceDate": "2024-03-05",
+      "sourceId": "fda-temperatures"
+    },
+    {
+      "id": "reference-chicken",
+      "recipeId": "chicken",
+      "category": "safety reference",
+      "food": "poultry",
+      "minInternalF": 165,
+      "sourceDate": "2024-03-05",
+      "sourceId": "fda-temperatures"
+    },
+    {
+      "id": "reference-beef-filling",
+      "recipeId": "beef-filling",
+      "category": "safety reference",
+      "food": "ground meat",
+      "minInternalF": 160,
+      "sourceDate": "2024-03-05",
+      "sourceId": "fda-temperatures"
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo-salmon",
+      "recipeId": "salmon",
+      "photo": "/photos/salmon.webp",
+      "sourceDate": "2024-06-25",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 25082,
+      "sourceId": "image-salmon"
+    },
+    {
+      "id": "photo-rice",
+      "recipeId": "rice",
+      "photo": "/photos/rice.webp",
+      "sourceDate": "2015-10-04",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 17452,
+      "sourceId": "image-rice"
+    },
+    {
+      "id": "photo-green-beans",
+      "recipeId": "green-beans",
+      "photo": "/photos/green-beans.webp",
+      "sourceDate": "2015-07-01",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 12594,
+      "sourceId": "image-green-beans"
+    },
+    {
+      "id": "photo-lemon-butter",
+      "recipeId": "lemon-butter",
+      "photo": "/photos/lemon-butter.webp",
+      "sourceDate": "2024-01-15",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 15626,
+      "sourceId": "image-lemon-butter"
+    },
+    {
+      "id": "photo-chicken",
+      "recipeId": "chicken",
+      "photo": "/photos/chicken.webp",
+      "sourceDate": "2021-03-07",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 54570,
+      "sourceId": "image-chicken"
+    },
+    {
+      "id": "photo-roast-potatoes",
+      "recipeId": "roast-potatoes",
+      "photo": "/photos/roast-potatoes.webp",
+      "sourceDate": "2025-05-26",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 57026,
+      "sourceId": "image-roast-potatoes"
+    },
+    {
+      "id": "photo-roast-green-beans",
+      "recipeId": "roast-green-beans",
+      "photo": "/photos/roast-green-beans.webp",
+      "sourceDate": "2023-11-24",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 29662,
+      "sourceId": "image-roast-green-beans"
+    },
+    {
+      "id": "photo-gravy",
+      "recipeId": "gravy",
+      "photo": "/photos/gravy.webp",
+      "sourceDate": "2006-09-25",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 5472,
+      "sourceId": "image-gravy"
+    },
+    {
+      "id": "photo-beef-filling",
+      "recipeId": "beef-filling",
+      "photo": "/photos/beef-filling.webp",
+      "sourceDate": "2021-08-07",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 53378,
+      "sourceId": "image-beef-filling"
+    },
+    {
+      "id": "photo-taco-rice",
+      "recipeId": "taco-rice",
+      "photo": "/photos/taco-rice.webp",
+      "sourceDate": "2008-08-20",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 44170,
+      "sourceId": "image-taco-rice"
+    },
+    {
+      "id": "photo-pico-de-gallo",
+      "recipeId": "pico-de-gallo",
+      "photo": "/photos/pico-de-gallo.webp",
+      "sourceDate": "2012-12-10",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 39432,
+      "sourceId": "image-pico-de-gallo"
+    },
+    {
+      "id": "photo-tortillas",
+      "recipeId": "tortillas",
+      "photo": "/photos/tortillas.webp",
+      "sourceDate": "2026-05-30",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 24272,
+      "sourceId": "image-tortillas"
+    },
+    {
+      "id": "photo-toppings",
+      "recipeId": "toppings",
+      "photo": "/photos/toppings.webp",
+      "sourceDate": "2022-04-22",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 53726,
+      "sourceId": "image-toppings"
+    },
+    {
+      "id": "photo-quinoa",
+      "recipeId": "quinoa",
+      "photo": "/photos/quinoa.webp",
+      "sourceDate": "2019-10-14",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 10022,
+      "sourceId": "image-quinoa"
+    },
+    {
+      "id": "photo-roasted-carrots",
+      "recipeId": "roasted-carrots",
+      "photo": "/photos/roasted-carrots.webp",
+      "sourceDate": "2021-03-30",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 27648,
+      "sourceId": "image-roasted-carrots"
+    },
+    {
+      "id": "photo-couscous",
+      "recipeId": "couscous",
+      "photo": "/photos/couscous.webp",
+      "sourceDate": "2014-09-28",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 25876,
+      "sourceId": "image-couscous"
+    },
+    {
+      "id": "photo-scrambled-eggs",
+      "recipeId": "scrambled-eggs",
+      "photo": "/photos/scrambled-eggs.webp",
+      "sourceDate": "2024-12-31",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 16742,
+      "sourceId": "image-scrambled-eggs"
+    },
+    {
+      "id": "photo-mashed-potatoes",
+      "recipeId": "mashed-potatoes",
+      "photo": "/photos/mashed-potatoes.webp",
+      "sourceDate": "2025-09-09",
+      "dateBasis": "Commons file timestamp",
+      "bytes": 18120,
+      "sourceId": "image-mashed-potatoes"
+    }
+  ],
+  "sessions": [],
+  "observations": [],
+  "servings": [],
+  "corrections": [],
+  "households": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "app_id": "supperclock",
+  "version": "1.0.0",
+  "core_api_version": "1.2.0",
+  "maintainer": {
+    "contact": "Azen233 via PALE PR 351"
+  },
+  "license": "MIT",
+  "entrypoint": "plugin.cjs",
+  "service": "service.cjs",
+  "tools": "tools.json",
+  "schemas": {
+    "seed": "schemas/seed.schema.json",
+    "state": "schemas/state.schema.json",
+    "events": "schemas/events.schema.json"
+  },
+  "fixtures": {
+    "seed": "fixtures/minimal.json",
+    "binding": "fixtures/binding.json",
+    "policies": "fixtures/policies.json"
+  },
+  "dependencies": [],
+  "event_types": [
+    "cook.step_reported",
+    "equipment.availability_changed",
+    "timer.due"
+  ],
+  "capabilities": {
+    "modes": [
+      "synthetic"
+    ],
+    "resources": true,
+    "ui": "Interactive PALE Web Host",
+    "real_delivery": false
+  },
+  "limitations": [
+    "One cook and at most three dishes per session. Household observations are simulated; physical actions require a cook report."
+  ],
+  "resources": {
+    "catalog": "contribution/assets.catalog.json",
+    "directory": "fixtures"
+  },
+  "dataset": "contribution/dataset.json",
+  "contribution": "contribution/contribution.json"
+}

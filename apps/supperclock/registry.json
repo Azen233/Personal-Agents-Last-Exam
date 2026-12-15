@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_time": "2026-11-30T18:45:00-08:00",
+  "apps": [
+    {
+      "app_id": "supperclock",
+      "version": "1.0.0",
+      "path": "."
+    }
+  ]
+}

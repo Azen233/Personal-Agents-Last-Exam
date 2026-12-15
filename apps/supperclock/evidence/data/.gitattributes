@@ -1,0 +1,2 @@
+# The upstream sampler hashes the exact bytes of labels.json.
+labels.json text eol=lf

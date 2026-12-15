@@ -1,0 +1,292 @@
+[
+  {
+    "sourceId": "meal-samples",
+    "collectedAt": "2026-12-15T01:02:50+00:00",
+    "file": "samples.ts",
+    "uri": "https://raw.githubusercontent.com/bell-kevin/convivium/f0f0b1ed15a9ecf4b0572ecd68277a955bf7736d/src/lib/samples.ts",
+    "license": "AGPL-3.0-only source; factual extraction",
+    "owner": "Convivium contributors",
+    "sha256": "74787e0a14c6ac3921f1a3e51de99ecfa13f4049450bb489adcb99bf11e1a8b0",
+    "bytes": 3518
+  },
+  {
+    "sourceId": "recipe-quinoa",
+    "collectedAt": "2026-12-15T01:04:00+00:00",
+    "file": "quinoa.html",
+    "uri": "https://foodhero.org/recipes/stovetop-quinoa",
+    "license": "Publisher materials retained locally; factual extraction",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "f0d7cf2517e0f0274dd990b34e3bff953446551f34799d5f88fb31c6782036d7",
+    "bytes": 51825
+  },
+  {
+    "sourceId": "recipe-roasted-carrots",
+    "collectedAt": "2026-12-15T01:03:59+00:00",
+    "file": "roasted-carrots.html",
+    "uri": "https://foodhero.org/recipes/roasted-parsnips-and-carrots",
+    "license": "Publisher materials retained locally; factual extraction",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "6b2593fe6ef1f9bf47765b8bdae8dd2170ce44a9173999a6c26925905f8581c2",
+    "bytes": 54024
+  },
+  {
+    "sourceId": "recipe-couscous",
+    "collectedAt": "2026-12-15T01:03:59+00:00",
+    "file": "couscous.html",
+    "uri": "https://foodhero.org/recipes/couscous-salad",
+    "license": "Publisher materials retained locally; factual extraction",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "6b70921a00bbd9355b838f23822dc72bb3e232057fffdb851c703e89bf9e89b0",
+    "bytes": 56107
+  },
+  {
+    "sourceId": "recipe-scrambled-eggs",
+    "collectedAt": "2026-12-15T01:04:00+00:00",
+    "file": "scrambled-eggs.html",
+    "uri": "https://iowaegg.org/recipe/scrambled-eggs/",
+    "license": "Publisher materials retained locally; factual extraction",
+    "owner": "Iowa Egg Council",
+    "sha256": "fd109d45842116ffe59c3dc98ae38527293bea28a45fd56f155038c0aa5b82fa",
+    "bytes": 41825
+  },
+  {
+    "sourceId": "recipe-mashed-potatoes",
+    "collectedAt": "2026-12-15T01:03:59+00:00",
+    "file": "mashed-potatoes.html",
+    "uri": "https://foodhero.org/recipes/mashed-potatoes",
+    "license": "Publisher materials retained locally; factual extraction",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "e0f34803fb19f1219db1e4c73e6b52be2c40876c55a970a34385769d5e63c4ed",
+    "bytes": 51758
+  },
+  {
+    "sourceId": "label-quinoa",
+    "collectedAt": "2026-12-15T01:05:01+00:00",
+    "file": "quinoa-nutrition.png",
+    "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/StovetopQuinoaNF20_0.png",
+    "license": "Published nutrition values only; source label retained locally",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "9e2ba48935c0651c3d347ab235530436f8bf50df83e8c5613213493c0d4990f0",
+    "bytes": 103620
+  },
+  {
+    "sourceId": "label-roasted-carrots",
+    "collectedAt": "2026-12-15T01:05:01+00:00",
+    "file": "roasted-carrots-nutrition.png",
+    "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/RoastedParsnipsandCarrotsNF20.png",
+    "license": "Published nutrition values only; source label retained locally",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "bb546e404b0797bd587639fb9639581a47fc038d0a6352b960b221c04feb9ae2",
+    "bytes": 104934
+  },
+  {
+    "sourceId": "label-couscous",
+    "collectedAt": "2026-12-15T01:05:02+00:00",
+    "file": "couscous-nutrition.png",
+    "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/CouscousSaladNF20.png",
+    "license": "Published nutrition values only; source label retained locally",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "9fd607417b59cb9e759b4aa18c78da109c2368b4531f440eb80181a7af0f57af",
+    "bytes": 168972
+  },
+  {
+    "sourceId": "label-mashed-potatoes",
+    "collectedAt": "2026-12-15T01:05:02+00:00",
+    "file": "mashed-potatoes-nutrition.png",
+    "uri": "https://foodhero.org/sites/foodhero-prod/files/labels/MashedPotatoesNF20.png",
+    "license": "Published nutrition values only; source label retained locally",
+    "owner": "Oregon State University Food Hero",
+    "sha256": "6bc05c7ffaf8e4c75f39645cb4049c3ffb280a6e90e98a8c33595186d91eb996",
+    "bytes": 167976
+  },
+  {
+    "sourceId": "fda-temperatures",
+    "collectedAt": "2026-12-15T01:04:30+00:00",
+    "file": "fda.html",
+    "uri": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+    "license": "US government factual table",
+    "owner": "US Food and Drug Administration",
+    "sha256": "31cdfd0e95c21f8bb4a35346e5de889c017fc2504065567ec4e4107787c5a4b9",
+    "bytes": 38799
+  },
+  {
+    "sourceId": "image-salmon",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "salmon-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Baked_Salmon_-_Lavash_2024-06-24.jpg",
+    "license": "CC0",
+    "owner": "Andy Li",
+    "sha256": "f753b15621ca0aa048ef95b63d348df5b48651f2a963ca085bfd9d520c809795",
+    "bytes": 4678
+  },
+  {
+    "sourceId": "image-rice",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "rice-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+    "license": "CC0",
+    "owner": "Douglas Perkins",
+    "sha256": "088c8804752d76bcb439b5becbd072d00b7846c87050d3b6ca4cbbfe981fa55e",
+    "bytes": 3964
+  },
+  {
+    "sourceId": "image-green-beans",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "green-beans-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Baked_chicken_with_sesame_garlic_green_beans_(19267262715).jpg",
+    "license": "CC BY 2.0",
+    "owner": "jeffreyw",
+    "sha256": "ac558dee5a02eb2938d024e22278e8b5848b26ef357fcc990f62889a8d768c0c",
+    "bytes": 4744
+  },
+  {
+    "sourceId": "image-lemon-butter",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "lemon-butter-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Rock_shrimp_in_garlic_lemon_butter_sauce,_with_crostini_-_San_Francisco,_CA.jpg",
+    "license": "CC0",
+    "owner": "Daderot",
+    "sha256": "9ccf9fea32ecf488ae575c26c4c586fbfe8f55e2713ff06f029fbc178cccf86b",
+    "bytes": 4946
+  },
+  {
+    "sourceId": "image-chicken",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "chicken-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Roasted_Lemon_Herb_Whole_chicken_with_Carrots_and_Onions_1_(28791114980).jpg",
+    "license": "CC BY 2.0",
+    "owner": "Sharon Chen from Austin, United States",
+    "sha256": "017b739f00a0c265e8f6da3d3362a7a6d6100f100213ebef7e8d677a7c9e8ca2",
+    "bytes": 4840
+  },
+  {
+    "sourceId": "image-roast-potatoes",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "roast-potatoes-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Roasted_potatoes_in_bowl.jpg",
+    "license": "CC0",
+    "owner": "Punker1999",
+    "sha256": "9d77c9352900fcb9e210efbc02d3fe03d846693f9f974484d427a57731035e2e",
+    "bytes": 4024
+  },
+  {
+    "sourceId": "image-roast-green-beans",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "roast-green-beans-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Whole_Foods_salt_and_pepper_green_beans_-_November_2023_-_Sarah_Stierch.jpg",
+    "license": "CC BY 4.0",
+    "owner": "Missvain",
+    "sha256": "02a9cd10a1eb37be93b3bf233fc92a7381b8b90f4027b74b8d0c51cc8cef1849",
+    "bytes": 5124
+  },
+  {
+    "sourceId": "image-gravy",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "gravy-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Gravy.JPG",
+    "license": "Public domain",
+    "owner": "Author unspecified; uploaded as own work by Agnellous",
+    "sha256": "f7fa8df9d76c91648f51efc9be6863f053e57fc4db22090b618095acd701d487",
+    "bytes": 3449
+  },
+  {
+    "sourceId": "image-beef-filling",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "beef-filling-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Ground_beef,_fried,_on_sticky_white_rice_with_Kansas_City_barbeque_sauce_and_black_pepper_-_Massachusetts.jpg",
+    "license": "CC0",
+    "owner": "Daderot",
+    "sha256": "4ef5cb22c1caf6c70de79339a3d7e9bf6376170f941b1a9b6207765db62b4946",
+    "bytes": 5355
+  },
+  {
+    "sourceId": "image-taco-rice",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "taco-rice-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Spanish_rice.jpg",
+    "license": "CC BY 2.0",
+    "owner": "Jeff Barnes",
+    "sha256": "9c2c10ec00641ee6ec406b48f412043180202247eea7a1e5e1c53b997bf0d1c5",
+    "bytes": 9059
+  },
+  {
+    "sourceId": "image-pico-de-gallo",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "pico-de-gallo-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Mmm..._Pico_de_Gallo_(5923456035).jpg",
+    "license": "CC BY 2.0",
+    "owner": "jeffreyw",
+    "sha256": "e1061a004d9c185aa48abc3b6f059013168f2111c3ef5cc16466113f1f571e9f",
+    "bytes": 4503
+  },
+  {
+    "sourceId": "image-tortillas",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "tortillas-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Stacks_of_corn_tortillas_and_flour_tortillas,_top_view.jpg",
+    "license": "CC BY 4.0",
+    "owner": "Vigilantcosmicpenguin",
+    "sha256": "ffa111d6eeb3cd272ac462f3877934d95aa5ba0837388b55a0742f1c3f96164d",
+    "bytes": 4550
+  },
+  {
+    "sourceId": "image-toppings",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "toppings-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Tacos%26toppings4264.jpg",
+    "license": "CC BY 2.0",
+    "owner": "Sio",
+    "sha256": "a84e0337312f6228420b58cba04f67aa5d65f35966bf09d83ee187d65d1fab8a",
+    "bytes": 4100
+  },
+  {
+    "sourceId": "image-quinoa",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "quinoa-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Quinoa_dish_(44303626405).jpg",
+    "license": "CC BY 2.0",
+    "owner": "Ella Olsson from Stockholm, Sweden",
+    "sha256": "acc5600dbd599f1f550decb75724f20973f98b28c03755de48a0dca41491b093",
+    "bytes": 4218
+  },
+  {
+    "sourceId": "image-roasted-carrots",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "roasted-carrots-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Simply_Roasted_Carrots_-_50383827606.jpg",
+    "license": "CC0",
+    "owner": "Alabama Extension",
+    "sha256": "68c66168dc19c81160142cf4ac575aa34265e6c6755cd6fbe7f35ad6fd35222a",
+    "bytes": 4211
+  },
+  {
+    "sourceId": "image-couscous",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "couscous-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Couscous_salad_(8863796237).jpg",
+    "license": "CC BY 2.0",
+    "owner": "Suzette - www.suzette.nu from Arnhem, Netherlands",
+    "sha256": "cb7586f36bd4b4b9781fe8a0afca758dd6e71f699d48d28bb78efe68e358892d",
+    "bytes": 4165
+  },
+  {
+    "sourceId": "image-scrambled-eggs",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "scrambled-eggs-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:Scrambled_Eggs_with_Chives_and_Asiago_(4594228418).jpg",
+    "license": "CC BY 2.0",
+    "owner": "Ryan Snyder",
+    "sha256": "1607fe3468befa88fa61e7c9f1668290fa2d73167a50e7084e8266f1e99657e7",
+    "bytes": 4545
+  },
+  {
+    "sourceId": "image-mashed-potatoes",
+    "collectedAt": "2026-12-15T01:13:51+00:00",
+    "file": "mashed-potatoes-meta.json",
+    "uri": "https://commons.wikimedia.org/wiki/File:MashedPotatoes.jpg",
+    "license": "Public domain",
+    "owner": "Renee Comet (photographer)",
+    "sha256": "b8559eb1d861060bdedc57fe219c771b5af8d21cbc1d0121f67432aa3f3986bc",
+    "bytes": 9510
+  }
+]

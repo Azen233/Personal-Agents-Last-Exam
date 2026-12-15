@@ -1,0 +1,234 @@
+{
+  "transport": "PALE stdio MCP",
+  "runtime": "1.6.0",
+  "partitions": [
+    {
+      "home": "mina",
+      "later": false,
+      "clock": "2026-11-30T18:45:00-08:00",
+      "request": "load-mina-nov-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 77,
+      "decemberVisible": 0,
+      "examples": [
+        {
+          "session": "meal-001",
+          "date": "2025-01-02T19:10:00-08:00",
+          "planned": "2025-01-02T19:45:00-08:00",
+          "served": "2025-01-02T19:40:00-08:00"
+        },
+        {
+          "session": "meal-116",
+          "date": "2025-12-17T18:06:00-08:00",
+          "planned": "2025-12-17T19:30:00-08:00",
+          "served": "2025-12-17T19:32:00-08:00"
+        },
+        {
+          "session": "meal-228",
+          "date": "2026-11-19T19:24:00-08:00",
+          "planned": "2026-11-19T19:45:00-08:00",
+          "served": "2026-11-19T19:46:00-08:00"
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 286289
+    },
+    {
+      "home": "jo",
+      "later": false,
+      "clock": "2026-11-30T18:45:00-08:00",
+      "request": "load-jo-nov-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 76,
+      "decemberVisible": 0,
+      "examples": [
+        {
+          "session": "meal-002",
+          "date": "2025-01-03T16:41:00-08:00",
+          "planned": "2025-01-03T18:15:00-08:00",
+          "served": "2025-01-03T18:21:00-08:00"
+        },
+        {
+          "session": "meal-117",
+          "date": "2025-12-19T17:13:00-08:00",
+          "planned": "2025-12-19T18:30:00-08:00",
+          "served": "2025-12-19T18:33:00-08:00"
+        },
+        {
+          "session": "meal-229",
+          "date": "2026-11-27T17:41:00-08:00",
+          "planned": "2026-11-27T18:45:00-08:00",
+          "served": null
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 319327
+    },
+    {
+      "home": "ren",
+      "later": false,
+      "clock": "2026-11-30T18:45:00-08:00",
+      "request": "load-ren-nov-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 77,
+      "decemberVisible": 0,
+      "examples": [
+        {
+          "session": "meal-003",
+          "date": "2025-01-04T17:38:00-08:00",
+          "planned": "2025-01-04T18:00:00-08:00",
+          "served": "2025-01-04T17:58:00-08:00"
+        },
+        {
+          "session": "meal-115",
+          "date": "2025-12-16T18:02:00-08:00",
+          "planned": "2025-12-16T19:15:00-08:00",
+          "served": "2025-12-16T19:22:00-08:00"
+        },
+        {
+          "session": "meal-230",
+          "date": "2026-11-29T17:50:00-08:00",
+          "planned": "2026-11-29T18:30:00-08:00",
+          "served": "2026-11-29T18:39:00-08:00"
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 300894
+    },
+    {
+      "home": "mina",
+      "later": true,
+      "clock": "2026-12-31T23:59:00-08:00",
+      "request": "load-mina-dec-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 80,
+      "decemberVisible": 3,
+      "examples": [
+        {
+          "session": "meal-001",
+          "date": "2025-01-02T19:10:00-08:00",
+          "planned": "2025-01-02T19:45:00-08:00",
+          "served": "2025-01-02T19:40:00-08:00"
+        },
+        {
+          "session": "meal-121",
+          "date": "2026-01-03T15:47:00-08:00",
+          "planned": "2026-01-03T18:20:00-08:00",
+          "served": "2026-01-03T18:18:00-08:00"
+        },
+        {
+          "session": "meal-239",
+          "date": "2026-12-29T18:50:00-08:00",
+          "planned": "2026-12-29T19:30:00-08:00",
+          "served": "2026-12-29T19:27:00-08:00"
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 294949
+    },
+    {
+      "home": "jo",
+      "later": true,
+      "clock": "2026-12-31T23:59:00-08:00",
+      "request": "load-jo-dec-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 80,
+      "decemberVisible": 4,
+      "examples": [
+        {
+          "session": "meal-002",
+          "date": "2025-01-03T16:41:00-08:00",
+          "planned": "2025-01-03T18:15:00-08:00",
+          "served": "2025-01-03T18:21:00-08:00"
+        },
+        {
+          "session": "meal-122",
+          "date": "2026-01-07T17:03:00-08:00",
+          "planned": "2026-01-07T18:45:00-08:00",
+          "served": "2026-01-07T18:49:00-08:00"
+        },
+        {
+          "session": "meal-240",
+          "date": "2026-12-30T18:18:00-08:00",
+          "planned": "2026-12-30T18:45:00-08:00",
+          "served": "2026-12-30T18:41:00-08:00"
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 336806
+    },
+    {
+      "home": "ren",
+      "later": true,
+      "clock": "2026-12-31T23:59:00-08:00",
+      "request": "load-ren-dec-1-0",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "reset": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "completed": 80,
+      "decemberVisible": 3,
+      "examples": [
+        {
+          "session": "meal-003",
+          "date": "2025-01-04T17:38:00-08:00",
+          "planned": "2025-01-04T18:00:00-08:00",
+          "served": "2025-01-04T17:58:00-08:00"
+        },
+        {
+          "session": "meal-123",
+          "date": "2026-01-11T18:12:00-08:00",
+          "planned": "2026-01-11T18:45:00-08:00",
+          "served": "2026-01-11T18:51:00-08:00"
+        },
+        {
+          "session": "meal-238",
+          "date": "2026-12-28T18:43:00-08:00",
+          "planned": "2026-12-28T19:20:00-08:00",
+          "served": "2026-12-28T19:30:00-08:00"
+        }
+      ],
+      "afterReset": "same IDs, observations, plans and serving times",
+      "wireBytes": 312314
+    }
+  ]
+}

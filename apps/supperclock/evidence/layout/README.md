@@ -1,0 +1,31 @@
+# SupperClock and Convivium
+
+The three approved pairs scored **0.62 on average** at a pass mark of 0.50. The standard comparator scored all three pairs and compared 9 of its 13 facts for each. Open the report from a checkout to scroll the original and implementation together. GitHub renders its HTML source. [Side-by-side report](report/index.html) · [Per-fact scores](layout-compare.txt) · [Original facts](reference.json) · [Implementation facts](candidate.json)
+
+## Matched dinner
+
+Capture date was 14 December 2026. A fresh Chrome profile opened the public site, removed Lemon butter from its default sample, named the three-dish meal *Salmon dinner*, and set dinner for 19:00 Pacific on 30 November. The browser clock showed 18:45. SupperClock used the same date, time, dishes and fictional household. Both Cook boards showed salmon baking, rice steaming off heat and bean trimming underway. Both pages opened at the top. [Original business page](https://cooktime.org/) · [Fictional Mina seed](../../fixtures/households/mina.json)
+
+| Pair | Original business state and full-page JPEG | SupperClock address and full-page JPEG | Score | By-eye check and remaining differences |
+| --- | --- | --- | ---: | --- |
+| Plan | [Plan the meal, 1440 × 1580](shots-reference/plan-64879f7d6b960a01909762d911a32d4582c20010c5641ee90278b644a9e3b525.jpg) | [/plan/dinner-salmon, 1440 × 1933](shots-candidate/plan-64879f7d6b960a01909762d911a32d4582c20010c5641ee90278b644a9e3b525.jpg) | 0.61 | Both place the green serving-time header and pill navigation above three stacked recipe editors. Step rows measure 48 px on both. SupperClock shows the kitchen's actual equipment and locks observed step durations. The source also lets users author and reorder recipe steps. SupperClock adds three photographed recipe references and saved session links below the editors. The row detector found three text cells versus one. |
+| Timeline | [Timeline, 1440 × 1242](shots-reference/timeline-94d192b3a326be1f019b71ef13ea5a367ffe939c5e9a88f1b270e53753d9569a.jpg) | [/timeline/dinner-salmon, 1440 × 1604](shots-candidate/timeline-94d192b3a326be1f019b71ef13ea5a367ffe939c5e9a88f1b270e53753d9569a.jpg) | 0.64 | Both show summary times, three colored lanes and a chronological ticket. SupperClock gives attention and equipment distinct columns (six detected cells versus five) and adds occupancy and holding windows. The source projects 19:00. The household's prior observations give 3 minutes for fluffing and 9 for sautéing, compared with the source's 2 and 8. SupperClock keeps the 19:00 target and projects 19:02. |
+| Cook | [Cook · 7:00 PM, 1440 × 1430](shots-reference/cook-03fb94180aa0ff2c583d97bbb1fc6d84a6ba7df5bde3c267459bb9a9b8c9841b.jpg) | [/cook/dinner-salmon, 1440 × 1780](shots-candidate/cook-03fb94180aa0ff2c583d97bbb1fc6d84a6ba7df5bde3c267459bb9a9b8c9841b.jpg) | 0.61 | Both lead with a 15:00 countdown, Now and Up next. Source rows have checkboxes. SupperClock associates each actual start with timers, correction and finish controls. These increase content width to 1014 px versus 530 px and row height to 78 px versus 64 px. The lower board adds the occupied resources and serving record. |
+| Log | N/A. Convivium's saved items contain plans. It has no session history of reported starts, corrections, readiness and service. | [/log/dinner-salmon](../browser/04-cooking-log.jpg) | N/A | A GUI correction changes the bake start from 18:44 to 18:45 and appears in the same session over Agent MCP. The replay records the original start, correction, observed timestamp and GUI request receipt. [Written agreement](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/351#issuecomment-7691236967) · [Log replay](../browser/log-replay.json) |
+
+Each matched implementation uses three functional dish cards below the corresponding original workflow for recipe references, holding windows or actual service. The original pages contain no card grid, so the three card dimensions score zero in each pair. The other six compared facts are top bar height, horizontal content start and width, and list row width, height and cell count. The script did not score side rails, a multi-column body or picture share on either side. The viewport was 1440 × 900, scale 1, locale en-US and America/Los_Angeles time; the wait after fonts was 1,000 ms. Every saved JPEG's height equals its measured full scroll height. All six fit inside the standard capture limit of 2,400 px.
+
+## Reproduce
+
+Use SupperClock 1.0.0 from the implementation revision that contains this evidence. The comparison used PALE 1.6.0 and its unchanged facts-v9 scripts from upstream `ee1be4bf7f991443a531f49180a6b27f900ba746`, Chrome 158.0.8127.109, Python Playwright 1.66.0 and Node Playwright 1.56.1. The run ID was `supperclock-browser` with the `sc-mina` sandbox policy and a fresh temporary state directory. The local port is allocated at launch. The facts retain the captured loopback routes without credentials. Collection uses the live Convivium business page and requires no saved MHTML.
+
+From a repository checkout with Node Playwright, Python Playwright and Chrome installed, run the following. `run_browser.cjs layout` starts the trusted Web Host, imports the household through Infra, privately establishes the Web Host session and measures each direct route. The Python capture script evaluates the official `FACTS` and calls the official `shoot` for every page after navigating the business UI.
+
+~~~sh
+python apps/supperclock/scripts/capture_layout.py reference
+node apps/supperclock/scripts/run_browser.cjs layout
+python skills/env/skills/gui-layout-compare/scripts/layout_compare.py apps/supperclock/evidence/layout/reference.json apps/supperclock/evidence/layout/candidate.json --title "SupperClock and Convivium"
+node apps/supperclock/scripts/run_browser.cjs interaction
+~~~
+
+For an App-only checkout, `PALE_RUNTIME_ROOT` points to the trusted `runtime` folder, and `PALE_LAYOUT_SKILL` can point to the corresponding `gui-layout-compare/scripts` folder. `PYTHON` selects the interpreter for the capture. [Capture script](../../scripts/capture_layout.py) · [Browser and comparison driver](../../scripts/run_browser.cjs) · [Ordered browser interaction record](../browser/interaction.json)

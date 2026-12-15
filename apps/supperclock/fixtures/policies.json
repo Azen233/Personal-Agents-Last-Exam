@@ -1,0 +1,28 @@
+{
+  "scenario": {
+    "allow": [
+      "supperclock.get_kitchen",
+      "supperclock.get_session",
+      "supperclock.list_sessions",
+      "supperclock.preview_plan"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "supperclock.get_kitchen",
+      "supperclock.get_session",
+      "supperclock.list_sessions",
+      "supperclock.preview_plan",
+      "supperclock.confirm_plan",
+      "supperclock.report_step",
+      "supperclock.extend_timer",
+      "supperclock.acknowledge_timer",
+      "supperclock.drop_dish",
+      "supperclock.cancel_session",
+      "supperclock.mark_ready",
+      "supperclock.record_serving"
+    ],
+    "constraints": {}
+  }
+}

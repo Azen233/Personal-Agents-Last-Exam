@@ -1,0 +1,9 @@
+{
+  "event_id": "one-burner",
+  "at": "2026-11-30T18:46:00-08:00",
+  "operation": "equipment.availability_changed",
+  "payload": {
+    "equipment_id": "burner-b",
+    "available": false
+  }
+}

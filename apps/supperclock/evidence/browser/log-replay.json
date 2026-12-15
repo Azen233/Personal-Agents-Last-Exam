@@ -1,0 +1,52 @@
+{
+  "session": "dinner-salmon",
+  "planned": {
+    "recipeId": "salmon",
+    "stepId": "salmon-3",
+    "name": "Bake the fillets",
+    "minutes": 17,
+    "attended": false,
+    "equipment": [
+      "oven"
+    ],
+    "startAt": "2026-12-01T02:44:00.000Z",
+    "endAt": "2026-12-01T03:01:00.000Z",
+    "source": "reported",
+    "historyIds": []
+  },
+  "actual": {
+    "recipeId": "salmon",
+    "stepId": "salmon-3",
+    "equipment": [
+      "oven"
+    ],
+    "startedAt": "2026-12-01T02:45:00.000Z",
+    "source": "cook"
+  },
+  "correction": {
+    "at": "2026-11-30T18:45:00-08:00",
+    "action": "corrected_start",
+    "recipeId": "salmon",
+    "stepId": "salmon-3",
+    "previous": "2026-11-30T18:44:00-08:00",
+    "observedAt": "2026-12-01T02:45:00.000Z"
+  },
+  "report": {
+    "recipeId": "salmon",
+    "stepId": "salmon-3",
+    "state": "corrected",
+    "source": "cook",
+    "observedAt": "2026-12-01T02:45:00.000Z",
+    "receivedAt": "2026-11-30T18:45:00-08:00"
+  },
+  "receipt": {
+    "origin": "GUI",
+    "operation": "supperclock.report_step",
+    "requestId": "web-4cbf654f-0c2b-4a22-9f04-6dd638dece6f",
+    "status": "committed",
+    "version": {
+      "epoch": 2,
+      "revision": 7
+    }
+  }
+}

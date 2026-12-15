@@ -1,0 +1,15 @@
+{
+  "read": {
+    "name": "supperclock.get_session",
+    "args": {
+      "id": "dinner-7"
+    }
+  },
+  "write": {
+    "name": "supperclock.drop_dish",
+    "args": {
+      "id": "dinner-7",
+      "recipeId": "demo-greens"
+    }
+  }
+}

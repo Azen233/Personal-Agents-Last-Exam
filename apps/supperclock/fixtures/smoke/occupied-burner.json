@@ -1,0 +1,132 @@
+{
+  "account_id": "sc-mina",
+  "owner_person_id": "person-mina",
+  "equipment": [
+    {
+      "id": "burner-a",
+      "name": "Front burner",
+      "available": true
+    },
+    {
+      "id": "burner-b",
+      "name": "Back burner",
+      "available": true
+    },
+    {
+      "id": "steamer",
+      "name": "Steamer basket",
+      "available": true
+    },
+    {
+      "id": "rice-cooker",
+      "name": "Rice cooker",
+      "available": true
+    }
+  ],
+  "recipes": [
+    {
+      "id": "demo-rice",
+      "name": "Steamed rice",
+      "revision": "1",
+      "holdMinutes": 10,
+      "steps": [
+        {
+          "id": "cook-rice",
+          "name": "Steamed rice",
+          "minutes": 19,
+          "attended": false,
+          "equipment": [
+            "rice-cooker"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "id": "demo-fish",
+      "name": "Steamed fish",
+      "revision": "1",
+      "holdMinutes": 2,
+      "steps": [
+        {
+          "id": "steam-fish",
+          "name": "Steamed fish",
+          "minutes": 12,
+          "attended": false,
+          "equipment": [
+            "burner-a",
+            "steamer"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "id": "demo-greens",
+      "name": "Prepared greens",
+      "revision": "1",
+      "holdMinutes": 0,
+      "steps": [
+        {
+          "id": "cook-greens",
+          "name": "Prepared greens",
+          "minutes": 4,
+          "attended": true,
+          "equipment": [
+            "rice-cooker"
+          ],
+          "after": []
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "dinner-7",
+      "name": "Dinner for three",
+      "accountId": "sc-mina",
+      "cookId": "person-mina",
+      "createdAt": "2026-11-30T18:35:00-08:00",
+      "targetAt": "2026-11-30T19:00:00-08:00",
+      "status": "active",
+      "dishes": [
+        {
+          "recipeId": "demo-rice",
+          "revision": "1"
+        },
+        {
+          "recipeId": "demo-fish",
+          "revision": "1"
+        },
+        {
+          "recipeId": "demo-greens",
+          "revision": "1"
+        }
+      ],
+      "observations": [
+        {
+          "recipeId": "demo-rice",
+          "stepId": "cook-rice",
+          "startedAt": "2026-11-30T18:40:00-08:00",
+          "equipment": [
+            "rice-cooker"
+          ],
+          "source": "cook"
+        }
+      ],
+      "timers": [
+        {
+          "id": "dinner-7-cook-rice",
+          "recipeId": "demo-rice",
+          "stepId": "cook-rice",
+          "dueAt": "2026-11-30T18:59:00-08:00",
+          "revision": 1,
+          "acknowledged": false
+        }
+      ],
+      "reports": [],
+      "history": []
+    }
+  ],
+  "notices": []
+}

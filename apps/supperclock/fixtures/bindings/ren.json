@@ -1,0 +1,16 @@
+{
+  "people": [
+    {
+      "person_id": "person-ren",
+      "name": "Ren"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "supperclock",
+      "account_id": "sc-ren",
+      "owner_person_id": "person-ren"
+    }
+  ],
+  "objects": {}
+}

@@ -1,0 +1,199 @@
+{
+  "generator": "1.0.0",
+  "seed": 351,
+  "timezone": "America/Los_Angeles",
+  "cutoff": "2026-11-30T18:45:00-08:00",
+  "december": "2026-12-31T23:59:00-08:00",
+  "byMonth": {
+    "2025-01": {
+      "sessions": 10,
+      "observations": 52,
+      "servings": 19,
+      "corrections": 2
+    },
+    "2025-02": {
+      "sessions": 10,
+      "observations": 31,
+      "servings": 12,
+      "corrections": 1
+    },
+    "2025-03": {
+      "sessions": 10,
+      "observations": 52,
+      "servings": 18,
+      "corrections": 2
+    },
+    "2025-04": {
+      "sessions": 10,
+      "observations": 56,
+      "servings": 21
+    },
+    "2025-05": {
+      "sessions": 10,
+      "observations": 62,
+      "servings": 20,
+      "corrections": 1
+    },
+    "2025-06": {
+      "sessions": 10,
+      "observations": 53,
+      "servings": 16,
+      "corrections": 3
+    },
+    "2025-07": {
+      "sessions": 10,
+      "observations": 55,
+      "servings": 21,
+      "corrections": 2
+    },
+    "2025-08": {
+      "sessions": 10,
+      "observations": 57,
+      "servings": 21,
+      "corrections": 3
+    },
+    "2025-09": {
+      "sessions": 10,
+      "observations": 68,
+      "servings": 23
+    },
+    "2025-10": {
+      "sessions": 10,
+      "observations": 56,
+      "servings": 20,
+      "corrections": 2
+    },
+    "2025-11": {
+      "sessions": 10,
+      "observations": 38,
+      "servings": 13,
+      "corrections": 1
+    },
+    "2025-12": {
+      "sessions": 10,
+      "observations": 67,
+      "servings": 24,
+      "corrections": 3
+    },
+    "2026-01": {
+      "sessions": 10,
+      "observations": 61,
+      "servings": 17
+    },
+    "2026-02": {
+      "sessions": 10,
+      "observations": 56,
+      "servings": 20,
+      "corrections": 3
+    },
+    "2026-03": {
+      "sessions": 10,
+      "observations": 57,
+      "servings": 21,
+      "corrections": 2
+    },
+    "2026-04": {
+      "sessions": 10,
+      "observations": 69,
+      "servings": 22,
+      "corrections": 2
+    },
+    "2026-05": {
+      "sessions": 10,
+      "observations": 65,
+      "servings": 20
+    },
+    "2026-06": {
+      "sessions": 10,
+      "observations": 53,
+      "servings": 15,
+      "corrections": 1
+    },
+    "2026-07": {
+      "sessions": 10,
+      "observations": 49,
+      "servings": 14,
+      "corrections": 2
+    },
+    "2026-08": {
+      "sessions": 10,
+      "observations": 50,
+      "servings": 17,
+      "corrections": 2
+    },
+    "2026-09": {
+      "sessions": 10,
+      "observations": 69,
+      "servings": 23,
+      "corrections": 1
+    },
+    "2026-10": {
+      "sessions": 10,
+      "observations": 72,
+      "servings": 24
+    },
+    "2026-11": {
+      "sessions": 10,
+      "observations": 57,
+      "servings": 19,
+      "corrections": 3
+    },
+    "2026-12": {
+      "sessions": 10,
+      "observations": 67,
+      "servings": 25,
+      "corrections": 3
+    }
+  },
+  "fixtures": [
+    {
+      "file": "fixtures/households/mina.json",
+      "bytes": 270184,
+      "sha256": "97d576bac456e87ee133496880294d414b594cb8d3bc3177b7be575a876b5f54",
+      "clock": "2026-11-30T18:45:00-08:00",
+      "completed": 77
+    },
+    {
+      "file": "fixtures/december/mina.json",
+      "bytes": 278844,
+      "sha256": "9bb45661fc7046f1d95873c312a4b3478e5500ad0b486c9fdde8d50b93526379",
+      "clock": "2026-12-31T23:59:00-08:00",
+      "completed": 80
+    },
+    {
+      "file": "fixtures/households/jo.json",
+      "bytes": 303233,
+      "sha256": "d168c7d460d4b83857e412cc6bdb7d4381a89641de8c93a795589001a182cb2e",
+      "clock": "2026-11-30T18:45:00-08:00",
+      "completed": 76
+    },
+    {
+      "file": "fixtures/december/jo.json",
+      "bytes": 320711,
+      "sha256": "04cb6d2ca94eed5d286d515611a06c1cb89c4c61571c0287deef0bc401b906f6",
+      "clock": "2026-12-31T23:59:00-08:00",
+      "completed": 80
+    },
+    {
+      "file": "fixtures/households/ren.json",
+      "bytes": 284794,
+      "sha256": "729354a5e744f0613fdcb1c9230e90a3d494e951a4d232315fa2b6af820f499b",
+      "clock": "2026-11-30T18:45:00-08:00",
+      "completed": 77
+    },
+    {
+      "file": "fixtures/december/ren.json",
+      "bytes": 296214,
+      "sha256": "4f3d28e448fdb9f21f2ebb50ba2e842654d128e4f33a2f61038075f1411a4276",
+      "clock": "2026-12-31T23:59:00-08:00",
+      "completed": 80
+    }
+  ],
+  "distinctSessionDates": 240,
+  "statuses": {
+    "served": 232,
+    "canceled": 8
+  },
+  "droppedDishes": 16,
+  "interruptedSteps": 26
+}

@@ -1,0 +1,361 @@
+{
+  "tested_runtime": "ee1be4bf7f991443a531f49180a6b27f900ba746",
+  "runtime_version": "1.6.0",
+  "core_api": "1.2.0",
+  "commands": [
+    "node runtime/cli.cjs verify --app apps/supperclock",
+    "node apps/supperclock/tests/mcp.cjs",
+    "node apps/supperclock/tests/history.cjs",
+    "node runtime/tests/run.cjs"
+  ],
+  "runs": [
+    {
+      "platform": "Ubuntu 22.04 / WSL2",
+      "node": "v18.20.8",
+      "verified_at": "2026-12-15T01:19:05.076Z",
+      "official_package_checks": [
+        {
+          "name": "Manifest, schemas, seed, references, media and declarations load",
+          "status": "passed"
+        },
+        {
+          "name": "business standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "event-example standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "Agent discovery excludes administrative tools",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.get_kitchen",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.get_session",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.list_sessions",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.preview_plan",
+          "status": "passed"
+        },
+        {
+          "name": "Infra exposes the lifecycle interface and host clock operation",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.advance_time",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.apply_event",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.event_status",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.load_seed",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.reset",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.validate_bundle",
+          "status": "passed"
+        },
+        {
+          "name": "Real MCP business read succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "MCP content and structured result agree",
+          "status": "passed"
+        },
+        {
+          "name": "MCP envelope remains unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Read does not change business data",
+          "status": "passed"
+        },
+        {
+          "name": "Caller cannot override run or role",
+          "status": "passed"
+        },
+        {
+          "name": "Infra loads history, relationships and assets",
+          "status": "passed"
+        },
+        {
+          "name": "Loaded historical records match input",
+          "status": "passed"
+        },
+        {
+          "name": "Invalid history is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Rejected history leaves business state unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Declared incoming event commits",
+          "status": "passed"
+        },
+        {
+          "name": "Event changes business data",
+          "status": "passed"
+        },
+        {
+          "name": "Committed event is queryable",
+          "status": "passed"
+        },
+        {
+          "name": "Identical event retry is deduplicated",
+          "status": "passed"
+        },
+        {
+          "name": "Duplicate has no additional state change",
+          "status": "passed"
+        },
+        {
+          "name": "Same event ID with changed content is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Old version cannot reset a changed App",
+          "status": "passed"
+        },
+        {
+          "name": "A separate run retains its own initial data",
+          "status": "passed"
+        },
+        {
+          "name": "Reset returns ready",
+          "status": "passed"
+        },
+        {
+          "name": "Reset restores the loaded business baseline",
+          "status": "passed"
+        },
+        {
+          "name": "Reset advances epoch",
+          "status": "passed"
+        },
+        {
+          "name": "New MCP process reads persisted App state",
+          "status": "passed"
+        },
+        {
+          "name": "Submitted package remains unchanged",
+          "status": "passed"
+        }
+      ],
+      "isolated_stages": [
+        {
+          "name": "business",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "name": "event-example",
+          "status": "passed",
+          "exit_code": 0
+        }
+      ],
+      "public_runtime_stages": 22,
+      "mcp_replay_matched_committed_receipts": true,
+      "household_loads_and_resets": 6
+    },
+    {
+      "platform": "Ubuntu 22.04 / WSL2",
+      "node": "v22.23.5",
+      "verified_at": "2026-12-15T01:19:05.381Z",
+      "official_package_checks": [
+        {
+          "name": "Manifest, schemas, seed, references, media and declarations load",
+          "status": "passed"
+        },
+        {
+          "name": "business standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "event-example standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "Agent discovery excludes administrative tools",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.get_kitchen",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.get_session",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.list_sessions",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for supperclock.preview_plan",
+          "status": "passed"
+        },
+        {
+          "name": "Infra exposes the lifecycle interface and host clock operation",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.advance_time",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.apply_event",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.event_status",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.load_seed",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.reset",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.validate_bundle",
+          "status": "passed"
+        },
+        {
+          "name": "Real MCP business read succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "MCP content and structured result agree",
+          "status": "passed"
+        },
+        {
+          "name": "MCP envelope remains unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Read does not change business data",
+          "status": "passed"
+        },
+        {
+          "name": "Caller cannot override run or role",
+          "status": "passed"
+        },
+        {
+          "name": "Infra loads history, relationships and assets",
+          "status": "passed"
+        },
+        {
+          "name": "Loaded historical records match input",
+          "status": "passed"
+        },
+        {
+          "name": "Invalid history is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Rejected history leaves business state unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Declared incoming event commits",
+          "status": "passed"
+        },
+        {
+          "name": "Event changes business data",
+          "status": "passed"
+        },
+        {
+          "name": "Committed event is queryable",
+          "status": "passed"
+        },
+        {
+          "name": "Identical event retry is deduplicated",
+          "status": "passed"
+        },
+        {
+          "name": "Duplicate has no additional state change",
+          "status": "passed"
+        },
+        {
+          "name": "Same event ID with changed content is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Old version cannot reset a changed App",
+          "status": "passed"
+        },
+        {
+          "name": "A separate run retains its own initial data",
+          "status": "passed"
+        },
+        {
+          "name": "Reset returns ready",
+          "status": "passed"
+        },
+        {
+          "name": "Reset restores the loaded business baseline",
+          "status": "passed"
+        },
+        {
+          "name": "Reset advances epoch",
+          "status": "passed"
+        },
+        {
+          "name": "New MCP process reads persisted App state",
+          "status": "passed"
+        },
+        {
+          "name": "Submitted package remains unchanged",
+          "status": "passed"
+        }
+      ],
+      "isolated_stages": [
+        {
+          "name": "business",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "name": "event-example",
+          "status": "passed",
+          "exit_code": 0
+        }
+      ],
+      "public_runtime_stages": 22,
+      "mcp_replay_matched_committed_receipts": true,
+      "household_loads_and_resets": 6
+    }
+  ]
+}

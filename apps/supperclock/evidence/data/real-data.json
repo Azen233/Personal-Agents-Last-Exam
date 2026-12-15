@@ -1,0 +1,278 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "supperclock",
+  "timezone": "America/Los_Angeles",
+  "product": "Convivium",
+  "seed_files": [
+    "data/catalog.json",
+    "evidence/data/private-records.json"
+  ],
+  "labels": "evidence/data/labels.json",
+  "kinds": [
+    {
+      "kind": "menus",
+      "path": "menus",
+      "catalogue": true,
+      "id_field": "id",
+      "date_field": "sourceDate",
+      "public": true,
+      "identifying_fields": [
+        "url"
+      ]
+    },
+    {
+      "kind": "recipes",
+      "path": "recipes",
+      "catalogue": true,
+      "filters": [
+        "origin"
+      ],
+      "distribution_fields": [
+        "origin"
+      ],
+      "text_fields": [
+        "steps.label"
+      ],
+      "text_policy": "rewritten",
+      "picture_fields": [
+        "photo"
+      ],
+      "id_field": "id",
+      "date_field": "sourceDate",
+      "public": true,
+      "identifying_fields": [
+        "url"
+      ]
+    },
+    {
+      "kind": "facts",
+      "path": "facts",
+      "distribution_fields": [
+        "category"
+      ],
+      "id_field": "id",
+      "date_field": "sourceDate",
+      "public": true,
+      "identifying_fields": [
+        "url"
+      ]
+    },
+    {
+      "kind": "photos",
+      "path": "photos",
+      "id_field": "id",
+      "date_field": "sourceDate",
+      "public": true,
+      "picture_fields": [
+        "photo"
+      ],
+      "identifying_fields": [
+        "url",
+        "creator"
+      ]
+    },
+    {
+      "kind": "sessions",
+      "path": "sessions",
+      "public": false,
+      "id_field": "id",
+      "date_field": "at",
+      "reason": "Account-owned meal sessions are visible only in the household kitchen."
+    },
+    {
+      "kind": "observations",
+      "path": "observations",
+      "public": false,
+      "id_field": "id",
+      "date_field": "at",
+      "reason": "The cook's step starts, pauses and finishes are private."
+    },
+    {
+      "kind": "servings",
+      "path": "servings",
+      "public": false,
+      "id_field": "id",
+      "date_field": "at",
+      "reason": "Household serving times are private."
+    },
+    {
+      "kind": "corrections",
+      "path": "corrections",
+      "public": false,
+      "id_field": "id",
+      "date_field": "at",
+      "reason": "A cook's corrections belong to the private meal history."
+    },
+    {
+      "kind": "households",
+      "path": "households",
+      "public": false,
+      "id_field": "id",
+      "date_field": null,
+      "reason": "Fictional households have separate kitchens and equipment."
+    }
+  ],
+  "selection": "All sample menus and dish occurrences exposed by the reference app. Two green-bean and two rice preparations remain separate. Five deliberately selected supplemental recipes cover grains, oven vegetables, eggs and potato mash. Each picture is a rights-cleared illustration of the dish or a documented serving suggestion. All completed private fixture sessions appear once.",
+  "product_counts": [
+    {
+      "kind": "menus",
+      "query": "All menus provided by the live sample selector",
+      "count": 3,
+      "captured": "2026-12-14"
+    },
+    {
+      "kind": "recipes",
+      "query": "Every dish occurrence across the three sample menus, excluding the five supplemental recipes",
+      "count": 13,
+      "captured": "2026-12-14"
+    }
+  ],
+  "clocks": {
+    "data/catalog.json": "2026-11-30T18:45:00-08:00",
+    "evidence/data/private-records.json": "2026-12-31T23:59:00-08:00"
+  },
+  "product_domains": [
+    "cooktime.org"
+  ],
+  "pictures": {
+    "licence": "Public domain, CC0 or CC BY; see photographs.json for every file.",
+    "policy": "Offline, genuine photographs with per-file title, creator, licence link, source link, crop and digest. No photographs of personal household sessions."
+  },
+  "local_collection": [
+    {
+      "kind": "menus",
+      "records": 3,
+      "pages": 1,
+      "raw_files": 1,
+      "raw_bytes": 3518,
+      "raw_list_sha256": "91f494aa7a21297054012c0b6acb701669634c01ec400416fad68150e6b5abd0",
+      "by_source": {
+        "meal-samples": 3
+      },
+      "by_month": {
+        "2026-11": 3
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "kind": "recipes",
+      "records": 18,
+      "pages": 6,
+      "raw_files": 6,
+      "raw_bytes": 259057,
+      "raw_list_sha256": "81925e000720137a6144afa5afb519874cfbe9b54ec23114706230aa55a94298",
+      "by_source": {
+        "meal-samples": 13,
+        "recipe-quinoa": 1,
+        "recipe-roasted-carrots": 1,
+        "recipe-couscous": 1,
+        "recipe-scrambled-eggs": 1,
+        "recipe-mashed-potatoes": 1
+      },
+      "by_month": {
+        "2020-02": 2,
+        "2020-10": 1,
+        "2021-11": 1,
+        "2023-06": 1,
+        "2026-11": 13
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "kind": "facts",
+      "records": 53,
+      "pages": 11,
+      "raw_files": 11,
+      "raw_bytes": 843358,
+      "raw_list_sha256": "32774eb24d55bbf5db096236e5dcdf7d282dfc5f241d83d9031e7a2e88d775e1",
+      "by_source": {
+        "meal-samples": 33,
+        "recipe-quinoa": 4,
+        "recipe-roasted-carrots": 3,
+        "recipe-couscous": 2,
+        "recipe-scrambled-eggs": 1,
+        "recipe-mashed-potatoes": 3,
+        "label-quinoa": 1,
+        "label-roasted-carrots": 1,
+        "label-couscous": 1,
+        "label-mashed-potatoes": 1,
+        "fda-temperatures": 3
+      },
+      "by_month": {
+        "2020-02": 5,
+        "2020-10": 3,
+        "2021-11": 4,
+        "2023-06": 1,
+        "2024-03": 3,
+        "2026-11": 33,
+        "2026-12": 4
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    },
+    {
+      "kind": "photos",
+      "records": 18,
+      "pages": 18,
+      "raw_files": 18,
+      "raw_bytes": 89985,
+      "raw_list_sha256": "720ed0f0052994c25a99814ec1850d997f457d5e7742f18558b01edc50d146d3",
+      "by_source": {
+        "image-salmon": 1,
+        "image-rice": 1,
+        "image-green-beans": 1,
+        "image-lemon-butter": 1,
+        "image-chicken": 1,
+        "image-roast-potatoes": 1,
+        "image-roast-green-beans": 1,
+        "image-gravy": 1,
+        "image-beef-filling": 1,
+        "image-taco-rice": 1,
+        "image-pico-de-gallo": 1,
+        "image-tortillas": 1,
+        "image-toppings": 1,
+        "image-quinoa": 1,
+        "image-roasted-carrots": 1,
+        "image-couscous": 1,
+        "image-scrambled-eggs": 1,
+        "image-mashed-potatoes": 1
+      },
+      "by_month": {
+        "2006-09": 1,
+        "2008-08": 1,
+        "2012-12": 1,
+        "2014-09": 1,
+        "2015-07": 1,
+        "2015-10": 1,
+        "2019-10": 1,
+        "2021-03": 2,
+        "2021-08": 1,
+        "2022-04": 1,
+        "2023-11": 1,
+        "2024-01": 1,
+        "2024-06": 1,
+        "2024-12": 1,
+        "2025-05": 1,
+        "2025-09": 1,
+        "2026-05": 1
+      },
+      "dates": [
+        "2026-12-14"
+      ]
+    }
+  ],
+  "leak_scan": {
+    "run_at": "2026-12-14",
+    "terms": 45,
+    "hits": 0,
+    "covers": [
+      "creator",
+      "url"
+    ]
+  }
+}
