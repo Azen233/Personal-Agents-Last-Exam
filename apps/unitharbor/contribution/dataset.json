@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "unitharbor-minimal",
   "version": "1.0.0",
-  "description": "Synthetic storage tenant account and transaction history.",
+  "description": "Revised scope agreed on 2026-12-14 before collection (PR 278, comment 7719349795). Supersedes proposal line 44. Use public Public Storage facility facts, hours, unit sizes and features, online and in-store rents, promotions and fees. Replace names and relocate addresses. Keep raw pages local. Mark earlier rates filled unless documented by a dated observation. Tenant bookings, ledgers, access and move-outs remain synthetic because they are private.",
   "record_source_ids": [
     "authored"
   ],

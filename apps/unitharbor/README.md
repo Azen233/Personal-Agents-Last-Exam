@@ -42,3 +42,8 @@ For example, an event can target `auto:rental-2:2026-12` before the December bou
 `node apps/unitharbor/fixtures/build.cjs active` prints a loadable bundle and virtual clock. Other smoke setups are `new`, `lost-inventory`, `failed-autopay`, `access` and `moveout`. Use `history 1` through `history 8` for eight independent loadable seeds with the same public catalog and a tenant-specific ledger. An optional third argument is the exclusive transaction cutoff instant. The numbered deterministic generator stages only transactions strictly before that instant. Every tenant, unit, rate, agreement and transaction is synthetic. The public workflow references in the [approved design](../../proposals/environment/unitharbor.md) were inspected on 2026-11-26 and inform the product workflow.
 
 The [delivery evidence index](evidence/README.md) links browser sequences, the layout comparison and the coverage report. Submit fixtures through Infra `env.load_seed`. Reset restores the loaded baseline; export evidence before resetting. The author has confirmed availability for follow-up over the next 3–4 weeks.
+
+
+## Revised catalogue scope
+
+Revised scope agreed on 2026-12-14 before collection (PR 278, comment 7719349795). Supersedes proposal line 44. Use public Public Storage facility facts, hours, unit sizes and features, online and in-store rents, promotions and fees. Replace names and relocate addresses. Keep raw pages local. Mark earlier rates filled unless documented by a dated observation. Tenant bookings, ledgers, access and move-outs remain synthetic because they are private.
