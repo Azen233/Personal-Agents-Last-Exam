@@ -4,9 +4,9 @@
   "core_api_version": "1.2.0",
   "app_id": "unitharbor",
   "app_version": "1.0.0",
-  "package_sha256": "185af34c32d1fbd3331ec39233bb2942864e8336fbf2d9fb8eeb620b4881154b",
+  "package_sha256": "334dd924d2b400f1a75e0b1f9b53a0123f21dc949e96e0027f2614dc74bb6545",
   "node": "v22.16.0",
-  "verified_at": "2026-12-08T06:25:42.090Z",
+  "verified_at": "2026-12-15T01:14:18.870Z",
   "checks": [
     {
       "name": "Manifest, schemas, seed, references, media and declarations load",
@@ -210,14 +210,14 @@
       "name": "business",
       "status": "passed",
       "exit_code": 0,
-      "output": "TAP version 13\n# Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation\nok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation\n  ---\n  duration_ms: 84.96776\n  type: 'test'\n  ...\n# Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry\nok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry\n  ---\n  duration_ms: 12.509969\n  type: 'test'\n  ...\n# Subtest: contact, authorized people, facility hours and operator restrictions\nok 3 - contact, authorized people, facility hours and operator restrictions\n  ---\n  duration_ms: 5.221821\n  type: 'test'\n  ...\n# Subtest: report rejection, operator completion and retained balance across rent date\nok 4 - report rejection, operator completion and retained balance across rent date\n  ---\n  duration_ms: 4.279135\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 193.850978\n",
+      "output": "TAP version 13\n# Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation\nok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation\n  ---\n  duration_ms: 89.713419\n  type: 'test'\n  ...\n# Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry\nok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry\n  ---\n  duration_ms: 15.562134\n  type: 'test'\n  ...\n# Subtest: contact, authorized people, facility hours and operator restrictions\nok 3 - contact, authorized people, facility hours and operator restrictions\n  ---\n  duration_ms: 7.913263\n  type: 'test'\n  ...\n# Subtest: report rejection, operator completion and retained balance across rent date\nok 4 - report rejection, operator completion and retained balance across rent date\n  ---\n  duration_ms: 5.257491\n  type: 'test'\n  ...\n# Subtest: advertised offers apply to four rental months and include the published fee\nok 5 - advertised offers apply to four rental months and include the published fee\n  ---\n  duration_ms: 7.318516\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 207.027324\n",
       "errors": ""
     },
     {
       "name": "event-example",
       "status": "passed",
       "exit_code": 0,
-      "output": "Inventory revision 2: facility-02 has no available 5x10 indoor units.\n",
+      "output": "Inventory revision 2: the selected 5x10 offer at facility-02 is unavailable.\n",
       "errors": ""
     }
   ],

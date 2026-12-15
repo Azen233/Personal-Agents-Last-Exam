@@ -1,19 +1,19 @@
 
-find   0.62  (similarity 0.598, ceiling 0.97)
+find   0.61  (similarity 0.596, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              85         90    94%  ###################
    columns                      2          2   100%  ####################
-   widest column              722        760    95%  ###################
-   content starts at          133        118    89%  ##################
-   content width              841       1006    84%  #################
+   widest column              762        760   100%  ####################
+   content starts at           96        118    81%  ################
+   content width              922       1006    92%  ##################
    cards across                 -          1     0%
    card width                   -        350     0%
    card height                  -        539     0%
-   list row width             690        698    99%  ####################
-   list row height            165        173    95%  ###################
-   cells per row                4          8    50%  ##########
-   picture share               3%        26%    12%  ##
+   list row width             730        698    96%  ###################
+   list row height            145        173    84%  #################
+   cells per row                5          8    62%  ############
+   picture share               2%        26%     6%  #
    on neither page (not compared): side rail width
-   style, not scored: top bar colour #ffffff / #ffffff; page colour #f6f5ef / #f9f9f9; text colour #203937 / #212529; body text size 14 / 18; heading size 36 / 26
+   style, not scored: top bar colour #ffffff / #ffffff; page colour #f6f7f7 / #f9f9f9; text colour #203937 / #212529; body text size 16 / 18; heading size 26 / 26
 
-average 0.62 over 1 page(s), pass mark 0.50  ->  pass
+average 0.61 over 1 page(s), pass mark 0.50  ->  pass

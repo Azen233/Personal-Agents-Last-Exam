@@ -1,13 +1,13 @@
 {
   "passed": true,
-  "browser": "158.0.8127.37",
+  "browser": "158.0.8127.109",
   "viewport": [
     1280,
     900
   ],
   "statement_months": 24,
   "tenant": "tenant-01",
-  "unit": "F1-201",
+  "unit": "F1-401",
   "auto_attempt": "auto:rental-2:2026-12",
   "manual_attempt": "payment-6",
   "completion_report": "report-8",

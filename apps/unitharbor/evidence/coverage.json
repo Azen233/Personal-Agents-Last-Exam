@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "provenance": "synthetic",
+  "provenance": "Synthetic private events only. The shared public catalogue is counted once in the separate data audit.",
   "timezone": "America/Los_Angeles",
   "total": 677,
   "distinct_dates": 93,
@@ -133,49 +133,49 @@
       "account": "tenant-01",
       "count": 81,
       "distinct_dates": 51,
-      "sha256": "0b731293cea56a63146ba847391ca6fde83abe15c0dd839c3bb0335e5a07d73d"
+      "sha256": "283ea097d1df2de3a3e178fd2c444fed694efa98ba45e13fc840bad84598fd82"
     },
     {
       "account": "tenant-02",
       "count": 85,
       "distinct_dates": 53,
-      "sha256": "19e9aad4b74592a64c6d95c908314b4ce6cc65cac2f390250c33089dff2c1707"
+      "sha256": "e47d8caf0c066ab6f78ee31cfb7ec0045055bee4b55326a19850e6346ea24c70"
     },
     {
       "account": "tenant-03",
       "count": 82,
       "distinct_dates": 51,
-      "sha256": "dba03a07ddae1b0ce02302fdd237b1580cecab7435955be067631673f8f346c7"
+      "sha256": "36cf9eaff8db203e3b9ee10311e6d9a750b35ea0048b8895e8343051f079a444"
     },
     {
       "account": "tenant-04",
       "count": 87,
       "distinct_dates": 54,
-      "sha256": "f667cdd86d9a1ca6814b6d3df1f02ffe3394281501cdbbcc9ee94c96f5b6765b"
+      "sha256": "139c824275e62763e16c45e97460d5368fe54dbe4b3cacc967be93c21778d376"
     },
     {
       "account": "tenant-05",
       "count": 84,
       "distinct_dates": 52,
-      "sha256": "21d888d231dfe544653ab54e9357994c6f1f7d7cdecdbfd3997f074391e7d45e"
+      "sha256": "b27fa97cfa9ff9e9e12a500b56f792dc6f220bf23de1f07f5421d8627937bdef"
     },
     {
       "account": "tenant-06",
       "count": 87,
       "distinct_dates": 54,
-      "sha256": "fa1eb189f926332dc8459239a44a6af897839e46534c6fbf7e2841ce633eaf56"
+      "sha256": "0b2043c5cc108d4339beec85e0b4044549175d6ed837a2c7e441ab9cc0b908a3"
     },
     {
       "account": "tenant-07",
       "count": 84,
       "distinct_dates": 52,
-      "sha256": "fc3921e145194c47af7e64bf69c0e07e9c3c6bdb41c4d1462503e7ed5c6bf4a2"
+      "sha256": "eeae1fed462d5aca0079e3248b626c063b57be04f8576f450bf6e861627559cd"
     },
     {
       "account": "tenant-08",
       "count": 87,
       "distinct_dates": 54,
-      "sha256": "798f1fba53fb6a2d59fe97c44f5c17f5d4627bfd48e33a173ab1dd78fe738d5e"
+      "sha256": "0ad0c221f11f74511a88d1b5020b14b64f51ada8dd11b223f874858b11539006"
     }
   ],
   "smoke": [
