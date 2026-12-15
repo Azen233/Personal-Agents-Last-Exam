@@ -50,7 +50,8 @@ async function main() {
     await click('Prepare shipment');
     for (const kind of ['envelope', 'tube', 'box']) {
       await page.getByRole('combobox', { name: 'Packaging' }).selectOption(kind);
-      if (kind !== 'tube') await page.locator('.pack-photo img').evaluate(image => image.decode());
+      await page.locator('.pack-photo img').evaluate(image => image.decode());
+      if (kind === 'tube') await shot('01-tube');
     }
     await page.getByLabel('I confirm the complete postal addresses').check();
     await click('Save draft');
@@ -132,6 +133,12 @@ async function main() {
       })
     );
     await click('Refresh');
+    const row = page.locator('.refund-row').first();
+    assert.ok((await row.locator('.refund-tracking').innerText()).startsWith('SD-'));
+    assert.ok((await row.locator('small').last().innerText()).includes('Decision'));
+    const boxes = await row.locator(':scope > *').evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect().toJSON()));
+    assert.ok(boxes[0].right < boxes[1].left && boxes[1].right < boxes[2].left);
     await shot('05-refund');
     const finalRefund = await refundState();
     assert.equal(finalRefund.status, 'denied');

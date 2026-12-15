@@ -146,14 +146,16 @@ function draftForm() {
   );
   const picture = el('div', { class: 'pack-photo' });
   function showPackaging() {
-    if (kind.value === 'tube') {
-      picture.replaceChildren(el('small', {}, 'Use the tube diameter for both width and height.'));
-    } else {
-      picture.replaceChildren(el('img', {
-        src: '/images/' + kind.value + '.jpg',
-        alt: kind.value === 'box' ? 'Open corrugated cardboard box' : 'Padded mailing envelope'
-      }));
-    }
+    const descriptions = {
+      box: 'Open corrugated cardboard box',
+      envelope: 'Padded mailing envelope',
+      tube: 'Cardboard mailing tube'
+    };
+    picture.replaceChildren(el('img', {
+      src: '/images/' + kind.value + '.jpg', alt: descriptions[kind.value]
+    }));
+    if (kind.value === 'tube')
+      picture.append(el('small', {}, 'Use the tube diameter for both width and height.'));
   }
   kind.onchange = showPackaging;
   showPackaging();
@@ -318,25 +320,22 @@ function postage() {
   }
   const o = q.options.find((o) => o.service === params.get('service'));
   if (!o) {
+    const sample = q.options[0];
     main.append(
-      panel(
-        'Choose a shipping service',
-        text(addr(q.options[0].origin) + ' → ' + addr(q.options[0].destination))
-      ),
-      el(
-        'div',
-        { class: 'rates' },
-        ...q.options.map((o) =>
-          el(
-            'section',
-            { class: 'card' },
-            el('h2', {}, readable(o.service)),
-            el('strong', { class: 'price' }, money(o.cents)),
-            text('Estimated delivery ' + date(o.estimated_from) + ' – ' + date(o.estimated_to)),
-            link('Review ' + o.service, 'buy', { quote: q.id, service: o.service })
-          )
+      panel('Compare postage', text(sample.origin.city + ' ' + sample.origin.postal + ' → ' +
+        sample.destination.city + ' ' + sample.destination.postal + ' · ' + sample.parcel.weight_g +
+        ' g · ' + readable(sample.parcel.package_type) + ' · Ships ' + date(sample.ship_date))),
+      el('div', { class: 'service-list' }, ...q.options.map((item) =>
+        el('section', { class: 'service-row' },
+          el('h2', {}, readable(item.service)),
+          el('div', {}, el('small', {}, 'Handover'), 'Drop off or pickup'),
+          el('div', {}, el('small', {}, 'Earliest delivery'), date(item.estimated_from)),
+          el('div', {}, el('small', {}, 'Estimated by'), date(item.estimated_to)),
+          el('div', {}, el('small', {}, 'Postage'), el('strong', {}, money(item.cents))),
+          link('Review ' + item.service, 'buy', { quote: q.id, service: item.service })
         )
-      )
+      )),
+      text('Estimates use distance-based zones. Review a service before confirming payment.')
     );
   } else {
     const p = o.parcel;
@@ -672,13 +671,14 @@ function refunds() {
     past.append(
       el(
         'div',
-        { class: 'line' },
-        el('strong', {}, readable(r.status) + ' · ' + l.name),
-        l.tracking_id,
-        r.ineligible_reason ? readable(r.ineligible_reason) : null,
-        r.accepted_at ? date(r.accepted_at, true) : null,
-        r.reason,
-        'Credit ' + money(r.credit_cents || 0),
+        { class: 'refund-row' },
+        el('div', {}, el('strong', {}, readable(r.status) + ' · ' + l.name),
+          el('span', { class: 'refund-tracking' }, l.tracking_id)),
+        el('div', {},
+          el('span', {}, r.reason || (r.ineligible_reason ? readable(r.ineligible_reason) : 'Refund requested')),
+          r.accepted_at ? el('small', {}, 'Carrier accepted · ' + date(r.accepted_at, true)) : null,
+          el('small', {}, (r.decided_at ? 'Decision · ' : 'Requested · ') + date(r.decided_at || r.requested_at, true))),
+        el('strong', { class: 'refund-credit' }, 'Credit ' + money(r.credit_cents || 0)),
         r.status === 'pending'
           ? writeButton('Cancel request', 'refund_cancel', async () => {
               await call('refund_cancel', { id: r.id }, true);

@@ -261,3 +261,34 @@ address {
 }
 
 .credits { border:0; padding:12px 0; font-size:13px; color:#405573; }
+
+.refund-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) auto;
+  gap: 10px 24px;
+  align-items: start;
+  border-top: 1px solid #c9d4df;
+  padding: 18px 0;
+}
+.refund-row > div { display: grid; gap: 5px; }
+.refund-row small, .refund-tracking { color: #42546c; }
+.refund-row button { justify-self: start; }
+.refund-credit { font-variant-numeric: tabular-nums; }
+@media (max-width: 750px) { .refund-row { grid-template-columns: 1fr; } }
+
+.service-list { margin-bottom: 20px; }
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.3fr 1.25fr .85fr 1.25fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 148px;
+  padding: 22px;
+  background: #fff;
+  border-bottom: 1px solid #b4c6d6;
+}
+.service-row:first-child { border-top: 4px solid #233e60; }
+.service-row h2 { margin: 0; }
+.service-row small { display: block; margin-bottom: 8px; color: #485e74; }
+.service-row strong { font-size: 1.25rem; }
+@media(max-width:900px) { .service-row { grid-template-columns: 1fr 1fr; } }
