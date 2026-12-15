@@ -1,8 +1,12 @@
 # ShipDesk implementation review evidence
 
-Tested implementation: [`16b920880b011068cd1fc662e36f96a5db5fd206`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/16b920880b011068cd1fc662e36f96a5db5fd206), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
+Tested implementation: [`886f39ece7060740076344d0f1c9df0dc7252349`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/886f39ece7060740076344d0f1c9df0dc7252349), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
 
-[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7549785787) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7647204860) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+
+## December 14 GUI follow-up
+
+[Refund activity](layout/workflows/05-refund.png) now has separate tracking, reason, dated event and credit fields. Chrome checked column separation, accepted and denied states and decoded each package image, including the [historic mailing tube](layout/workflows/01-tube.png) from the [Smithsonian](../gui/images/CREDITS.md). The [two-page comparison](layout/report/index.html) scores 0.76 for postage and 0.58 for pickup, mean 0.67. The calculator comparison measures structure. Estimated zones can produce different retail prices. The reviewer accepted the public dataset in the [latest review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7647204860).
 
 ## December 9 data review
 
@@ -28,7 +32,7 @@ Chrome opened the shared Web Host at 1280 × 900. The browser followed visible c
 | Pickup | [Booked visit](layout/workflows/04-pickup.png). The browser previewed, returned to edit instructions, previewed again and booked. Reload and browser history use actual routes. |
 | Refunds | [Refund preview](layout/workflows/05-request.png) and [denied request](layout/workflows/05-refund.png). Repeated preview yielded one submit control. An acceptance scan during review preserved the pending request, blocked approval and allowed a denial with zero credit. Ineligible labels had no request control. |
 
-The [layout index](layout/README.md) identifies the single live pair and the four account or purchase states supported by documentation for manual inspection. The pickup score was 0.58. Dataset acceptance remains with the reviewer.
+The [layout index](layout/README.md) identifies both public pairs and the four account or purchase states supported by documentation for manual inspection. The pickup score was 0.58. Dataset acceptance remains with the reviewer.
 
 ## Reproduction and reports
 

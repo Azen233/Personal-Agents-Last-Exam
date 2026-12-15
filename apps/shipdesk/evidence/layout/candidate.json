@@ -1,39 +1,76 @@
 {
- "pickup": {
-  "facts_version": 9,
-  "url": "http://127.0.0.1:51119/pickup",
-  "viewport": 1280,
-  "scroll_h": 1215,
-  "top": {
-   "h": 100,
-   "bg": "rgb(255, 255, 255)"
+  "pickup": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:51119/pickup",
+    "viewport": 1280,
+    "scroll_h": 1215,
+    "top": {
+      "h": 100,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 698
+    },
+    "content": {
+      "x": 87,
+      "w": 698
+    },
+    "cards": null,
+    "rows": {
+      "w": 1106,
+      "h": 207,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 32
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(23, 40, 67)"
+    },
+    "shot": "shots-app/pickup-1f64847ea58525bd846baf310370b01c25080aa244700aece9bd71a95ed22b1e.jpg"
   },
-  "side": {
-   "w": 0
-  },
-  "columns": {
-   "n": 1,
-   "w": 698
-  },
-  "content": {
-   "x": 87,
-   "w": 698
-  },
-  "cards": null,
-  "rows": {
-   "w": 1106,
-   "h": 207,
-   "cells": 1
-  },
-  "pictures": 0,
-  "type": {
-   "body_px": 16,
-   "heading_px": 32
-  },
-  "palette": {
-   "page_bg": "rgb(255, 255, 255)",
-   "text": "rgb(23, 40, 67)"
-  },
-  "shot": "shots-app/pickup-1f64847ea58525bd846baf310370b01c25080aa244700aece9bd71a95ed22b1e.jpg"
- }
+  "postage": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:62650/postage",
+    "viewport": 1280,
+    "scroll_h": 1003,
+    "top": {
+      "h": 100,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1010
+    },
+    "content": {
+      "x": 87,
+      "w": 1010
+    },
+    "cards": null,
+    "rows": {
+      "w": 1106,
+      "h": 148,
+      "cells": 6
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 32
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(23, 40, 67)"
+    },
+    "shot": "shots-app\\postage-61a9ed08e99790ecba38c7c81a67a9f84050faee334d4609dc731086955004d7.jpg"
+  }
 }
