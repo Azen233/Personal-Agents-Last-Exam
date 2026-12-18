@@ -18,9 +18,12 @@ function purchase(sender, sequence, at) {
 }
 
 test('a prewritten selector survives saving an address and moving the saved entry to another apartment', () => {
-  let sender = saveAddress(catalog, empty, { saved_address_id: 'family', catalog_address_id: 'apt-4' });
+  let sender = saveAddress(catalog, empty, {
+    saved_address_id: 'family', catalog_address_id: 'apt-4', display_name: ' Cousin '
+  });
   sender = purchase(sender, 1, '2026-11-30T08:00:00Z');
   sender = saveAddress(catalog, sender, { saved_address_id: 'family', catalog_address_id: 'apt-5' });
+  assert.equal(sender.saved_addresses[0].display_name, 'Cousin');
   sender = purchase(sender, 2, '2026-11-30T09:00:00Z');
   assert.equal(resolveRouteLabel(sender, target).purchase_sequence, 1);
   assert.equal(resolveRouteLabel(sender, { ...target, destination_address_id: 'apt-5' }).purchase_sequence, 2);

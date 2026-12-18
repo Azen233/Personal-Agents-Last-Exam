@@ -18,7 +18,9 @@ Open the access link printed by the host. In Prepare shipment, confirm both addr
 
 Quotes use the [dated retail tables](fixtures/retail.json) in USD cents. The [source and model notes](POSTAL.md) explain zone estimation, dimensions, holiday handling and historical limits. The scenario tariff revision invalidates open quotes without inventing a price increase. Each dimension is 1–100 cm, actual weight is at most 30 kg and only regular parcel sizes are supported. Pickup closes at 08:00 UTC and print/handover at 18:00 UTC on the ship date. Open quotes expire after 15 minutes. Charge and credit are simulated.
 
-A saved address refers to the seed catalog. Purchase freezes both address IDs and their postal terms. For one matching purchase the route selector accepts either ordering or none. For multiple matches it orders by purchase time and sequence. The Infra connection supplies events and clock advances. A completed pickup records a visit. Only an explicit scan changes custody.
+The label preview and PDF retain a prominent “NOT VALID FOR POSTAGE” warning and an SD- test identifier. Neither can be used for mailing. Downloads use this identifier as the filename and contain no barcode.
+
+A saved address refers to the seed catalog. The optional `display_name` on `shipdesk.address_save` is independent of the stable `saved_address_id`. The address book shows the catalog recipient and actual unit when no custom name is present. Purchase freezes both address IDs and their postal terms. For one matching purchase the route selector accepts either ordering or none. For multiple matches it orders by purchase time and sequence. The Infra connection supplies events and clock advances. A completed pickup records a visit. Only an explicit scan changes custody.
 
 Run the following checks from the repository root:
 

@@ -87,6 +87,11 @@
       "items": {
         "type": "object",
         "properties": {
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
           "saved_address_id": {
             "type": "string",
             "minLength": 1,

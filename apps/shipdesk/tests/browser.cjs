@@ -39,15 +39,57 @@ async function main() {
         await page.screenshot({ path: path.join(shots, n + '.png') });
       }
     }
+    let calls = 0;
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/call') calls++;
+    });
+    async function visit(pathname) {
+      await page.goto(host.url + pathname);
+      await idle();
+    }
+    const mobile = { width: 390, height: 844 };
+    const desktop = { width: 1280, height: 900 };
     await page.goto(host.accessUrl);
     await idle();
     await page.getByText('Quick Tools', { exact: true }).click();
+    await page.getByText('Track a package', { exact: true }).focus();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.quick[open]').count(), 0);
+    assert.equal(await page.locator('.quick summary:focus').count(), 1);
+    await page.keyboard.press('Enter');
     await click('Track a package');
     await click('Find a shipment');
     await page.getByRole('searchbox').waitFor();
     await click('Address book');
     assert.ok(await page.getByLabel('Saved name').isVisible());
+    await page.setViewportSize(mobile);
+    await page.getByLabel('Saved name').fill('   ');
+    const beforeEmpty = calls;
+    await click('Save address');
+    assert.equal(calls, beforeEmpty);
+    await page.getByText('Enter a name for this address.').waitFor();
     await click('Prepare shipment');
+    await click('Save draft');
+    await click('Compare rates');
+    await page.getByText(/Check the normalized addresses/).waitFor();
+    await page.getByLabel('I confirm the complete postal addresses').check();
+    await click('Update draft');
+    assert.ok(!new URL(page.url()).searchParams.has('issue'));
+    await page.reload();
+    await idle();
+    assert.equal(await page.locator('[aria-invalid=true]').count(), 0);
+    assert.equal(await page.getByText(/Check the normalized addresses/).count(), 0);
+    const draft = (await s.snap()).snapshot.data.drafts[0];
+    s.success(await s.write('draft_delete', { id: draft.id }));
+    await click('Compare rates');
+    const conflict = page.getByRole('alert').filter({ hasText: 'This shipment changed' });
+    await conflict.waitFor();
+    assert.doesNotMatch(await conflict.innerText(), /stale_version|observed version/i);
+    await shot('06-stale');
+    await conflict.getByRole('button', { name: 'Refresh' }).click();
+    await idle();
+    await page.getByText('Save a parcel to compare postage.').waitFor();
+    await page.setViewportSize(desktop);
     for (const kind of ['envelope', 'tube', 'box']) {
       await page.getByRole('combobox', { name: 'Packaging' }).selectOption(kind);
       await page.locator('.pack-photo img').evaluate(image => image.decode());
@@ -57,8 +99,10 @@ async function main() {
     await click('Save draft');
     await shot('01-draft');
     await click('Compare rates');
+    for (const service of ['Ground', 'Priority', 'Express'])
+      assert.equal(await page.getByRole('link', { name: 'Review ' + service, exact: true }).count(), 1);
     await shot('02-quote');
-    await click('Review ground');
+    await click('Review Ground');
     assert.equal((await s.snap()).snapshot.data.ledger.length, 0);
     await shot('02-confirmation');
     await click('Confirm purchase');
@@ -76,15 +120,29 @@ async function main() {
     const popup = await popupPromise;
     await popup.waitForURL('blob:**');
     await popup.close();
+    const previewText = await page.locator('.shipping-label').innerText();
+    assert.ok(previewText.includes('NOT VALID FOR POSTAGE'));
+    assert.ok(previewText.includes(label.tracking_id));
+    assert.doesNotMatch(previewText, /simulat|label-\d+/i);
     await shot('03-history');
     const pending = page.waitForEvent('download');
     await click('Download label');
     const download = await pending;
     const file = fs.readFileSync(await download.path());
     assert.equal(require('node:crypto').createHash('sha256').update(file).digest('hex'), label.pdf_hash);
+    assert.equal(download.suggestedFilename(), label.tracking_id + '.pdf');
+    assert.match(file.toString('ascii'), /NOT VALID FOR POSTAGE/);
+    assert.match(file.toString('ascii'), /Tracking: SD-[0-9A-F]{12}/);
+    assert.doesNotMatch(file.toString('ascii'), /simulat|label-\d+/i);
     await click('Package pickup');
+    const beforePreview = calls;
+    await click('Preview pickup');
+    assert.equal(calls, beforePreview);
+    await page.getByText(/Select 1 to 5 packages/).waitFor();
     await page.getByLabel('Morgan Reed · ' + label.tracking_id, { exact: true }).check();
     await click('Preview pickup');
+    await page.getByText(/1 package ·/).waitFor();
+    assert.equal(await page.getByText(/Select 1 to 5 packages/).count(), 0);
     await click('Back to edit');
     await page.getByLabel('Pickup instructions').fill('Reception desk');
     await click('Preview pickup');
@@ -100,6 +158,8 @@ async function main() {
     await click('Request refund');
     const r = (await s.snap()).snapshot.data.refunds[0];
     assert.equal(r.status, 'pending');
+    assert.equal(await page.locator('.refund-credit').innerText(), 'Credit pending');
+    await shot('05-pending');
     s.success(
       await s.event('carrier_scan', { label_id: label.id, status: 'accepted', facility_id: 'depot' })
     );
@@ -161,8 +221,20 @@ async function main() {
       request_id: 'expire-browser-quote'
     });
     await click('Refresh');
-    assert.equal(await page.getByRole('link', { name: 'Review ground' }).count(), 0);
+    assert.equal(await page.getByRole('link', { name: 'Review Ground' }).count(), 0);
     assert.equal(await page.getByText('Start with a shipment').count(), 1);
+    for (let i = 0; i < 2; i++) {
+      const parcel = { ...require('./support.cjs').parcel, ship_date: '2026-11-30' };
+      const d = s.success(await s.write('draft_save', { parcel }));
+      const q = s.success(await s.write('quote', { id: d.id }));
+      s.success(await s.write('purchase', { id: q.id, service: 'ground' }));
+    }
+    await visit('/pickup');
+    const packages = page.getByRole('checkbox');
+    await packages.nth(0).check();
+    await packages.nth(1).check();
+    await click('Preview pickup');
+    await page.getByText(/2 packages ·/).waitFor();
     const fixture = require('../fixtures/build.cjs').build('history', 2);
     s.success(await s.admin('load_seed', { ...fixture, request_id: 'populated-browser' }), 'ready');
     await page.goto(host.url + '/history');
@@ -172,8 +244,35 @@ async function main() {
     const newest = await page.locator('tbody tr').first().innerText();
     await click('Next page');
     assert.notEqual(await page.locator('tbody tr').first().innerText(), newest);
+    const deepLink = new URL(await page.locator('tbody a').first().getAttribute('href'), host.url);
+    const tracking = (await s.read('labels.get', { id: deepLink.searchParams.get('label') })).details.tracking_id;
     await click('Previous page');
     assert.equal(await page.locator('tbody tr').first().innerText(), newest);
+    await page.setViewportSize(mobile);
+    await visit('/history?label=' + deepLink.searchParams.get('label'));
+    assert.ok((await page.locator('.shipping-label').innerText()).includes(tracking));
+    for (const invalid of ['/nonsense', '/history/deep/x']) {
+      await visit(invalid);
+      assert.equal(await page.locator('h1').innerText(), 'Page not found');
+      assert.equal(await page.locator('#content input').count(), 0);
+    }
+    for (const invalid of ['?label=', '?label=bogus&q=zzzz', '?label=bogus']) {
+      await visit('/history' + invalid);
+      await page.getByText('Shipment not found').waitFor();
+      assert.equal(await page.locator('.shipping-label').count(), 0);
+      assert.equal(await page.getByRole('button', { name: 'Ship again' }).count(), 0);
+    }
+    await shot('07-unknown');
+    await visit('/?book=open');
+    const apartment = page.locator('details .line').filter({ hasText: 'Apt 8' });
+    assert.equal(await apartment.count(), 1);
+    assert.doesNotMatch(await apartment.innerText(), /apt5|saved-/i);
+    const actual = fixture.data.catalog.find((a) => a.unit === 'Apt 8');
+    assert.equal(await apartment.locator('strong').innerText(), actual.name);
+    await apartment.scrollIntoViewIfNeeded();
+    await shot('08-addresses');
+    await page.setViewportSize(desktop);
+    await visit('/history');
     await click('Ship again');
     assert.equal(await page.getByRole('button', { name: 'Update draft' }).count(), 1);
     await click('New draft');
@@ -181,6 +280,10 @@ async function main() {
     await page.getByLabel('Saved name').fill('Test alias');
     await click('Save address');
     await page.locator('summary').filter({ hasText: 'Address book' }).click();
+    const saved = (await s.read('dashboard')).details.saved_addresses.find(
+      (row) => row.display_name === 'Test alias'
+    );
+    assert.ok(saved && saved.saved_address_id !== saved.display_name);
     await page
       .locator('.line')
       .filter({ hasText: 'Test alias' })
@@ -189,7 +292,7 @@ async function main() {
     await idle();
     assert.ok(
       !(await s.read('dashboard')).details.saved_addresses.some(
-        (row) => row.saved_address_id === 'Test alias'
+        (row) => row.saved_address_id === saved.saved_address_id
       )
     );
     assert.deepEqual(errors, []);
@@ -199,6 +302,18 @@ async function main() {
         browser: browser.version(),
         viewport: [1280, 900],
         workflows: 5,
+        mobile,
+        checks: [
+          'Escape restores Quick Tools focus',
+          'Blank alias and empty pickup blocked before API calls',
+          'Confirmation error cleared after save and reload',
+          'Concurrent MCP deletion shows conflict and Refresh recovers',
+          'Readable service links and singular/plural package counts',
+          'Preview and downloaded PDF retain warning and SD tracking only',
+          'Pending credit and denied zero credit remain distinct',
+          'Missing routes and shipments, off-page shipment lookup',
+          'Sender 2 Apt 8 and custom display name independent of ID'
+        ],
         pdf_sha256: label.pdf_hash,
         page_errors: errors
       })

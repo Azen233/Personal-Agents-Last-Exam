@@ -6,7 +6,7 @@ const pages = {
   pickup: ['/pickup', 'Package pickup'],
   refunds: ['/refunds', 'Postage refunds']
 };
-const view = Object.keys(pages).find((k) => pages[k][0] === location.pathname) || 'prepare';
+const view = Object.keys(pages).find((k) => pages[k][0] === location.pathname);
 const main = document.querySelector('#content'),
   shell = document.querySelector('.app-shell'),
   status = document.querySelector('#status');
@@ -16,8 +16,16 @@ let state,
   csrf,
   allowed,
   retry,
-  pickupId,
-  offset = Math.max(0, Number(params.get('offset')) || 0);
+  pickupId;
+const start = Number(params.get('offset'));
+const offset = Number.isInteger(start) && start > 0 && start <= 1000000 ? start : 0;
+const quick = document.querySelector('.quick');
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && quick.open) {
+    quick.open = false;
+    quick.querySelector('summary').focus();
+  }
+});
 const money = (c) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(c / 100);
 const readable = (s) =>
   (s || '')
@@ -72,6 +80,29 @@ async function call(name, args = {}, write = false) {
   version = result.version;
   return result.details;
 }
+const messages = {
+  stale_version: 'This shipment changed. Refresh to see the latest details before trying again.',
+  target_not_found: 'This item is no longer available. Refresh to see the latest changes.',
+  address_in_use: 'Change the address on saved drafts before removing it.',
+  invalid_arguments: 'Check the information you entered and try again.',
+  quote_unavailable: 'This quote has expired or changed. Compare rates again.',
+  quote_already_used: 'This quote was already used. Check shipping history.',
+  payment_declined: 'Payment was declined. Check your payment method.',
+  pickup_locked: 'The cutoff for changing this pickup has passed.',
+  pickup_already_booked: 'A pickup is already scheduled. Edit the existing pickup instead.',
+  ineligible_label: 'Choose a package that is still available for pickup.',
+  print_window_closed: 'The deadline for printing this label has passed.',
+  refund_not_pending: 'This request is no longer pending. Refresh to check the decision.',
+  popup_blocked: 'Allow pop-ups to open the printable label or download it instead.'
+};
+function showError(node, error) {
+  node.textContent = Object.hasOwn(messages, error.code)
+    ? messages[error.code]
+    : 'We could not complete this action. Refresh to check your latest changes before trying again.';
+  if (['stale_version', 'target_not_found'].includes(error.code))
+    node.append(' ', btn('Refresh', () => show('Updated'), true));
+  node.scrollIntoView({ block: 'nearest' });
+}
 async function run(action) {
   if (shell.inert) return;
   shell.inert = true;
@@ -80,7 +111,7 @@ async function run(action) {
   try {
     await action();
   } catch (e) {
-    status.textContent = e.message;
+    showError(status, e);
   } finally {
     shell.inert = false;
     shell.setAttribute('aria-busy', 'false');
@@ -102,7 +133,11 @@ const select = (pairs, value) => {
 };
 function paginate(total) {
   if (total <= 8) return;
-  const jump = (n) => go(view, { ...Object.fromEntries(params), offset: n });
+  const jump = (n) => {
+    const args = Object.fromEntries(params);
+    delete args.label;
+    go(view, { ...args, offset: n });
+  };
   main.append(
     group(
       offset > 0 ? btn('Previous page', () => jump(Math.max(0, offset - 8)), true) : null,
@@ -116,7 +151,7 @@ function draftForm() {
     p = draft?.parcel || {};
   const options = [
     ...state.catalog.map((a) => [a.id, addr(a)]),
-    ...state.saved_addresses.map((s) => [s.saved_address_id, 'Address book · ' + addr(lookup(s))])
+    ...state.saved_addresses.map((s) => [s.saved_address_id, (s.display_name || 'Address book') + ' · ' + addr(lookup(s))])
   ];
   const from = select(options, p.origin?.catalog_address_id || p.origin?.saved_address_id || 'addr-home');
   const to = select(
@@ -169,7 +204,7 @@ function draftForm() {
     el('input', { type: 'number', required: true, min: 1, max, value: p[key] ?? val })
   );
   const issue = params.get('issue');
-  const problem = {
+  const problems = {
     missing_apartment: [
       lookup(ref(from.value)).requires_unit && !lookup(ref(from.value)).unit ? from : to,
       'Choose an address with an apartment number.'
@@ -184,7 +219,8 @@ function draftForm() {
       'Check the package weight and dimensions against the 30 kg billable limit.'
     ],
     invalid_dimensions: [numbers[1], 'Each package dimension must be between 1 and 100 cm.']
-  }[issue];
+  };
+  const problem = Object.hasOwn(problems, issue) && problems[issue];
   const save = async () => {
     if (!shipDate.reportValidity()) return;
     for (const node of numbers) {
@@ -199,6 +235,10 @@ function draftForm() {
       ...Object.fromEntries(sizes.map(([key], i) => [key, Number(numbers[i].value)]))
     };
     await call('draft_save', { ...(draft ? { id: draft.id } : {}), parcel }, true);
+    if (params.has('issue')) {
+      params.delete('issue');
+      history.replaceState(null, '', href('prepare', Object.fromEntries(params)));
+    }
     await show('Draft saved');
   };
   main.append(
@@ -250,7 +290,7 @@ function draftForm() {
               ].includes(e.code)
             ) {
               go('prepare', { edit: d.id, offset, issue: e.code });
-            } else error.textContent = e.message;
+            } else showError(error, e);
           }
         }),
         writeButton('Delete draft', 'draft_delete', async () => {
@@ -269,25 +309,38 @@ function draftForm() {
       el(
         'div',
         { class: 'line' },
-        el('strong', {}, readable(s.saved_address_id.replace(/^saved-/, ''))),
-        addr(lookup(s)),
+        el('strong', {}, s.display_name || lookup(s).name),
+        addr(s.display_name ? lookup(s) : { ...lookup(s), name: '' }),
         writeButton('Remove address', 'address_save', async () => {
           await call('address_save', { ...s, remove: true }, true);
           await show('Address removed');
         })
       )
     );
-  const alias = el('input', { maxlength: 240 }),
+  const alias = el('input', { maxlength: 240, required: true }),
+    nameError = el('span', { class: 'error', role: 'alert' }),
     entry = select(state.catalog.map((a) => [a.id, addr(a)]));
+  alias.oninput = () => {
+    nameError.textContent = '';
+    alias.removeAttribute('aria-invalid');
+  };
   book.append(
     field('Saved name', alias),
+    nameError,
     field('Catalog address', entry),
     writeButton('Save address', 'address_save', async () => {
-      await call(
-        'address_save',
-        { saved_address_id: alias.value.trim(), catalog_address_id: entry.value },
-        true
-      );
+      const name = alias.value.trim();
+      if (!name) {
+        alias.setAttribute('aria-invalid', 'true');
+        nameError.textContent = 'Enter a name for this address.';
+        return;
+      }
+      const existing = state.saved_addresses.find((row) => row.display_name === name);
+      await call('address_save', {
+        saved_address_id: existing?.saved_address_id || crypto.randomUUID(),
+        display_name: name,
+        catalog_address_id: entry.value
+      }, true);
       await show('Address saved');
     })
   );
@@ -332,7 +385,7 @@ function postage() {
           el('div', {}, el('small', {}, 'Earliest delivery'), date(item.estimated_from)),
           el('div', {}, el('small', {}, 'Estimated by'), date(item.estimated_to)),
           el('div', {}, el('small', {}, 'Postage'), el('strong', {}, money(item.cents))),
-          link('Review ' + item.service, 'buy', { quote: q.id, service: item.service })
+          link('Review ' + readable(item.service), 'buy', { quote: q.id, service: item.service })
         )
       )),
       text('Estimates use distance-based zones. Review a service before confirming payment.')
@@ -386,7 +439,7 @@ function ticket(l) {
     'div',
     { class: 'shipping-label' },
     el('header', {}, 'SHIPDESK  /  ' + readable(l.service)),
-    el('small', {}, 'SIMULATION · NOT VALID FOR POSTAGE'),
+    el('strong', {}, 'NOT VALID FOR POSTAGE'),
     text('FROM  ' + addr(l.origin)),
     el('strong', {}, 'SHIP TO  ' + addr(l.destination)),
     el('p', { class: 'tracking' }, 'Tracking ' + l.tracking_id)
@@ -415,7 +468,22 @@ async function historyView() {
     limit: 8
   });
   if (params.get('search') === 'open') query.focus();
-  if (!labels.length) {
+  const requested = params.get('label');
+  let l = requested === null ? labels[0] : labels.find((row) => row.id === requested);
+  if (!l && requested !== null) {
+    if (requested.trim() && requested.length <= 240 && can('labels.get')) {
+      try {
+        l = await call('labels.get', { id: requested });
+      } catch (error) {
+        if (error.code !== 'target_not_found') throw error;
+      }
+    }
+    if (!l) {
+      main.append(panel('Shipment not found', link('View shipping history', 'history')));
+      return;
+    }
+  }
+  if (!l) {
     main.append(panel('No shipments found', link('Prepare a parcel', 'prepare')));
     return;
   }
@@ -451,9 +519,10 @@ async function historyView() {
         ].map((v) => el('td', {}, v))
       )
     );
-  main.append(el('div', { class: 'panel table-scroll' }, table));
-  paginate(total);
-  const l = labels.find((l) => l.id === params.get('label')) || labels[0];
+  if (labels.length) {
+    main.append(el('div', { class: 'panel table-scroll' }, table));
+    paginate(total);
+  }
   const detail = panel(
     'Shipment details',
     el(
@@ -487,7 +556,7 @@ async function historyView() {
         'View printable PDF',
         async () => {
           const win = window.open('about:blank', '_blank');
-          if (!win) throw Error('Allow pop-ups to open the printable label.');
+          if (!win) throw Object.assign(new Error(), { code: 'popup_blocked' });
           win.opener = null;
           try {
             const [f, b] = await bytes();
@@ -561,12 +630,20 @@ function pickups() {
     );
   const details = panel('3. Pickup instructions', field('Pickup instructions', instructions));
   const preview = el('div', {});
+  const selectionError = el('span', { class: 'error', role: 'alert' });
+  selection.append(selectionError);
+  selection.onchange = () => { selectionError.textContent = ''; };
   const review = btn('Preview pickup', async () => {
     const args = {
       label_ids: entries.filter(([, b]) => b.checked).map(([l]) => l.id),
       instructions: instructions.value,
       ...(current ? { id: current.id } : {})
     };
+    if (!args.label_ids.length || args.label_ids.length > 5) {
+      selectionError.textContent = 'Select 1 to 5 packages at this pickup location.';
+      selectionError.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     const t = await call('pickup_preview', args);
     for (const [, box] of entries) box.disabled = true;
     origin.disabled = instructions.disabled = review.disabled = true;
@@ -574,7 +651,7 @@ function pickups() {
       panel(
         'Confirm your pickup',
         text(addr(state.catalog.find((a) => a.id === t.origin_address_id))),
-        text(date(t.pickup_date) + ' · ' + t.label_ids.length + ' package(s) · ' + money(t.cost_cents)),
+        text(date(t.pickup_date) + ' · ' + t.label_ids.length + (t.label_ids.length === 1 ? ' package · ' : ' packages · ') + money(t.cost_cents)),
         text(t.instructions),
         group(
           writeButton('Confirm pickup', 'pickup_book', async () => {
@@ -678,7 +755,7 @@ function refunds() {
           el('span', {}, r.reason || (r.ineligible_reason ? readable(r.ineligible_reason) : 'Refund requested')),
           r.accepted_at ? el('small', {}, 'Carrier accepted · ' + date(r.accepted_at, true)) : null,
           el('small', {}, (r.decided_at ? 'Decision · ' : 'Requested · ') + date(r.decided_at || r.requested_at, true))),
-        el('strong', { class: 'refund-credit' }, 'Credit ' + money(r.credit_cents || 0)),
+        el('strong', { class: 'refund-credit' }, r.status === 'pending' ? 'Credit pending' : 'Credit ' + money(r.credit_cents || 0)),
         r.status === 'pending'
           ? writeButton('Cancel request', 'refund_cancel', async () => {
               await call('refund_cancel', { id: r.id }, true);
@@ -717,6 +794,13 @@ run(async () => {
     document
       .querySelector('nav')
       .append(el('a', { href: path, 'aria-current': id === view ? 'page' : null }, name));
+  if (!view) {
+    document.title = 'Page not found | ShipDesk';
+    document.querySelector('#heading').textContent = 'Page not found';
+    document.querySelector('#refresh').hidden = true;
+    main.replaceChildren(panel('We couldn’t find that page', link('Prepare shipment', 'prepare')));
+    return;
+  }
   document.querySelector('#heading').textContent = pages[view][1];
   document.title = pages[view][1] + ' | ShipDesk';
   document.querySelector('#refresh').onclick = () => run(() => show('Updated'));

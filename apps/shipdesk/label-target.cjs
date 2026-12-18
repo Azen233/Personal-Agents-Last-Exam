@@ -6,7 +6,7 @@ function fail(code) {
 
 // A move selects a different, seed-defined address (including its apartment).
 // The address-book entry can change without changing the identity of a parcel.
-function saveAddress(catalog, sender, { saved_address_id, catalog_address_id }) {
+function saveAddress(catalog, sender, { saved_address_id, catalog_address_id, display_name }) {
   if (!catalog.some(address => address.id === catalog_address_id)) {
     fail('unknown_catalog_address');
   }
@@ -14,6 +14,9 @@ function saveAddress(catalog, sender, { saved_address_id, catalog_address_id }) 
     fail('invalid_saved_address');
   }
   const entry = { saved_address_id, catalog_address_id };
+  const previous = sender.saved_addresses.find(row => row.saved_address_id === saved_address_id);
+  const name = display_name ?? previous?.display_name;
+  if (name?.trim()) entry.display_name = name.trim();
   const saved = sender.saved_addresses.filter(row => row.saved_address_id !== saved_address_id);
   return { ...sender, saved_addresses: [...saved, entry] };
 }

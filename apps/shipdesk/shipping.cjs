@@ -59,26 +59,18 @@ function makePdf(label) {
   const escape = (s) => s.replace(/[^\x20-\x7e]/g, ' ').replace(/[()\\]/g, (c) => '\\' + c);
   const lines = [
     'ShipDesk domestic parcel',
-    'SIMULATION — NOT VALID FOR POSTAGE',
     '',
     'FROM: ' + formatAddress(label.origin),
     'TO: ' + formatAddress(label.destination),
     '',
     label.service.toUpperCase() + '   Ship date ' + label.ship_date,
-    'Simulated tracking: ' + label.tracking_id,
-    'Postage: USD ' + (label.cents / 100).toFixed(2),
-    'Label ' + label.id
+    'Tracking: ' + label.tracking_id,
+    'Postage: USD ' + (label.cents / 100).toFixed(2)
   ];
-  const bars = Array.from(
-    label.tracking_id.slice(3),
-    (digit, i) => 42 + 8 * i + ' 100 ' + (1 + (parseInt(digit, 16) % 4)) + ' 28 re f'
-  ).join(' ');
   const stream =
-    'BT /F1 10 Tf 38 360 Td 20 TL ' +
-    lines.map((s) => '(' + s.split('—').map(escape).join('\\227') + ') Tj T*').join('\n') +
-    ' ET\n' +
-    bars +
-    '\n';
+    'BT /F1 16 Tf 38 365 Td (NOT VALID FOR POSTAGE) Tj 0 -30 Td /F1 10 Tf 20 TL ' +
+    lines.map((s) => '(' + escape(s) + ') Tj T*').join('\n') +
+    ' ET\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -104,7 +96,7 @@ function makePdf(label) {
     '\n%%EOF\n';
   const bytes = Buffer.from(pdf, 'ascii');
   return {
-    filename: label.id + '.pdf',
+    filename: label.tracking_id + '.pdf',
     mime_type: 'application/pdf',
     base64: bytes.toString('base64'),
     sha256: createHash('sha256').update(bytes).digest('hex')

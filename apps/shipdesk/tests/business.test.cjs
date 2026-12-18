@@ -65,7 +65,13 @@ test('quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
   assert.equal(data.ledger.length, 1);
   const file = call('pdf', { id: l.id });
   assert.equal(file.sha256, l.pdf_hash);
-  assert.ok(Buffer.from(file.base64, 'base64').includes(Buffer.from('%PDF-1.4')));
+  const content = Buffer.from(file.base64, 'base64').toString('ascii');
+  assert.ok(content.startsWith('%PDF-1.4'));
+  assert.ok(content.includes('NOT VALID FOR POSTAGE'));
+  assert.match(l.tracking_id, /^SD-[0-9A-F]{12}$/);
+  assert.ok(content.includes('Tracking: ' + l.tracking_id));
+  assert.doesNotMatch(content, /simulat|label-\d+/i);
+  assert.equal(file.filename, l.tracking_id + '.pdf');
   assert.deepEqual(call('pdf', { id: l.id }), file);
   const copy = call('ship_again', { id: l.id });
   assert.ok(data.drafts.includes(copy));
