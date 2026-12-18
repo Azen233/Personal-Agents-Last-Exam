@@ -6,6 +6,21 @@
     900
   ],
   "workflows": 5,
-  "pdf_sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": [
+    "Escape restores Quick Tools focus",
+    "Blank alias and empty pickup blocked before API calls",
+    "Confirmation error cleared after save and reload",
+    "Concurrent MCP deletion shows conflict and Refresh recovers",
+    "Readable service links and singular/plural package counts",
+    "Preview and downloaded PDF retain warning and SD tracking only",
+    "Pending credit and denied zero credit remain distinct",
+    "Missing routes and shipments, off-page shipment lookup",
+    "Sender 2 Apt 8 and custom display name independent of ID"
+  ],
+  "pdf_sha256": "11e9d6438bb6930eeb974cddf85ddcd2c571a12a4bd5a52e1e1446aecb3474c6",
   "page_errors": []
 }

@@ -41,8 +41,8 @@
             "id": "label-3"
           },
           "status": "ok",
-          "bytes": 1166,
-          "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0"
+          "bytes": 926,
+          "sha256": "6571cc3595fcd0b2dc8c4933c4ee06a5c25c7770e15b48f7859a9e26698731ee"
         },
         {
           "tool": "shipdesk.dashboard",

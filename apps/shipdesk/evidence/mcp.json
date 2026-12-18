@@ -6,8 +6,8 @@
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 1166,
-      "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+      "pdf_bytes": 926,
+      "sha256": "6571cc3595fcd0b2dc8c4933c4ee06a5c25c7770e15b48f7859a9e26698731ee",
       "net_cents": 1200
     },
     {
@@ -15,8 +15,8 @@
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 1166,
-      "sha256": "c68eb105f534e029830aaef0f34c371909a2b1f315562fab5d548534220bbdd0",
+      "pdf_bytes": 926,
+      "sha256": "6571cc3595fcd0b2dc8c4933c4ee06a5c25c7770e15b48f7859a9e26698731ee",
       "net_cents": 1200
     }
   ],
