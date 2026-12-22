@@ -65,7 +65,7 @@ function summary(d, now) {
   };
 }
 // The full dashboard remains available for existing MCP callers.
-function workspace(d, now, view, offset = 0) {
+function workspace(d, now, view, offset = 0, quoteId) {
   if (!view) return summary(d, now);
   const page = (rows) => rows.slice(offset, offset + 8);
   if (view === 'postal')
@@ -82,13 +82,25 @@ function workspace(d, now, view, offset = 0) {
     result.total = d.drafts.length;
     result.drafts = page(recent(d.drafts)).map((row) => ({ ...row, purchased: purchased.has(row.id) }));
   }
-  if (view === 'buy')
+  if (view === 'buy') {
     result.quotes = d.quotes.filter(
       (q) =>
         q.status === 'open' &&
         Date.parse(q.expires_at) > Date.parse(now) &&
         Date.parse(q.options[0].handover_at) > Date.parse(now)
     );
+    // Keep expired prices out of checkout. Only offer recovery for the requested quote.
+    const selected = quoteId && d.quotes.find((q) => q.id === quoteId);
+    if (selected?.status === 'purchased') result.purchased_label_id = selected.label_id;
+    if (selected?.status === 'open' && Date.parse(selected.expires_at) <= Date.parse(now)) {
+      const index = d.drafts.findIndex((draft) => draft.id === selected.draft_id);
+      if (index >= 0) result.expired_quote = {
+        draft_id: selected.draft_id,
+        offset: Math.floor((d.drafts.length - 1 - index) / 8) * 8,
+        handover_closed: Date.parse(selected.options[0].handover_at) <= Date.parse(now)
+      };
+    }
+  }
   if (view === 'pickup' || view === 'refunds') {
     const rows = recent(view === 'pickup' ? d.pickups : d.refunds);
     result.total = rows.length;
@@ -119,15 +131,19 @@ function workspace(d, now, view, offset = 0) {
   }
   return result;
 }
+function historyLabel(d, label) {
+  const request = d.refunds.find((r) => r.label_id === label.id && r.status === 'pending');
+  return request ? { ...label, refund_requested_at: request.requested_at } : label;
+}
 function handleTool(ctx, d, name, a) {
   const now = ctx.virtual_now;
   let details;
   switch (name) {
     case 'shipdesk.dashboard':
-      details = workspace(d, now, a.view, a.offset);
+      details = workspace(d, now, a.view, a.offset, a.quote_id);
       break;
     case 'shipdesk.labels.get':
-      details = find(d.labels, a.id);
+      details = historyLabel(d, find(d.labels, a.id));
       break;
     case 'shipdesk.history': {
       const query = (a.query || '').toLowerCase();
@@ -145,7 +161,7 @@ function handleTool(ctx, d, name, a) {
               )
               .slice(a.offset || 0, (a.offset || 0) + (a.limit || 100))
           : matches;
-      details = { labels, total: matches.length };
+      details = { labels: labels.map((l) => historyLabel(d, l)), total: matches.length };
       break;
     }
     case 'shipdesk.pdf': {

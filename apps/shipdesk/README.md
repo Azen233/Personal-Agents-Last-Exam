@@ -20,6 +20,10 @@ Quotes use the [dated retail tables](fixtures/retail.json) in USD cents. The [so
 
 The label preview and PDF retain a prominent “NOT VALID FOR POSTAGE” warning and an SD- test identifier. Neither can be used for mailing. Downloads use this identifier as the filename and contain no barcode.
 
+After a quote expires, open its review link or confirm the expired quote to compare current rates for the original draft. The optional `quote_id` on `shipdesk.dashboard` with `view: "buy"` identifies an expired draft or an existing purchase. Comparing never charges postage. If handover has closed, edit the ship date first.
+
+While a refund is pending, `shipdesk.history` and `shipdesk.labels.get` include `refund_requested_at` alongside the carrier status. The field disappears when the request is cancelled or decided.
+
 A saved address refers to the seed catalog. The optional `display_name` on `shipdesk.address_save` is independent of the stable `saved_address_id`. The address book shows the catalog recipient and actual unit when no custom name is present. Purchase freezes both address IDs and their postal terms. For one matching purchase the route selector accepts either ordering or none. For multiple matches it orders by purchase time and sequence. The Infra connection supplies events and clock advances. A completed pickup records a visit. Only an explicit scan changes custody.
 
 Run the following checks from the repository root:

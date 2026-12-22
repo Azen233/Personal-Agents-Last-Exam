@@ -21,7 +21,8 @@ async function main() {
       headless: true,
       ...(process.env.SHIPDESK_BROWSER ? { executablePath: process.env.SHIPDESK_BROWSER } : {})
     });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
     page.setDefaultTimeout(7000);
     page.on('pageerror', (e) => errors.push(e.message));
     const idle = () => page.locator('.app-shell[aria-busy="false"]').waitFor();
@@ -51,6 +52,18 @@ async function main() {
     const desktop = { width: 1280, height: 900 };
     await page.goto(host.accessUrl);
     await idle();
+    const icon = await page.locator('link[rel=icon]').getAttribute('href');
+    assert.equal(icon, '/favicon.ico');
+    const response = await page.request.get(host.url + icon);
+    assert.equal(response.status(), 200);
+    assert.match(response.headers()['content-type'], /^image\/x-icon/);
+    const iconSize = await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return image.naturalWidth;
+    }, icon);
+    assert.ok(iconSize >= 16);
     await page.getByText('Quick Tools', { exact: true }).click();
     await page.getByText('Track a package', { exact: true }).focus();
     await page.keyboard.press('Escape');
@@ -105,8 +118,18 @@ async function main() {
     await click('Review Ground');
     assert.equal((await s.snap()).snapshot.data.ledger.length, 0);
     await shot('02-confirmation');
+    const tab = await page.context().newPage();
+    tab.setDefaultTimeout(7000);
+    tab.on('pageerror', (e) => errors.push(e.message));
+    await tab.goto(page.url());
+    await tab.getByRole('button', { name: 'Confirm purchase' }).waitFor();
     await click('Confirm purchase');
     const label = (await s.snap()).snapshot.data.labels[0];
+    await tab.getByRole('button', { name: 'Confirm purchase' }).click();
+    await tab.getByText('Postage already purchased').waitFor();
+    assert.equal((await s.snap()).snapshot.data.ledger.length, 1);
+    await tab.getByRole('link', { name: 'View shipment' }).click();
+    await tab.locator('.shipping-label').waitFor();
     await page.reload();
     await idle();
     assert.equal(new URL(page.url()).pathname, '/history');
@@ -134,6 +157,9 @@ async function main() {
     assert.match(file.toString('ascii'), /NOT VALID FOR POSTAGE/);
     assert.match(file.toString('ascii'), /Tracking: SD-[0-9A-F]{12}/);
     assert.doesNotMatch(file.toString('ascii'), /simulat|label-\d+/i);
+    assert.match(file.toString('ascii'), /Ship date Nov 28, 2026/);
+    assert.doesNotMatch(file.toString('ascii'), /2026-11-28|\bre f\b|\/Image\b/);
+    assert.equal(await page.locator('.shipping-label img, .shipping-label svg, .shipping-label canvas').count(), 0);
     await click('Package pickup');
     const beforePreview = calls;
     await click('Preview pickup');
@@ -160,6 +186,13 @@ async function main() {
     assert.equal(r.status, 'pending');
     assert.equal(await page.locator('.refund-credit').innerText(), 'Credit pending');
     await shot('05-pending');
+    await tab.getByRole('button', { name: 'Refresh' }).click();
+    await tab.getByRole('cell', { name: 'Awaiting handover · Refund requested' }).waitFor();
+    const requestedDate = new Date(r.requested_at).toLocaleDateString('en-US', {
+      timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'
+    });
+    await tab.getByText('Refund requested · ' + requestedDate).waitFor();
+    if (shots) await tab.screenshot({ path: path.join(shots, '09-refund-history.png') });
     s.success(
       await s.event('carrier_scan', { label_id: label.id, status: 'accepted', facility_id: 'depot' })
     );
@@ -170,6 +203,8 @@ async function main() {
     assert.equal(accepted.status, 'pending');
     assert.equal(accepted.ineligible_reason, 'carrier_accepted');
     assert.ok(Number.isFinite(Date.parse(accepted.accepted_at)));
+    await tab.reload();
+    await tab.getByRole('cell', { name: 'Accepted · Refund requested' }).waitFor();
     const afterScan = await page.locator('#content').innerText();
     for (const value of ['Pending · Morgan Reed', 'Carrier accepted', 'Nov 28, 2026']) {
       assert.ok(afterScan.includes(value), value);
@@ -202,6 +237,10 @@ async function main() {
     await shot('05-refund');
     const finalRefund = await refundState();
     assert.equal(finalRefund.status, 'denied');
+    await tab.reload();
+    await tab.getByRole('cell', { name: 'Accepted', exact: true }).waitFor();
+    assert.doesNotMatch(await tab.locator('#content').innerText(), /Refund requested/);
+    await tab.close();
     assert.equal(finalRefund.credit_cents, 0);
     const afterDenial = await page.locator('#content').innerText();
     assert.ok(afterDenial.includes('Denied · Morgan Reed'));
@@ -216,13 +255,35 @@ async function main() {
     assert.equal(new URL(page.url()).pathname, '/refunds');
     await click('Prepare shipment');
     await click('Compare rates');
-    await s.admin('advance_time', {
-      virtual_now: '2026-11-28T10:16:00Z',
-      request_id: 'expire-browser-quote'
-    });
-    await click('Refresh');
-    assert.equal(await page.getByRole('link', { name: 'Review Ground' }).count(), 0);
-    assert.equal(await page.getByText('Start with a shipment').count(), 1);
+    await click('Review Priority');
+    const beforeExpiry = (await s.snap()).snapshot.data;
+    const oldQuote = beforeExpiry.quotes.at(-1);
+    assert.equal(new URL(page.url()).searchParams.get('quote'), oldQuote.id);
+    const later = new Date(Date.parse(oldQuote.created_at) + 20 * 60000).toISOString();
+    s.success(await s.admin('advance_time', { virtual_now: later, request_id: 'expire-browser-quote' }));
+    await click('Confirm purchase');
+    await page.getByText('This quote expired').waitFor();
+    assert.doesNotMatch(await page.locator('main').innerText(), /shipment changed|Start with a shipment/i);
+    assert.equal(await page.getByRole('button', { name: 'Confirm purchase' }).count(), 0);
+    await shot('10-expired');
+    await page.setViewportSize(mobile);
+    await page.reload();
+    await idle();
+    await page.getByText('This quote expired').waitFor();
+    await shot('10-expired-mobile');
+    await click('Compare rates');
+    await page.getByText('Compare postage').waitFor();
+    const refreshed = (await s.snap()).snapshot.data;
+    const freshQuote = refreshed.quotes.at(-1);
+    assert.equal(new URL(page.url()).searchParams.get('quote'), freshQuote.id);
+    assert.notEqual(freshQuote.id, oldQuote.id);
+    assert.equal(freshQuote.draft_id, oldQuote.draft_id);
+    assert.equal(refreshed.quotes.length, beforeExpiry.quotes.length + 1);
+    assert.deepEqual(refreshed.drafts, beforeExpiry.drafts);
+    assert.deepEqual(refreshed.labels, beforeExpiry.labels);
+    assert.deepEqual(refreshed.ledger, beforeExpiry.ledger);
+    await page.setViewportSize(desktop);
+    await shot('11-requoted');
     for (let i = 0; i < 2; i++) {
       const parcel = { ...require('./support.cjs').parcel, ship_date: '2026-11-30' };
       const d = s.success(await s.write('draft_save', { parcel }));
@@ -302,8 +363,18 @@ async function main() {
         browser: browser.version(),
         viewport: [1280, 900],
         workflows: 5,
+        favicon: { path: icon, status: response.status(), decoded_width: iconSize },
+        pdf_ship_date: file.toString('ascii').match(/Ship date ([^)]+)/)[1],
+        renewal: {
+          original: oldQuote.id, renewed: freshQuote.id, draft: freshQuote.draft_id,
+          at: freshQuote.created_at, ledger_entries_before: beforeExpiry.ledger.length,
+          ledger_entries_after: refreshed.ledger.length
+        },
         mobile,
         checks: [
+          'Second tab identifies a prior purchase without another charge',
+          'History row and detail show pending refund until denial, including after acceptance',
+          'Expired confirmation and reload allow same-draft comparison without a charge',
           'Escape restores Quick Tools focus',
           'Blank alias and empty pickup blocked before API calls',
           'Confirmation error cleared after save and reload',

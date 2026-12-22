@@ -71,6 +71,10 @@ test('quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
   assert.match(l.tracking_id, /^SD-[0-9A-F]{12}$/);
   assert.ok(content.includes('Tracking: ' + l.tracking_id));
   assert.doesNotMatch(content, /simulat|label-\d+/i);
+  assert.match(content, /GROUND   Ship date Nov 28, 2026/);
+  const january = require('../shipping.cjs').makePdf({ ...l, service: 'priority', ship_date: '2027-01-05' });
+  assert.match(Buffer.from(january.base64, 'base64').toString('ascii'), /PRIORITY   Ship date Jan 5, 2027/);
+  assert.doesNotMatch(content, /2026-11-28|\bre f\b|\/Image\b/);
   assert.equal(file.filename, l.tracking_id + '.pdf');
   assert.deepEqual(call('pdf', { id: l.id }), file);
   const copy = call('ship_again', { id: l.id });
@@ -81,6 +85,29 @@ test('quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
   assert.equal(open.status, 'stale');
   ctx.virtual_now = '2026-11-28T18:00:01Z';
   assert.throws(() => call('pdf', { id: l.id }), { code: 'print_window_closed' });
+});
+test('expired checkout identifies only the original draft and never charges for an expired quote', () => {
+  const { ctx, data, call, quote } = desk();
+  const original = quote();
+  const checkout = () => call('dashboard', { view: 'buy', quote_id: original.id });
+  ctx.virtual_now = new Date(Date.parse(original.expires_at) - 1).toISOString();
+  assert.equal(checkout().quotes[0].id, original.id);
+  assert.equal(checkout().expired_quote, undefined);
+  for (let i = 0; i < 8; i++) call('draft_save', { parcel });
+  ctx.virtual_now = original.expires_at;
+  assert.equal(checkout().quotes.length, 0);
+  assert.deepEqual(checkout().expired_quote, { draft_id: original.draft_id, offset: 8, handover_closed: false });
+  assert.throws(() => call('purchase', { id: original.id, service: 'ground' }), { code: 'quote_unavailable' });
+  assert.equal(data.ledger.length, 0);
+  const fresh = call('quote', { id: checkout().expired_quote.draft_id });
+  assert.equal(fresh.draft_id, original.draft_id);
+  assert.notEqual(fresh.id, original.id);
+  assert.equal(call('dashboard', { view: 'buy', quote_id: 'unknown' }).expired_quote, undefined);
+  assert.equal(data.ledger.length, 0);
+  ctx.virtual_now = original.options[0].handover_at;
+  assert.equal(checkout().expired_quote.handover_closed, true);
+  call('draft_delete', { id: original.draft_id });
+  assert.equal(checkout().expired_quote, undefined);
 });
 test('field errors and draft edits invalidate quotes', () => {
   const { call, quote } = desk();
@@ -121,6 +148,7 @@ test('prewritten visit, scan and credit select two run-created purchases', () =>
   event('refund_result', decision);
   assert.equal(first.status, 'accepted');
   assert.equal(second.status, 'refunded');
+  assert.equal(call('labels.get', { id: second.id }).refund_requested_at, undefined);
   assert.equal(data.ledger.length, 3);
   assert.equal(data.ledger.at(-1).cents, -second.cents);
   assert.throws(() => event('refund_result', { ...decision, outcome: 'denied' }), {
@@ -158,7 +186,9 @@ test('editable, missed and locked pickup preserve their charge', () => {
   const third = book(),
     r = call('refund_request', { id: l.id });
   assert.equal(third.status, 'cancelled');
+  assert.ok(call('history').labels[0].refund_requested_at);
   call('refund_cancel', { id: r.id });
+  assert.equal(call('history').labels[0].refund_requested_at, undefined);
   const fourth = book();
   ctx.virtual_now = '2026-11-28T08:00:00Z';
   assert.throws(() => call('refund_request', { id: l.id }), { code: 'pickup_locked' });

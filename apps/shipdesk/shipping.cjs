@@ -55,6 +55,9 @@ function rates(data, parcel, now) {
 function formatAddress(a) {
   return [a.name, a.street, a.unit, a.city, a.postal].filter(Boolean).join(', ');
 }
+const shipDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'
+});
 function makePdf(label) {
   const escape = (s) => s.replace(/[^\x20-\x7e]/g, ' ').replace(/[()\\]/g, (c) => '\\' + c);
   const lines = [
@@ -63,7 +66,7 @@ function makePdf(label) {
     'FROM: ' + formatAddress(label.origin),
     'TO: ' + formatAddress(label.destination),
     '',
-    label.service.toUpperCase() + '   Ship date ' + label.ship_date,
+    label.service.toUpperCase() + '   Ship date ' + shipDate.format(new Date(label.ship_date)),
     'Tracking: ' + label.tracking_id,
     'Postage: USD ' + (label.cents / 100).toFixed(2)
   ];

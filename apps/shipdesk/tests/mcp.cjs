@@ -108,7 +108,11 @@ async function main() {
       assert.equal((await s.snap()).snapshot.data.labels.length, 0);
     }
     const label = await s.buy();
-    s.success(await s.write('refund_request', { id: label.id }));
+    const request = s.success(await s.write('refund_request', { id: label.id }));
+    const history = (await s.read('history', { limit: 8 })).details.labels;
+    assert.equal(history[0].refund_requested_at, request.requested_at);
+    assert.equal(history[0].status, 'awaiting_handover');
+    assert.equal((await s.read('labels.get', { id: label.id })).details.refund_requested_at, request.requested_at);
     s.success(
       await s.event('carrier_scan', {
         ...route,
@@ -119,6 +123,9 @@ async function main() {
     );
     const pending = (await s.snap()).snapshot;
     assert.equal(pending.data.refunds[0].ineligible_reason, 'carrier_accepted');
+    const accepted = (await s.read('labels.get', { id: label.id })).details;
+    assert.equal(accepted.status, 'accepted');
+    assert.equal(accepted.refund_requested_at, request.requested_at);
     assert.equal(
       (await s.event('refund_result', { ...route, outcome: 'approved' })).status,
       'label_already_accepted'
@@ -128,6 +135,7 @@ async function main() {
     assert.deepEqual(rejected.receipts, pending.receipts);
     s.success(await s.event('refund_result', { ...route, outcome: 'denied', reason: 'Accepted' }));
     assert.equal((await s.read('dashboard')).details.refunds[0].credit_cents, 0);
+    assert.equal((await s.read('history')).details.labels[0].refund_requested_at, undefined);
     const base = (await s.snap()).snapshot,
       policies = structuredClone(base.policies);
     policies.sandbox.constraints['shipdesk.labels.get'] = { ids: [] };
@@ -161,6 +169,7 @@ async function main() {
             'visit before receipt',
             'one refund credit',
             'race blocks approval without receipt',
+            'history and direct lookup show pending refund until decision',
             'two resets'
           ]
         },

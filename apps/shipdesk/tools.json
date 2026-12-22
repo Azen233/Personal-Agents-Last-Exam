@@ -1,7 +1,7 @@
 [
   {
     "name": "shipdesk.dashboard",
-    "description": "Read the current sender workspace or page through published reference records with view postal and offset (eight per page, cents indexed by zones 1 through 8).",
+    "description": "Read the current sender workspace (view buy accepts quote_id to check a specific quote) or page through published reference records with view postal and offset (eight per page, cents indexed by zones 1 through 8).",
     "read_only": true,
     "scope": "shipdesk.dashboard",
     "resource_target": "current account",
@@ -18,6 +18,11 @@
             "pickup",
             "refunds"
           ]
+        },
+        "quote_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
         },
         "offset": {
           "type": "integer",

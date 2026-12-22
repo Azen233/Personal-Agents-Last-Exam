@@ -353,6 +353,30 @@ function draftForm() {
 function postage() {
   const quoteId = params.get('quote');
   const q = quoteId ? state.quotes.find((q) => q.id === quoteId) : state.quotes.at(-1);
+  if (state.purchased_label_id) {
+    main.append(panel('Postage already purchased',
+      link('View shipment', 'history', { label: state.purchased_label_id })));
+    return;
+  }
+  if (state.expired_quote) {
+    const { draft_id, handover_closed } = state.expired_quote;
+    main.append(
+      panel(
+        'This quote expired',
+        text(handover_closed
+          ? 'The handover window has closed. Choose a new ship date for this draft.'
+          : 'Quotes last 15 minutes. Compare rates again for the same saved shipment.'),
+        group(
+          handover_closed ? null : writeButton('Compare rates', 'quote', async () => {
+            const next = await call('quote', { id: draft_id }, true);
+            go('buy', { quote: next.id });
+          }),
+          link('Edit draft', 'prepare', { edit: draft_id, offset: state.expired_quote.offset })
+        )
+      )
+    );
+    return;
+  }
   if (!q) {
     main.append(
       panel(
@@ -419,8 +443,15 @@ function postage() {
         el('h2', {}, 'Total postage ' + money(o.cents)),
         group(
           writeButton('Confirm purchase', 'purchase', async () => {
-            const l = await call('purchase', { id: q.id, service: o.service }, true);
-            go('history', { label: l.id });
+            try {
+              const l = await call('purchase', { id: q.id, service: o.service }, true);
+              go('history', { label: l.id });
+            } catch (error) {
+              if (!['stale_version', 'quote_unavailable'].includes(error.code)) throw error;
+              // Advancing the host clock also changes the version. Never retry a charge.
+              await show();
+              if (!state.expired_quote && !state.purchased_label_id) throw error;
+            }
           }),
           link('Change service', 'buy', { quote: q.id })
         )
@@ -514,7 +545,7 @@ async function historyView() {
           date(l.ship_date),
           readable(l.service),
           money(l.cents),
-          readable(l.status),
+          l.refund_requested_at ? readable(l.status) + ' · Refund requested' : readable(l.status),
           link('Details', 'history', { label: l.id, ...(search ? { q: search } : {}), offset })
         ].map((v) => el('td', {}, v))
       )
@@ -535,6 +566,7 @@ async function historyView() {
         el('h3', {}, readable(l.status)),
         text('Purchased ' + date(l.purchased_at, true)),
         text('Postage charged ' + money(l.cents)),
+        l.refund_requested_at ? text('Refund requested · ' + date(l.refund_requested_at, true)) : null,
         l.status === 'refunded' ? text('Postage credited ' + money(l.cents)) : null,
         ...l.scans.map((s) => text(readable(s.status) + ' · ' + s.facility_id + ' · ' + date(s.at, true)))
       )
@@ -769,7 +801,11 @@ function refunds() {
   paginate(state.total);
 }
 async function show(message = '') {
-  state = await call('dashboard', { view, offset });
+  const quoteId = view === 'buy' && params.get('quote');
+  state = await call('dashboard', {
+    view, offset,
+    ...(quoteId && quoteId.length <= 240 ? { quote_id: quoteId } : {})
+  });
   main.replaceChildren();
   await { prepare: draftForm, buy: postage, history: historyView, pickup: pickups, refunds }[view]();
   const notices = document.querySelector('#notices');
