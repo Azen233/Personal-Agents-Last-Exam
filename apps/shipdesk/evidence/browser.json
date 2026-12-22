@@ -1,16 +1,33 @@
 {
   "passed": true,
-  "browser": "158.0.8127.109",
+  "browser": "159.0.8154.110",
   "viewport": [
     1280,
     900
   ],
   "workflows": 5,
+  "favicon": {
+    "path": "/favicon.ico",
+    "status": 200,
+    "decoded_width": 64
+  },
+  "pdf_ship_date": "Nov 28, 2026",
+  "renewal": {
+    "original": "quote-8",
+    "renewed": "quote-9",
+    "draft": "draft-2",
+    "at": "2026-11-28T10:20:00.000Z",
+    "ledger_entries_before": 1,
+    "ledger_entries_after": 1
+  },
   "mobile": {
     "width": 390,
     "height": 844
   },
   "checks": [
+    "Second tab identifies a prior purchase without another charge",
+    "History row and detail show pending refund until denial, including after acceptance",
+    "Expired confirmation and reload allow same-draft comparison without a charge",
     "Escape restores Quick Tools focus",
     "Blank alias and empty pickup blocked before API calls",
     "Confirmation error cleared after save and reload",
@@ -21,6 +38,6 @@
     "Missing routes and shipments, off-page shipment lookup",
     "Sender 2 Apt 8 and custom display name independent of ID"
   ],
-  "pdf_sha256": "11e9d6438bb6930eeb974cddf85ddcd2c571a12a4bd5a52e1e1446aecb3474c6",
+  "pdf_sha256": "4ba89c22cd829338b03d779f626e26c67bfa124be567607365e1ed63892f6207",
   "page_errors": []
 }

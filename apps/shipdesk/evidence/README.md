@@ -1,8 +1,21 @@
 # ShipDesk implementation review evidence
 
-Tested implementation: [`2c32730bdd254d31e7080f4805dae135d19c7be2`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/2c32730bdd254d31e7080f4805dae135d19c7be2), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
+Tested implementation: [`undefined`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/undefined), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commit. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
 
-[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7726972647) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7829538950) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+
+## December 22 follow-up
+
+[Chenngzz closed all nine prior items](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7829538950), including the label safety marking. The new [browser run](browser.json) covers two Chrome tabs connected to the same sender, the shared Web Host and an independent MCP client. Run [the browser test](../tests/browser.cjs) with the command below to regenerate these screenshots.
+
+| Review item | Reproduction and observed result |
+| --- | --- |
+| Favicon | Open the app and fetch the [linked local parcel icon](../gui/favicon.ico). Chrome received HTTP 200 with the ICO content type and decoded it at 64 px. The icon is original ShipDesk artwork. |
+| PDF ship date | Open [Shipment details](layout/workflows/03-history.png) and download the PDF. The downloaded file reads **Nov 28, 2026**. The [business test](../tests/business.test.cjs) also checks **Jan 5, 2027** for Priority. Both the preview and the downloaded file keep the warning and the SD- test number. The PDF omits the barcode and internal ID. |
+| Refund requested | Keep a purchased shipment open in tab two, request a refund in tab one, then refresh tab two. The [list and detail](layout/workflows/09-refund-history.png) show the pending request alongside the carrier status. A scan changes the status to Accepted. The request stays visible until denial. [MCP checks](mcp.json) exercise history and direct label reads. The business tests cover cancellation and approval. |
+| Expired quote | Open Review Priority. Advance the host clock 20 minutes, then click Confirm purchase. The [expired quote](layout/workflows/10-expired.png) survives [mobile reload](layout/workflows/10-expired-mobile.png). Compare rates opens a [fresh comparison](layout/workflows/11-requoted.png) for draft-2. The test checks that quote-8 becomes a new quote-9 for the same draft, with no change to the labels, drafts or ledger. It also checks that confirming an already purchased quote in tab two opens a link to the existing shipment without a second charge. |
+
+The business test checks the millisecond before expiry, the exact 15-minute boundary, draft deletion and handover cutoff. Once handover closes, the page links to the original draft to change the ship date. No expired price can be purchased.
 
 ## December 17 interaction review
 
@@ -10,7 +23,7 @@ The [browser test](../tests/browser.cjs) uses a fresh run on the shared Web Host
 
 | [Review item](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7726972647) | What to reproduce |
 | --- | --- |
-| 1 · Awaiting reviewer decision | [Preview](layout/workflows/03-history.png) and [PDF generation](../shipping.cjs) retain **NOT VALID FOR POSTAGE** and the non-routable SD- identifier. The preview and new downloads omit the extra simulation wording and internal label ID. The PDF has no barcode. The browser checks the download against the purchase hash. These checks do not resolve the [open question for Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7826503772). |
+| 1 · Accepted | [Preview](layout/workflows/03-history.png) and [PDF generation](../shipping.cjs) retain **NOT VALID FOR POSTAGE** and the non-routable SD- identifier. The preview and new downloads omit the extra simulation wording and internal label ID. The PDF has no barcode. The browser checks the download against the purchase hash. [Chenngzz accepted this wording](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7829538950). |
 | 2 · Input and recovery | A blank saved name and an empty pickup selection produce guidance with no API call. Delete a displayed draft via MCP and compare rates in the browser. The [conflict message](layout/workflows/06-stale.png) offers Refresh, which removes the obsolete draft. |
 | 3–4 · Services and packages | [Compare rates](layout/workflows/02-quote.png) uses the service heading in each review link. Preview one and then two eligible packages to see “1 package” and “2 packages”. |
 | 5–6 · Address book and draft | [Sender 2](layout/workflows/08-addresses.png) shows the recipient and the actual Apt 8. User names are stored separately from IDs. Save an unconfirmed draft, compare rates, confirm both addresses and update. The old warning stays cleared on reload. |
@@ -41,7 +54,7 @@ Chrome opened the shared Web Host at 1280 × 900. The browser followed visible c
 | Workflow | Recorded state and checks |
 | --- | --- |
 | Prepare | [Saved shipment](layout/workflows/01-draft.png). The form resolves the selected sender and recipient, requires normalized-address confirmation for a quote and offers packaging and weight fields. The browser also saved and removed an address-book entry. |
-| Buy | [Service choices](layout/workflows/02-quote.png) and [confirmation](layout/workflows/02-confirmation.png). The browser observed an empty ledger before confirmation and a single charge after purchase. Advancing virtual time removed the expired quote from checkout. |
+| Buy | [Service choices](layout/workflows/02-quote.png) and [confirmation](layout/workflows/02-confirmation.png). The browser observed an empty ledger before confirmation and a single charge after purchase. Advancing virtual time replaced checkout with a same-draft comparison option. |
 | History | [Purchased label](layout/workflows/03-history.png) and [populated history](layout/workflows/03-populated-history.png). Search accepted Enter, the PDF viewer opened in one click and the download hash matched MCP. The browser checked pagination in both directions and Ship Again opened a draft. |
 | Pickup | [Booked visit](layout/workflows/04-pickup.png). The browser previewed, returned to edit instructions, previewed again and booked. Reload and browser history use actual routes. |
 | Refunds | [Refund preview](layout/workflows/05-request.png) and [denied request](layout/workflows/05-refund.png). Repeated preview yielded one submit control. An acceptance scan during review preserved the pending request, blocked approval and allowed a denial with zero credit. Ineligible labels had no request control. |
@@ -50,12 +63,12 @@ The [layout index](layout/README.md) identifies both public pairs and the four a
 
 ## Reproduction and reports
 
-Run from the repository root at the tested implementation using a clean LF checkout. The [App README](../README.md) lists the App commands. Reproduce the TAP report with `node --test apps/shipdesk/tests/business.test.cjs apps/shipdesk/label-target.test.cjs runtime/tests/extensibility.test.cjs`. The 16 results include two address tests also imported by the business suite. `node runtime/tests/run.cjs` is the repository's `npm test` entry point.
+Run from the repository root at the tested implementation using a clean LF checkout. The [App README](../README.md) lists the App commands. Reproduce the TAP report with `node --test apps/shipdesk/tests/business.test.cjs apps/shipdesk/label-target.test.cjs runtime/tests/extensibility.test.cjs`. The 17 results include two address tests also imported by the business suite. `node runtime/tests/run.cjs` is the repository's `npm test` entry point.
 
 | Evidence | Check |
 | --- | --- |
 | [App verifier](verifier.json) | Linux Node 22.16.0, 40 checks. The reported package digest belongs to the tested implementation commit above. |
-| [Public runtime](runtime.json) · [domain and extensibility TAP](domain.tap) | All 22 public stages and all 16 listed tests passed. The runtime test checks absent expiry, before, exactly at and after expiry, and an invalid deadline. |
+| [Public runtime](runtime.json) · [domain and extensibility TAP](domain.tap) | All 22 public stages and all 17 listed tests passed. The runtime test checks absent expiry, before, exactly at and after expiry, and an invalid deadline. |
 | [MCP replay](mcp.json) · [transactions](transactions.json) | Event targeting across duplicate purchases, refund race, permission checks, concurrent purchase and reset. Both replay runs ended with a net charge of 1,200 cents. |
 | [PDF capacity](capacity.json) | Loaded 32 seeded PDFs and bought 32 more. The next purchase failed without a new label or charge. |
 | [History](history.json) | Six sender accounts, 135 purchases and 528 business records across 24 months. The report gives actual monthly counts and per-account hashes after Infra import. |

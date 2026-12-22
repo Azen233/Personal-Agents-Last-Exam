@@ -6,8 +6,8 @@
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 926,
-      "sha256": "6571cc3595fcd0b2dc8c4933c4ee06a5c25c7770e15b48f7859a9e26698731ee",
+      "pdf_bytes": 928,
+      "sha256": "1275ea8b72680bda78e5746514511e4ff4fde38e45aa48a1ecfdd3018c10314c",
       "net_cents": 1200
     },
     {
@@ -15,8 +15,8 @@
       "label": "label-3",
       "pickup": "pickup-9",
       "refund": "refund-10",
-      "pdf_bytes": 926,
-      "sha256": "6571cc3595fcd0b2dc8c4933c4ee06a5c25c7770e15b48f7859a9e26698731ee",
+      "pdf_bytes": 928,
+      "sha256": "1275ea8b72680bda78e5746514511e4ff4fde38e45aa48a1ecfdd3018c10314c",
       "net_cents": 1200
     }
   ],
@@ -30,6 +30,7 @@
     "visit before receipt",
     "one refund credit",
     "race blocks approval without receipt",
+    "history and direct lookup show pending refund until decision",
     "two resets"
   ]
 }
