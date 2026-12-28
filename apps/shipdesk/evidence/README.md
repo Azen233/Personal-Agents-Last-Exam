@@ -1,8 +1,19 @@
 # ShipDesk implementation review evidence
 
-Tested implementation: [`61b5fe45183ca66e40a638336245464ce0d55692`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/61b5fe45183ca66e40a638336245464ce0d55692), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commits. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
+Tested implementation: [`f27738ca576ef9b6d118b7bfccf38bc012edc3e6`](https://github.com/Azen233/Personal-Agents-Last-Exam/commit/f27738ca576ef9b6d118b7bfccf38bc012edc3e6), with upstream `40393ae` merged. The [PR commit list](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277/commits) includes the subsequent evidence commits. The approved proposal blob remains `22677a113b4d926e5fc6ed4f52d6e14c9bfb736e`.
 
-[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-7829538950) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+[Run the App or open a populated sender account](../README.md) · [Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-8031344932) · [Layout report](layout/report/index.html) · [Four official-guide comparisons](layout/manual.html)
+
+## December 27 follow-up
+
+The [review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/277#issuecomment-8031344932) lists six cases. The [browser script](../tests/browser.cjs) records [these checks](browser.json) on the shared host. The earlier USPS layout scores are historical.
+
+1. Quote at 17:50 UTC, handover at 18:00, quote expiry at 18:05. The [business suite](../tests/business.test.cjs) checks the millisecond before handover and the boundary. Confirm at 18:01 and reload to see [Edit draft](layout/workflows/14-handover.png) without a new purchase option.
+2. Two tabs compare separate quotes for the same draft. Buy in B and let A expire. A [links to the purchase](layout/workflows/12-paid.png) even after expiry. The ledger stays unchanged. [Transactions](transactions.json) exercise a competing purchase and a distinct quote submitted with the current version. Ship again creates a new draft.
+3. Approve a refund during the print window. [History](layout/workflows/13-void.png) removes both print controls. The [MCP test](../tests/mcp.cjs) checks that the PDF tool and original asset URI both refuse access.
+4. Search for Nov 28, 2026 or Awaiting handover, then repeat with ISO and underscore values. A miss offers a link back to all shipments.
+5. The [history audit](history.json) checks all six senders. Twelve unsupported duplicate-postage reasons now describe unused postage credited before acceptance. Each approved label has no scans.
+6. Each [service row](layout/workflows/02-quote.png) uses the parcel's [licensed packaging photo](../gui/images/CREDITS.md). Chrome decoded all three. The preview and PDF safety checks remain in the browser test.
 
 ## December 22 follow-up
 
@@ -63,12 +74,12 @@ The [layout index](layout/README.md) identifies both public pairs and the four a
 
 ## Reproduction and reports
 
-Run from the repository root at the tested implementation using a clean LF checkout. The [App README](../README.md) lists the App commands. Reproduce the TAP report with `node --test apps/shipdesk/tests/business.test.cjs apps/shipdesk/label-target.test.cjs runtime/tests/extensibility.test.cjs`. The 17 results include two address tests also imported by the business suite. `node runtime/tests/run.cjs` is the repository's `npm test` entry point.
+Run from the repository root at the tested implementation using a clean LF checkout. The [App README](../README.md) lists the App commands. Reproduce the TAP report with `node --test apps/shipdesk/tests/business.test.cjs apps/shipdesk/label-target.test.cjs runtime/tests/extensibility.test.cjs`. The 18 results include two address tests also imported by the business suite. `node runtime/tests/run.cjs` is the repository's `npm test` entry point.
 
 | Evidence | Check |
 | --- | --- |
 | [App verifier](verifier.json) | Linux Node 22.16.0, 40 checks. The reported package digest belongs to the tested implementation commit above. |
-| [Public runtime](runtime.json) · [domain and extensibility TAP](domain.tap) | All 22 public stages and all 17 listed tests passed. The runtime test checks absent expiry, before, exactly at and after expiry, and an invalid deadline. |
+| [Public runtime](runtime.json) · [domain and extensibility TAP](domain.tap) | All 22 public stages and all 18 listed tests passed. The runtime test checks absent expiry, before, exactly at and after expiry, and an invalid deadline. |
 | [MCP replay](mcp.json) · [transactions](transactions.json) | Event targeting across duplicate purchases, refund race, permission checks, concurrent purchase and reset. Both replay runs ended with a net charge of 1,200 cents. |
 | [PDF capacity](capacity.json) | Loaded 32 seeded PDFs and bought 32 more. The next purchase failed without a new label or charge. |
 | [History](history.json) | Six sender accounts, 135 purchases and 528 business records across 24 months. The report gives actual monthly counts and per-account hashes after Infra import. |

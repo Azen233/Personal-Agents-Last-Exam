@@ -2,111 +2,117 @@ TAP version 13
 # Subtest: a prewritten selector survives saving an address and moving the saved entry to another apartment
 ok 1 - a prewritten selector survives saving an address and moving the saved entry to another apartment
   ---
-  duration_ms: 3.766598
+  duration_ms: 13.148071
   type: 'test'
   ...
 # Subtest: the same prewritten targets work with zero, one or two purchases, including a tied timestamp
 ok 2 - the same prewritten targets work with zero, one or two purchases, including a tied timestamp
   ---
-  duration_ms: 0.678259
+  duration_ms: 1.26764
   type: 'test'
   ...
 # Subtest: a prewritten selector survives saving an address and moving the saved entry to another apartment
 ok 3 - a prewritten selector survives saving an address and moving the saved entry to another apartment
   ---
-  duration_ms: 2.899198
+  duration_ms: 4.105695
   type: 'test'
   ...
 # Subtest: the same prewritten targets work with zero, one or two purchases, including a tied timestamp
 ok 4 - the same prewritten targets work with zero, one or two purchases, including a tied timestamp
   ---
-  duration_ms: 0.652079
+  duration_ms: 0.86707
   type: 'test'
   ...
 # Subtest: quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
 ok 5 - quotes, failed payments, stale terms, purchase replay, reprint and cutoffs
   ---
-  duration_ms: 79.622333
+  duration_ms: 135.087551
   type: 'test'
   ...
 # Subtest: expired checkout identifies only the original draft and never charges for an expired quote
 ok 6 - expired checkout identifies only the original draft and never charges for an expired quote
   ---
-  duration_ms: 3.137592
+  duration_ms: 15.878309
   type: 'test'
   ...
 # Subtest: field errors and draft edits invalidate quotes
 ok 7 - field errors and draft edits invalidate quotes
   ---
-  duration_ms: 1.092646
+  duration_ms: 1.987445
   type: 'test'
   ...
 # Subtest: prewritten visit, scan and credit select two run-created purchases
 ok 8 - prewritten visit, scan and credit select two run-created purchases
   ---
-  duration_ms: 4.22203
+  duration_ms: 8.858817
   type: 'test'
   ...
 # Subtest: acceptance during review is visible and cannot credit postage
 ok 9 - acceptance during review is visible and cannot credit postage
   ---
-  duration_ms: 4.090933
+  duration_ms: 2.146817
   type: 'test'
   ...
 # Subtest: editable, missed and locked pickup preserve their charge
 ok 10 - editable, missed and locked pickup preserve their charge
   ---
-  duration_ms: 15.988338
+  duration_ms: 1.814447
   type: 'test'
   ...
 # Subtest: asset capacity fails before charging or writing bytes
 ok 11 - asset capacity fails before charging or writing bytes
   ---
-  duration_ms: 45.426879
+  duration_ms: 27.638731
+  type: 'test'
+  ...
+# Subtest: handover at 18:00 overrides the 18:05 expiration and blocks purchase
+ok 12 - handover at 18:00 overrides the 18:05 expiration and blocks purchase
+  ---
+  duration_ms: 2.194089
   type: 'test'
   ...
 # Subtest: task clock loads an earlier start and reset restores that exact baseline
-ok 12 - task clock loads an earlier start and reset restores that exact baseline
+ok 13 - task clock loads an earlier start and reset restores that exact baseline
   ---
-  duration_ms: 349.513931
+  duration_ms: 759.80302
   type: 'test'
   ...
 # Subtest: clock changes participate in seed idempotency
-ok 13 - clock changes participate in seed idempotency
+ok 14 - clock changes participate in seed idempotency
   ---
-  duration_ms: 226.922207
+  duration_ms: 252.732481
   type: 'test'
   ...
 # Subtest: Core delegates data migration to an App and validates the result
-ok 14 - Core delegates data migration to an App and validates the result
+ok 15 - Core delegates data migration to an App and validates the result
   ---
-  duration_ms: 136.392124
+  duration_ms: 139.23824
   type: 'test'
   ...
 # Subtest: new App resource registration needs a read tool and retains policy boundaries
-ok 15 - new App resource registration needs a read tool and retains policy boundaries
+ok 16 - new App resource registration needs a read tool and retains policy boundaries
   ---
-  duration_ms: 3.409578
+  duration_ms: 13.693404
   type: 'test'
   ...
 # Subtest: CI selects reverse dependencies, with full regression for shared changes
-ok 16 - CI selects reverse dependencies, with full regression for shared changes
+ok 17 - CI selects reverse dependencies, with full regression for shared changes
   ---
-  duration_ms: 1.972328
+  duration_ms: 2.484458
   type: 'test'
   ...
 # Subtest: public schema compiler is shared and the reference profile is explicit
-ok 17 - public schema compiler is shared and the reference profile is explicit
+ok 18 - public schema compiler is shared and the reference profile is explicit
   ---
-  duration_ms: 18.596653
+  duration_ms: 36.319127
   type: 'test'
   ...
-1..17
-# tests 17
+1..18
+# tests 18
 # suites 0
-# pass 17
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 982.18772
+# duration_ms 1561.331128

@@ -29,6 +29,7 @@
     "same-time duplicate purchases",
     "visit before receipt",
     "one refund credit",
+    "approved refund blocks PDF tool and original asset URI",
     "race blocks approval without receipt",
     "history and direct lookup show pending refund until decision",
     "two resets"

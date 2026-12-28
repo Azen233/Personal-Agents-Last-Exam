@@ -2,6 +2,7 @@
   "passed": true,
   "checks": [
     "concurrent quote purchase",
+    "distinct quote for same draft rejected",
     "exact retry",
     "changed request payload rejected",
     "second request cannot double-charge",

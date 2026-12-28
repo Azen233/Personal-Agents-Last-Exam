@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "browser": "159.0.8154.110",
+  "browser": "159.0.8154.113",
   "viewport": [
     1280,
     900
@@ -13,9 +13,9 @@
   },
   "pdf_ship_date": "Nov 28, 2026",
   "renewal": {
-    "original": "quote-8",
-    "renewed": "quote-9",
-    "draft": "draft-2",
+    "original": "quote-9",
+    "renewed": "quote-10",
+    "draft": "draft-8",
     "at": "2026-11-28T10:20:00.000Z",
     "ledger_entries_before": 1,
     "ledger_entries_after": 1
@@ -25,6 +25,11 @@
     "height": 844
   },
   "checks": [
+    "Two tabs with distinct quotes share one draft and charge only once, even after expiry",
+    "Carrier cutoff at 18:01 overrides 18:05 expiry and links to original draft",
+    "Approved refund hides printing and denies PDF",
+    "History matches displayed and raw dates and statuses, unmatched query has its own state",
+    "Three service photos decoded",
     "Second tab identifies a prior purchase without another charge",
     "History row and detail show pending refund until denial, including after acceptance",
     "Expired confirmation and reload allow same-draft comparison without a charge",

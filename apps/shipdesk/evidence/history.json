@@ -241,35 +241,35 @@
       "records": 96,
       "loaded_including_shared_catalog": 1884,
       "assets": 0,
-      "data_sha256": "1da0a1e0208a0a14245aff518e3741a5b8b2b0d2a73a7892ffa2dcc0c3f653d1"
+      "data_sha256": "b7497630cd074871d6a28623bef1cd24b1c5125ac6696fc88709347d25dbdf6c"
     },
     {
       "account": "sender-02",
       "records": 91,
       "loaded_including_shared_catalog": 1879,
       "assets": 0,
-      "data_sha256": "b717c625f25dcc3ecb2b633e74cb14ab7945e26d7c6a4c15b692a11235e74810"
+      "data_sha256": "7152b757507b7ed50694cc64a5fafd00c82826620bb24731ab0009fefb71732a"
     },
     {
       "account": "sender-03",
       "records": 99,
       "loaded_including_shared_catalog": 1887,
       "assets": 0,
-      "data_sha256": "1b59e90288532f55a50668019842ef36053534a01f91eeef617dc091fbba8bd6"
+      "data_sha256": "13b42bb8587d774c9b824daf101d82e36670bd5856bb90fb002ae551cbb8042b"
     },
     {
       "account": "sender-04",
       "records": 64,
       "loaded_including_shared_catalog": 1852,
       "assets": 0,
-      "data_sha256": "fb2ab16010683616643003c50882948ddbc58848313265ddfe3e3a1b23de2e09"
+      "data_sha256": "c4c5ff81bbb6a075288e98821f3516de7fa99d37009f4ff21ad782cdadb49f50"
     },
     {
       "account": "sender-05",
       "records": 98,
       "loaded_including_shared_catalog": 1886,
       "assets": 0,
-      "data_sha256": "2dbb73f3e2977a67658f5eba4c643e66d3fe773426700b6063ccaac32d67e36e"
+      "data_sha256": "11611b51d0bbce101b519cac295f41e8fab574984c70487555ce33d8867a9e68"
     },
     {
       "account": "sender-06",
@@ -311,5 +311,6 @@
       "assets": 0
     }
   ],
+  "correctedReasons": 12,
   "partial_cutoff_labels": 7
 }
