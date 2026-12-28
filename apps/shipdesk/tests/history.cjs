@@ -5,7 +5,7 @@ const { build, names } = require('../fixtures/build.cjs');
 const { session } = require('./support.cjs');
 async function main() {
   const s = await session('history');
-  let nonce = 0;
+  let nonce = 0, correctedReasons = 0;
   const monthly = {},
     monthlyRecords = {},
     dates = new Set(),
@@ -62,7 +62,14 @@ async function main() {
         const month = l.purchased_at.slice(0, 7);
         monthly[month] = (monthly[month] || 0) + 1;
         assert.equal(d.ledger.find((r) => r.label_id === l.id).cents, l.cents);
-        if (l.printable) {
+        if (l.status === 'refunded') {
+          assert.equal(l.printable, false);
+          assert.equal((await s.read('pdf', { id: l.id })).status, 'label_refunded');
+          const refund = d.refunds.find((r) => r.label_id === l.id && r.status === 'approved');
+          assert.ok(refund && !/duplicate/i.test(refund.reason));
+          assert.equal(l.scans.length, 0);
+          if (refund.reason === 'Unused postage credited before carrier acceptance') correctedReasons++;
+        } else if (l.printable) {
           const pdf = (await s.read('pdf', { id: l.id })).details;
           assert.equal(pdf.sha256, l.pdf_hash);
         } else assert.equal((await s.read('pdf', { id: l.id })).status, 'print_window_closed');
@@ -121,6 +128,7 @@ async function main() {
           total,
           senders,
           smoke,
+          correctedReasons,
           partial_cutoff_labels: partial.data.labels.length
         },
         null,

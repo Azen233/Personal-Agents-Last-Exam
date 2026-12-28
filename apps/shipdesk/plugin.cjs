@@ -1,7 +1,7 @@
 'use strict';
 const { records: publicRecords } = require('./postal.cjs');
 const { saveAddress } = require('./label-target.cjs');
-const { rates, purchase, next, find, fail, iso, services } = require('./shipping.cjs');
+const { shipDate, rates, purchase, next, find, fail, iso, services } = require('./shipping.cjs');
 const { refundReason, requestRefund, pickupTerms, applyEvent } = require('./handover.cjs');
 
 function validateSeed(ctx, d) {
@@ -55,7 +55,7 @@ function summary(d, now) {
     quotes: d.quotes,
     labels: d.labels.map((l) => ({
       ...l,
-      printable: Date.parse(now) <= Date.parse(l.print_until),
+      printable: l.status !== 'refunded' && Date.parse(now) <= Date.parse(l.print_until),
       refund_reason: refundReason(d, l, now)
     })),
     pickups: d.pickups,
@@ -77,22 +77,26 @@ function workspace(d, now, view, offset = 0, quoteId) {
     saved_addresses: d.saved_addresses,
     notices: recent(d.notices).slice(0, 5)
   };
+  const purchased = new Map(d.quotes.filter((q) => q.label_id).map((q) => [q.draft_id, q.label_id]));
   if (view === 'prepare') {
-    const purchased = new Set(d.quotes.filter((q) => q.label_id).map((q) => q.draft_id));
     result.total = d.drafts.length;
-    result.drafts = page(recent(d.drafts)).map((row) => ({ ...row, purchased: purchased.has(row.id) }));
+    result.drafts = page(recent(d.drafts)).map((row) => ({ ...row, purchased: purchased.has(row.id), label_id: purchased.get(row.id) || null }));
   }
   if (view === 'buy') {
     result.quotes = d.quotes.filter(
       (q) =>
-        q.status === 'open' &&
+        q.status === 'open' && !purchased.has(q.draft_id) &&
         Date.parse(q.expires_at) > Date.parse(now) &&
         Date.parse(q.options[0].handover_at) > Date.parse(now)
     );
     // Keep expired prices out of checkout. Only offer recovery for the requested quote.
     const selected = quoteId && d.quotes.find((q) => q.id === quoteId);
-    if (selected?.status === 'purchased') result.purchased_label_id = selected.label_id;
-    if (selected?.status === 'open' && Date.parse(selected.expires_at) <= Date.parse(now)) {
+    if (selected && purchased.has(selected.draft_id)) {
+      result.purchased_label_id = purchased.get(selected.draft_id);
+    } else if (selected?.status === 'open' && (
+      Date.parse(selected.expires_at) <= Date.parse(now) ||
+      Date.parse(selected.options[0].handover_at) <= Date.parse(now)
+    )) {
       const index = d.drafts.findIndex((draft) => draft.id === selected.draft_id);
       if (index >= 0) result.expired_quote = {
         draft_id: selected.draft_id,
@@ -146,9 +150,11 @@ function handleTool(ctx, d, name, a) {
       details = historyLabel(d, find(d.labels, a.id));
       break;
     case 'shipdesk.history': {
-      const query = (a.query || '').toLowerCase();
+      const query = (a.query || '').trim().toLowerCase();
       const matches = d.labels.filter((l) =>
-        [l.id, l.ship_date, l.destination.name, l.tracking_id, l.status].some((v) =>
+        [l.id, l.ship_date, shipDate.format(new Date(l.ship_date)), l.destination.name, l.tracking_id, l.status,
+          l.status.replaceAll('_', ' ') + (historyLabel(d, l).refund_requested_at ? ' · refund requested' : '')
+        ].some((v) =>
           v.toLowerCase().includes(query)
         )
       );
@@ -166,6 +172,7 @@ function handleTool(ctx, d, name, a) {
     }
     case 'shipdesk.pdf': {
       const l = find(d.labels, a.id);
+      if (l.status === 'refunded') fail('label_refunded');
       if (Date.parse(now) > Date.parse(l.print_until)) fail('print_window_closed');
       if (!l.asset_id) fail('unavailable');
       details = ctx.assets.read(l.asset_id);
@@ -207,6 +214,7 @@ function handleTool(ctx, d, name, a) {
       break;
     case 'shipdesk.quote': {
       const draft = find(d.drafts, a.id);
+      if (d.quotes.some((q) => q.draft_id === draft.id && q.label_id)) fail('quote_already_used');
       const quote = {
         id: next(d, 'quote'),
         draft_id: draft.id,
@@ -302,7 +310,7 @@ module.exports = {
   references: () => [],
   assetReferences: (d) =>
     d.labels
-      .filter((l) => l.asset_id)
+      .filter((l) => l.asset_id && l.status !== 'refunded')
       .map((l) => ({
         object_type: 'label',
         object_id: l.id,

@@ -7,6 +7,7 @@ async function main() {
   try {
     const d = s.success(await s.write('draft_save', { parcel }));
     const q = s.success(await s.write('quote', { id: d.id }));
+    const other = s.success(await s.write('quote', { id: d.id }));
     const version = (await s.snap()).version,
       args = { id: q.id, service: 'priority', expected_version: version, request_id: 'buy-once' };
     const results = await Promise.all([
@@ -22,6 +23,8 @@ async function main() {
       'idempotency_conflict'
     );
     const original = s.success(await s.write('purchase', { id: q.id, service: 'priority' }));
+    assert.equal((await s.write('purchase', { id: other.id, service: 'priority' })).status, 'quote_already_used');
+    assert.equal((await s.write('quote', { id: d.id })).status, 'quote_already_used');
     let snap = (await s.snap()).snapshot;
     assert.equal(snap.data.labels.length, 1);
     assert.equal(snap.data.ledger.length, 1);
@@ -44,6 +47,7 @@ async function main() {
         passed: true,
         checks: [
           'concurrent quote purchase',
+          'distinct quote for same draft rejected',
           'exact retry',
           'changed request payload rejected',
           'second request cannot double-charge',

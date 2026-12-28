@@ -114,6 +114,11 @@ async function main() {
     await click('Compare rates');
     for (const service of ['Ground', 'Priority', 'Express'])
       assert.equal(await page.getByRole('link', { name: 'Review ' + service, exact: true }).count(), 1);
+    const photos = page.locator('.service-row img');
+    assert.equal(await photos.count(), 3);
+    await photos.evaluateAll((nodes) => Promise.all(nodes.map((node) => node.decode())));
+    assert.deepEqual(await photos.evaluateAll(nodes => nodes.map(node => node.getAttribute('src'))),
+      Array(3).fill('/images/box.jpg'));
     await shot('02-quote');
     await click('Review Ground');
     assert.equal((await s.snap()).snapshot.data.ledger.length, 0);
@@ -253,7 +258,8 @@ async function main() {
     await page.goForward();
     await idle();
     assert.equal(new URL(page.url()).pathname, '/refunds');
-    await click('Prepare shipment');
+    await click('Shipping history');
+    await click('Ship again');
     await click('Compare rates');
     await click('Review Priority');
     const beforeExpiry = (await s.snap()).snapshot.data;
@@ -284,6 +290,60 @@ async function main() {
     assert.deepEqual(refreshed.ledger, beforeExpiry.ledger);
     await page.setViewportSize(desktop);
     await shot('11-requoted');
+    await click('Review Priority');
+    const sibling = await context.newPage();
+    sibling.setDefaultTimeout(10000);
+    await sibling.goto(host.url + '/');
+    await sibling.getByRole('button', { name: 'Compare rates' }).click();
+    await sibling.getByRole('link', { name: 'Review Priority' }).click();
+    await sibling.getByRole('button', { name: 'Confirm purchase' }).click();
+    await sibling.locator('.shipping-label').waitFor();
+    const paid = (await s.snap()).snapshot.data;
+    assert.equal(paid.ledger.length, beforeExpiry.ledger.length + 1);
+    const bought = paid.labels.at(-1);
+    await sibling.close();
+    const clock = async (time) => s.success(await s.admin('advance_time', {
+      request_id: 'clock-' + time, virtual_now: '2026-11-28T' + time + ':00Z'
+    }));
+    await clock('10:40');
+    await click('Confirm purchase');
+    await page.getByText('Postage already purchased').waitFor();
+    assert.equal(await page.getByText('Compare rates').count(), 0);
+    assert.equal((await s.write('purchase', { id: freshQuote.id, service: 'priority' })).status, 'quote_already_used');
+    assert.deepEqual((await s.snap()).snapshot.data.ledger, paid.ledger);
+    await shot('12-paid');
+    await click('View shipment');
+    assert.ok((await page.locator('.shipping-label').innerText()).includes(bought.tracking_id));
+    for (const term of ['Nov 28, 2026', 'Awaiting handover', '2026-11-28', 'awaiting_handover']) {
+      await visit('/history?q=' + encodeURIComponent(term));
+      assert.ok(await page.locator('tbody tr').count());
+    }
+    await visit('/history?q=does-not-exist');
+    await page.getByText('No shipments match your search').waitFor();
+    const refund = s.success(await s.write('refund_request', { id: bought.id }));
+    s.success(await s.event('refund_result', { refund_request_id: refund.id, outcome: 'approved' },
+      '2026-11-28T10:40:00Z'));
+    await visit('/history?label=' + bought.id);
+    await page.getByText('Refunded label · Printing unavailable').waitFor();
+    assert.equal(await page.getByRole('button', { name: /Download label|View printable PDF/ }).count(), 0);
+    assert.equal((await s.read('pdf', { id: bought.id })).status, 'label_refunded');
+    await shot('13-void');
+    await click('Ship again');
+    await clock('17:50');
+    await click('Refresh');
+    await click('Compare rates');
+    await click('Review Ground');
+    const timed = (await s.snap()).snapshot.data.quotes.at(-1);
+    await clock('18:01');
+    await click('Confirm purchase');
+    await page.getByText('The handover window has closed').waitFor();
+    await page.reload();
+    await idle();
+    await page.getByText('The handover window has closed').waitFor();
+    assert.equal(await page.getByText('Compare rates').count(), 0);
+    await shot('14-handover');
+    await click('Edit draft');
+    assert.equal(new URL(page.url()).searchParams.get('edit'), timed.draft_id);
     for (let i = 0; i < 2; i++) {
       const parcel = { ...require('./support.cjs').parcel, ship_date: '2026-11-30' };
       const d = s.success(await s.write('draft_save', { parcel }));
@@ -372,6 +432,11 @@ async function main() {
         },
         mobile,
         checks: [
+          'Two tabs with distinct quotes share one draft and charge only once, even after expiry',
+          'Carrier cutoff at 18:01 overrides 18:05 expiry and links to original draft',
+          'Approved refund hides printing and denies PDF',
+          'History matches displayed and raw dates and statuses, unmatched query has its own state',
+          'Three service photos decoded',
           'Second tab identifies a prior purchase without another charge',
           'History row and detail show pending refund until denial, including after acceptance',
           'Expired confirmation and reload allow same-draft comparison without a charge',

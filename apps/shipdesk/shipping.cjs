@@ -111,6 +111,7 @@ function purchase(ctx, data, quote, service) {
     if (label.service !== service) fail('quote_already_used');
     return label;
   }
+  if (data.quotes.some((q) => q.draft_id === quote.draft_id && q.label_id)) fail('quote_already_used');
   if (quote.status !== 'open' || Date.parse(ctx.virtual_now) >= Date.parse(quote.expires_at))
     fail('quote_unavailable');
   const terms = quote.options.find((o) => o.service === service) || fail('invalid_service');
@@ -154,4 +155,4 @@ function purchase(ctx, data, quote, service) {
   quote.label_id = label.id;
   return label;
 }
-module.exports = { rates, makePdf, purchase, next, find, fail, day, iso, services, formatAddress };
+module.exports = { shipDate, rates, makePdf, purchase, next, find, fail, day, iso, services, formatAddress };

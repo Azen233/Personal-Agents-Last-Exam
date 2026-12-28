@@ -288,7 +288,7 @@ function build(kind = 'ordinary', sender = 1, cutoff = '2026-12-31T23:59:59Z') {
               outcome: variant ? 'denied' : 'approved',
               reason: variant
                 ? pick('denial', ['Acceptance scan on file', 'Postage used at drop-off'])
-                : pick('approval', ['Duplicate postage voided', 'Mailing cancelled before handover'])
+                : pick('approval', ['Unused postage credited before carrier acceptance', 'Mailing cancelled before handover'])
             })
           );
         } else if (variant < 4) {

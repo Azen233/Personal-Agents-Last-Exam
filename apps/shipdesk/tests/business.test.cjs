@@ -203,3 +203,16 @@ test('asset capacity fails before charging or writing bytes', () => {
   assert.equal(data.labels.length, 64);
   assert.equal(data.ledger.length, 64);
 });
+
+test('handover at 18:00 overrides the 18:05 expiration and blocks purchase', () => {
+  const { call, ctx, quote, data } = desk();
+  ctx.virtual_now = '2026-11-28T17:50:00Z';
+  const q = quote();
+  const view = () => call('dashboard', { view: 'buy', quote_id: q.id });
+  ctx.virtual_now = '2026-11-28T17:59:59.999Z';
+  assert.equal(view().quotes.length, 1);
+  ctx.virtual_now = q.options[0].handover_at;
+  assert.ok(view().expired_quote.handover_closed);
+  assert.throws(() => call('purchase', { id: q.id, service: 'ground' }), { code: 'invalid_ship_date' });
+  assert.equal(data.ledger.length, 0);
+});

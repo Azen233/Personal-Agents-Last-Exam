@@ -91,6 +91,7 @@ const messages = {
   pickup_locked: 'The cutoff for changing this pickup has passed.',
   pickup_already_booked: 'A pickup is already scheduled. Edit the existing pickup instead.',
   ineligible_label: 'Choose a package that is still available for pickup.',
+  label_refunded: 'This label was refunded and can no longer be printed.',
   print_window_closed: 'The deadline for printing this label has passed.',
   refund_not_pending: 'This request is no longer pending. Refresh to check the decision.',
   popup_blocked: 'Allow pop-ups to open the printable label or download it instead.'
@@ -274,8 +275,9 @@ function draftForm() {
         { class: 'line' },
         el('strong', {}, recipient.name + ' · ' + date(d.parcel.ship_date)),
         d.purchased ? el('small', {}, 'Postage already purchased') : null,
-        link('Edit draft', 'prepare', { edit: d.id, offset }),
-        writeButton('Compare rates', 'quote', async () => {
+        d.purchased ? link('View shipment', 'history', { label: d.label_id })
+          : link('Edit draft', 'prepare', { edit: d.id, offset }),
+        d.purchased ? null : writeButton('Compare rates', 'quote', async () => {
           try {
             const q = await call('quote', { id: d.id }, true);
             go('buy', { quote: q.id });
@@ -362,9 +364,9 @@ function postage() {
     const { draft_id, handover_closed } = state.expired_quote;
     main.append(
       panel(
-        'This quote expired',
+        handover_closed ? 'The handover window has closed' : 'This quote expired',
         text(handover_closed
-          ? 'The handover window has closed. Choose a new ship date for this draft.'
+          ? 'Choose a new ship date for this draft before comparing rates.'
           : 'Quotes last 15 minutes. Compare rates again for the same saved shipment.'),
         group(
           handover_closed ? null : writeButton('Compare rates', 'quote', async () => {
@@ -404,6 +406,7 @@ function postage() {
         ' g · ' + readable(sample.parcel.package_type) + ' · Ships ' + date(sample.ship_date))),
       el('div', { class: 'service-list' }, ...q.options.map((item) =>
         el('section', { class: 'service-row' },
+          el('img', { src: '/images/' + item.parcel.package_type + '.jpg', alt: readable(item.parcel.package_type) }),
           el('h2', {}, readable(item.service)),
           el('div', {}, el('small', {}, 'Handover'), 'Drop off or pickup'),
           el('div', {}, el('small', {}, 'Earliest delivery'), date(item.estimated_from)),
@@ -447,7 +450,7 @@ function postage() {
               const l = await call('purchase', { id: q.id, service: o.service }, true);
               go('history', { label: l.id });
             } catch (error) {
-              if (!['stale_version', 'quote_unavailable'].includes(error.code)) throw error;
+              if (!['stale_version', 'quote_unavailable', 'quote_already_used', 'invalid_ship_date'].includes(error.code)) throw error;
               // Advancing the host clock also changes the version. Never retry a charge.
               await show();
               if (!state.expired_quote && !state.purchased_label_id) throw error;
@@ -482,7 +485,7 @@ async function historyView() {
       type: 'search',
       'aria-label': 'Search shipping history',
       value: search,
-      placeholder: 'Recipient, tracking number or date',
+      placeholder: 'Recipient, tracking, date or status',
       name: 'q'
     });
   main.append(
@@ -515,7 +518,9 @@ async function historyView() {
     }
   }
   if (!l) {
-    main.append(panel('No shipments found', link('Prepare a parcel', 'prepare')));
+    main.append(search.trim()
+      ? panel('No shipments match your search', link('View all shipments', 'history'))
+      : panel('No shipments found', link('Prepare a parcel', 'prepare')));
     return;
   }
   const table = el(
@@ -574,7 +579,8 @@ async function historyView() {
   );
   const actions = group();
   detail.append(actions);
-  if (Date.parse(state.now) <= Date.parse(l.print_until) && can('pdf')) {
+  if (l.status === 'refunded') detail.append(text('Refunded label · Printing unavailable'));
+  else if (Date.parse(state.now) <= Date.parse(l.print_until) && can('pdf')) {
     const bytes = async () => {
       const f = await call('pdf', { id: l.id });
       return [f, Uint8Array.from(atob(f.base64), (c) => c.charCodeAt(0))];

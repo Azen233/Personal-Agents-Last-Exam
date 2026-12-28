@@ -279,7 +279,7 @@ address {
 .service-list { margin-bottom: 20px; }
 .service-row {
   display: grid;
-  grid-template-columns: 1fr 1.25fr 1.3fr 1.25fr .85fr 1.25fr;
+  grid-template-columns: 80px 1fr 1.25fr 1.3fr 1.25fr .85fr 1.25fr;
   align-items: center;
   gap: 16px;
   min-height: 148px;
@@ -288,6 +288,7 @@ address {
   border-bottom: 1px solid #b4c6d6;
 }
 .service-row:first-child { border-top: 4px solid #233e60; }
+.service-row img { width: 80px; height: 76px; object-fit: contain; }
 .service-row h2 { margin: 0; }
 .service-row small { display: block; margin-bottom: 8px; color: #485e74; }
 .service-row strong { font-size: 1.25rem; }

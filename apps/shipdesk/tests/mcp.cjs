@@ -80,6 +80,9 @@ async function main() {
       s.success(await s.event('refund_result', decision));
       s.success(await s.event('refund_result', decision));
       const result = (await s.snap()).snapshot.data;
+      assert.equal((await s.read('pdf', { id: second.id })).status, 'label_refunded');
+      const voidUri = 'pale://' + s.run + '/shipdesk/assets/' + second.asset_id;
+      assert.ok((await s.agent.request('resources/read', { uri: voidUri })).error);
       assert.equal(result.ledger.length, 3);
       assert.equal(result.ledger[2].cents, -second.cents);
       assert.equal(result.ledger[2].label_id, second.id);
@@ -168,6 +171,7 @@ async function main() {
             'same-time duplicate purchases',
             'visit before receipt',
             'one refund credit',
+            'approved refund blocks PDF tool and original asset URI',
             'race blocks approval without receipt',
             'history and direct lookup show pending refund until decision',
             'two resets'
