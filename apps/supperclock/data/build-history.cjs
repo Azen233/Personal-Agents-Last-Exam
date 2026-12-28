@@ -140,7 +140,7 @@ function materialize(catalog,rows,home,later) {
   return {account_id:'sc-'+home,owner_person_id:'person-'+home,equipment:kitchen(catalog,home),...catalog,sessions,notices:[]};
 }
 function privateRecords(rows) {
-  return {menus:[],recipes:[],facts:[],photos:[],households:homes.map(id=>({id:'sc-'+id})),...Object.fromEntries([
+  return {menus:[],recipes:[],facts:[],households:homes.map(id=>({id:'sc-'+id})),...Object.fromEntries([
     ['sessions',rows.map(s=>({id:s.id,at:s.createdAt,account:s.accountId,status:s.status}))],
     ['observations',rows.flatMap(s=>s.observations.map(o=>({id:o.id,at:o.startedAt,session:s.id,step:o.stepId})))],
     ['servings',rows.flatMap(s=>s.dishes.filter(d=>d.servedAt).map(d=>({id:s.id+'-served-'+d.recipeId,at:d.servedAt,session:s.id,recipe:d.recipeId})))],
@@ -166,6 +166,13 @@ function main() {
     }
   }
   assert.equal(fixtures.filter((_,i)=>i%2===0).reduce((s,x)=>s+x.completed,0),230);
+  const standard=materialize(catalog,rows,'mina',false);
+  // A shared world may start on November 18. Retain upcoming active work but hide its reports until load.
+  standard.sessions=standard.sessions.filter(s=>s.status==='active'||s.createdAt.slice(0,10)<'2026-11-18');
+  const upcoming=standard.sessions.find(s=>s.status==='active');
+  upcoming.observations=[];
+  upcoming.timers=[];
+  write('fixtures/default.json',standard);
   write('evidence/data/private-records.json',privateRows);
   write('evidence/history-coverage.json',{generator:'1.0.0',seed:351,timezone:zone,cutoff,december,byMonth,fixtures,
     distinctSessionDates:new Set(rows.map(s=>s.createdAt.slice(0,10))).size,

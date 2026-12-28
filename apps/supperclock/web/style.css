@@ -44,3 +44,32 @@ details summary{cursor:pointer;font-weight:600;color:var(--forest)}details[open]
 dialog{width:min(620px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:22px;border:1px solid var(--border);border-radius:14px;color:var(--ink);background:var(--paper);box-shadow:0 12px 60px #1b2c2555}dialog::backdrop{background:#16231dc0}dialog>form{display:grid;gap:14px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.catalog button{justify-content:flex-start;text-align:left;padding:5px}.catalog img,.thumb{width:51px;height:43px;object-fit:cover;border-radius:5px}.catalog button:disabled{opacity:.65}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 @media(max-width:760px){.step-grid{grid-template-columns:minmax(100px,1fr) 60px 95px minmax(76px,108px);gap:4px}.toolbar{align-items:flex-start}.metrics{gap:17px}.task{flex-wrap:wrap}.task .buttons{margin-left:auto}nav a{padding:7px 12px}.ready{min-width:180px}.panel{padding:14px}.step-line .cell{padding:6px;font-size:13px}}
 @media(max-width:540px){#mast{min-height:0;padding:17px;gap:14px;align-items:flex-start;flex-direction:column}.identity h1{font-size:33px}.identity p{margin-top:2px}.clockmark{transform:scale(.82)}.ready{width:100%;grid-template-columns:auto 1fr;align-items:center}.ready label{grid-column:1/-1}.ready input{min-width:0}.quick{gap:3px}.quick button{font-size:10px;padding:4px}.wrap{width:calc(100% - 24px)}nav{gap:4px;padding:11px 0}nav a{font-size:13px;padding:7px 9px}nav .loglink{margin-left:0}.step-grid{grid-template-columns:minmax(110px,1fr) 49px 68px 73px;font-size:12px}.step-line .cell{padding:5px;font-size:12px;min-height:34px}.step-line input{min-height:34px;padding:5px}.step-grid.tablehead{font-size:9px}.dish-head{gap:6px}.task{gap:8px}.when{min-width:55px}.toolbar .buttons{width:100%}.meal-name{width:100%}h2{font-size:22px}.hero{gap:10px}.catalog{grid-template-columns:1fr}.history-row{gap:7px}}
+
+.fields{display:grid;grid-template-columns:minmax(155px,1fr) 78px 140px 220px 104px;align-items:center;gap:8px}
+.fields input,.fields select,.dish-head input{width:100%;min-width:0}
+.dish-head input{font-weight:700}
+.appliance,.order{display:flex;gap:5px;min-width:0}
+.appliance input{max-width:73px}
+.order button{padding:7px;min-width:31px}
+.kitchen .label{display:flex;align-items:center;gap:8px}
+.kitchen .label input{max-width:66px}
+.ticket{display:flex;gap:12px;align-items:center;padding:11px 0;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.ticket time{font-family:Consolas,monospace;min-width:80px}
+.ticket b{color:var(--tone,var(--forest))}
+.serve-line{border-right:3px solid var(--honey)}
+.tail{position:absolute;top:15px;border-top:2px dotted var(--tone)}
+.history-link{margin-left:10px}.task input[type=checkbox]{width:22px;height:22px;accent-color:var(--forest)}
+button[aria-pressed=true]{background:var(--forest);color:white}
+@media(max-width:900px){.fields{grid-template-columns:minmax(100px,1fr) 60px 105px minmax(120px,1fr) 95px;gap:5px}}
+@media(max-width:680px){.fields{grid-template-columns:minmax(100px,1fr) 64px minmax(90px,1fr);gap:6px}
+.fields .appliance{grid-column:span 2}.fields.tablehead{display:none}.fields.step-line{padding:9px 0;border-top:1px solid var(--border)}
+.fields input,.fields select{font-size:13px;padding:6px}.task-body{overflow-wrap:anywhere}.ticket{gap:6px}}
+@media print{header,nav,footer,button,.button,#notice,main>section:last-child{display:none!important}body,.panel{background:white}.panel{border:none;padding:4px}.ticket,.lane{break-inside:avoid}.chart{overflow:visible}}
+.ticket.serve{background:#faebc8;border-radius:8px;padding:10px}
+.serve-line .bar:not(.attended){border-width:2px}
+.legend span:nth-child(3):before{height:0;border:0;border-top:2px dotted var(--forest)}
+.ticket,.lane-name,.task time{overflow-wrap:anywhere}
+.task time{font-size:13px;font-variant-numeric:tabular-nums}
+.empty-meal{padding:32px;text-align:center}
+.empty-meal .buttons{justify-content:center;margin-top:14px}
+.hero.served strong{font:700 clamp(32px,4vw,56px)/1.15 Georgia,serif;color:#936b12}

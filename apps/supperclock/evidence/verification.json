@@ -1,5 +1,5 @@
 {
-  "tested_runtime": "ee1be4bf7f991443a531f49180a6b27f900ba746",
+  "tested_runtime": "43bb3f3ab2cf2c48863205ce97470c325d1ab6ca",
   "runtime_version": "1.6.0",
   "core_api": "1.2.0",
   "commands": [
@@ -12,7 +12,7 @@
     {
       "platform": "Ubuntu 22.04 / WSL2",
       "node": "v18.20.8",
-      "verified_at": "2026-12-15T01:19:05.076Z",
+      "verified_at": "2026-12-28T07:49:51.703Z",
       "official_package_checks": [
         {
           "name": "Manifest, schemas, seed, references, media and declarations load",
@@ -167,26 +167,15 @@
           "status": "passed"
         }
       ],
-      "isolated_stages": [
-        {
-          "name": "business",
-          "status": "passed",
-          "exit_code": 0
-        },
-        {
-          "name": "event-example",
-          "status": "passed",
-          "exit_code": 0
-        }
-      ],
-      "public_runtime_stages": 22,
-      "mcp_replay_matched_committed_receipts": true,
-      "household_loads_and_resets": 6
+      "business_passed": 11,
+      "history_loads_and_resets": 6,
+      "stdio_mcp_matches": true,
+      "runtime_stages_passed": 22
     },
     {
       "platform": "Ubuntu 22.04 / WSL2",
       "node": "v22.23.5",
-      "verified_at": "2026-12-15T01:19:05.381Z",
+      "verified_at": "2026-12-28T07:49:51.846Z",
       "official_package_checks": [
         {
           "name": "Manifest, schemas, seed, references, media and declarations load",
@@ -341,21 +330,10 @@
           "status": "passed"
         }
       ],
-      "isolated_stages": [
-        {
-          "name": "business",
-          "status": "passed",
-          "exit_code": 0
-        },
-        {
-          "name": "event-example",
-          "status": "passed",
-          "exit_code": 0
-        }
-      ],
-      "public_runtime_stages": 22,
-      "mcp_replay_matched_committed_receipts": true,
-      "household_loads_and_resets": 6
+      "business_passed": 11,
+      "history_loads_and_resets": 6,
+      "stdio_mcp_matches": true,
+      "runtime_stages_passed": 22
     }
   ]
 }

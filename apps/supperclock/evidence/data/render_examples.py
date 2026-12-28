@@ -47,10 +47,13 @@ def render(raw):
         src=sources[sid]
         if sid!="meal-samples":
             raise ValueError("Source has changed. Inspect and crop the corresponding saved page for "+rid)
-        actual=rid if kind=="recipes" else row["recipeId"]
+        actual=rid if kind=="recipes" else (row["recipeIds"][0] if kind=="menus" else row["recipeId"])
         start=stamps[RECIPE_INDICES[actual]]
         end=next(i for i in range(start+1,len(lines)) if lines[i].strip()=="},")
         excerpt=lines[start:end]
+        if kind=="menus":
+            start-=4
+            excerpt=[line.strip() for line in lines[start:] if "name:" in line][:1+len(row["recipeIds"])]
         screen=Image.new("RGB",(1380,750),"#f3f2ec")
         d=ImageDraw.Draw(screen)
         d.text((30,25),"SupperClock  /  source comparison",font=font(34),fill="#19382e")

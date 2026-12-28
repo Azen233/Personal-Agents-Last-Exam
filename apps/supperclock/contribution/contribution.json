@@ -75,6 +75,11 @@
           "name": "supperclock.record_serving",
           "effect": "write",
           "caller": "agent"
+        },
+        {
+          "name": "supperclock.edit_meal",
+          "effect": "write",
+          "caller": "agent"
         }
       ]
     },

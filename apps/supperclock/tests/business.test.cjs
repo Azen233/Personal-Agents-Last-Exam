@@ -195,3 +195,66 @@ test('invalid household ownership, dependency cycles and impossible time order r
     assert.throws(()=>kitchen(bad),{code:'invalid_seed'});
   }
 });
+
+const {schedule,mealState,editMeal}=require('../src/meals.cjs');
+const baseline=require('../fixtures/default.json');
+const serve=stamp('19:00');
+const capacities={cooks:1,burners:1,ovens:1};
+const single=(name,resource,ovenTemp,attention='passive')=>({
+  name,steps:[{name,minutes:5,attention,resource,ovenTemp}]
+});
+test('Full default catalogue, ordered names, published minutes and exact backward service',()=>{
+  const value=mealState(baseline,stamp('18:45'));
+  assert.equal(baseline.menus.length,3);
+  assert.equal(baseline.recipes.length,13);
+  assert.equal(baseline.facts.length,33);
+  assert.deepEqual(value.meal.dishes[0].steps.map(s=>[s.name,s.minutes]),
+    [['Preheat oven to 425°',12],['Season fillets',5],['Roast',13],['Rest',3]]);
+  assert.equal(value.library.length,1);
+  const meal={...value.meal,dishes:value.meal.dishes.slice(0,3)};
+  const result=schedule(meal,value.kitchen,serve);
+  assert.equal(result.serveAt,serve);
+  sameTime(result.rows[0].startAt,stamp('18:24'));
+  assert.equal(result.rows.filter(r=>r.startAt<=new Date(stamp('18:45')).toISOString() &&
+    r.endAt>new Date(stamp('18:45')).toISOString()).length,3);
+  for(const r of result.rows){
+    const next=result.rows.find(n=>n.d===r.d && n.i===r.i+1);
+    assert.equal(Date.parse(r.endAt)+r.hold*60000,Date.parse(next?.startAt||serve));
+  }
+});
+test('Common oven temperatures share, different temperatures contend, zero equipment warns',()=>{
+  const plan=(dishes,k=capacities)=>schedule({name:'Bake',dishes},k,serve);
+  const tray=single('Bake','oven',400);
+  assert.equal(plan([tray,tray]).rows[0].hold,0);
+  const hot=single('Brown','oven',425);
+  assert.equal(plan([tray,hot]).rows[0].hold,5);
+  assert.equal(plan([tray,hot],{...capacities,ovens:2}).rows[0].hold,0);
+  const pan=single('Fry','stove');
+  assert.equal(plan([pan,pan]).rows[0].hold,5);
+  assert.equal(plan([pan,tray],{...capacities,ovens:0,burners:0}).issues.length,2);
+  const mix=single('Mix','none',undefined,'active');
+  assert.equal(plan([mix,mix]).rows[0].hold,5);
+  assert.equal(plan([mix,mix],{...capacities,cooks:2}).rows[0].hold,0);
+  assert.deepEqual(plan([]).rows,[]);
+});
+test('Meal edits, saved copies, checklist and alerts survive reads without changing reported events',()=>{
+  const data=structuredClone(baseline);
+  const before=structuredClone(data.sessions);
+  const edit=(action,fields={})=>editMeal(data,{action,...fields},stamp('18:45'));
+  for(const m of data.menus)assert.equal(edit('sample',{id:m.id}).meal.dishes.length,m.recipeIds.length);
+  const saved=edit('save',{request_id:'one'}).library[0];
+  const meal={name:'Brunch',dishes:[single('Toast','oven',325)]};
+  const replace={meal,kitchen:capacities,target:serve};
+  const key=edit('replace',replace).plan.rows[0].key;
+  assert.deepEqual(edit('check',{id:key}).checked,[key]);
+  assert.equal(edit('notify').notify,true);
+  assert.deepEqual(mealState(data,stamp('18:47')).checked,[key]);
+  assert.deepEqual(edit('check',{id:key}).checked,[]);
+  assert.throws(()=>edit('replace',{...replace,kitchen:{...capacities,cooks:0}}));
+  assert.throws(()=>edit('check',{id:'bogus'}));
+  assert.equal(data.workspace.meal.name,'Brunch');
+  assert.equal(edit('load',saved).meal.name,'Taco night');
+  edit('delete',{id:saved.id});
+  assert.throws(()=>edit('load',saved));
+  assert.deepEqual(data.sessions,before);
+});

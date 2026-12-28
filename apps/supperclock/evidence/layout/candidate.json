@@ -1,9 +1,9 @@
 {
   "plan": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:63985/plan/dinner-salmon",
+    "url": "http://127.0.0.1:49173/",
     "viewport": 1440,
-    "scroll_h": 1933,
+    "scroll_h": 1716,
     "top": {
       "h": 145,
       "bg": "rgb(36, 77, 64)"
@@ -13,21 +13,17 @@
     },
     "columns": {
       "n": 1,
-      "w": 1015
+      "w": 1027
     },
     "content": {
       "x": 201,
-      "w": 1015
+      "w": 1027
     },
-    "cards": {
-      "cols": 3,
-      "w": 339,
-      "h": 102
-    },
+    "cards": null,
     "rows": {
-      "w": 1038,
-      "h": 48,
-      "cells": 3
+      "w": 1080,
+      "h": 260,
+      "cells": 10
     },
     "pictures": 0,
     "type": {
@@ -40,11 +36,11 @@
     },
     "shot": "shots-candidate/plan-64879f7d6b960a01909762d911a32d4582c20010c5641ee90278b644a9e3b525.jpg"
   },
-  "timeline": {
+  "library": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:63985/timeline/dinner-salmon",
+    "url": "http://127.0.0.1:49173/",
     "viewport": 1440,
-    "scroll_h": 1604,
+    "scroll_h": 1874,
     "top": {
       "h": 145,
       "bg": "rgb(36, 77, 64)"
@@ -54,21 +50,91 @@
     },
     "columns": {
       "n": 1,
-      "w": 960
+      "w": 1027
     },
     "content": {
       "x": 201,
-      "w": 960
+      "w": 1027
     },
-    "cards": {
-      "cols": 3,
-      "w": 339,
-      "h": 102
+    "cards": null,
+    "rows": {
+      "w": 1080,
+      "h": 260,
+      "cells": 10
     },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/library-b718f1354f7247312eca086d9a024afe5fa717ddea5adeddd6f12bcf945b2e8c.jpg"
+  },
+  "shared": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/timeline",
+    "viewport": 1440,
+    "scroll_h": 1655,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 988
+    },
+    "content": {
+      "x": 201,
+      "w": 988
+    },
+    "cards": null,
     "rows": {
       "w": 1038,
-      "h": 39,
-      "cells": 6
+      "h": 48,
+      "cells": 5
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/shared-a4d26868017c0ccffe2efe50944ef4211834660cca834c6e9f86dec6a88246fa.jpg"
+  },
+  "timeline": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/timeline",
+    "viewport": 1440,
+    "scroll_h": 1590,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 988
+    },
+    "content": {
+      "x": 201,
+      "w": 988
+    },
+    "cards": null,
+    "rows": {
+      "w": 1038,
+      "h": 48,
+      "cells": 5
     },
     "pictures": 0,
     "type": {
@@ -83,9 +149,9 @@
   },
   "cook": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:63985/cook/dinner-salmon",
+    "url": "http://127.0.0.1:49173/cook",
     "viewport": 1440,
-    "scroll_h": 1780,
+    "scroll_h": 1515,
     "top": {
       "h": 145,
       "bg": "rgb(36, 77, 64)"
@@ -95,20 +161,16 @@
     },
     "columns": {
       "n": 1,
-      "w": 1014
+      "w": 616
     },
     "content": {
       "x": 201,
-      "w": 1014
+      "w": 616
     },
-    "cards": {
-      "cols": 3,
-      "w": 339,
-      "h": 138
-    },
+    "cards": null,
     "rows": {
-      "w": 1038,
-      "h": 78,
+      "w": 1080,
+      "h": 327,
       "cells": 2
     },
     "pictures": 0,
@@ -121,5 +183,149 @@
       "text": "rgb(38, 42, 36)"
     },
     "shot": "shots-candidate/cook-03fb94180aa0ff2c583d97bbb1fc6d84a6ba7df5bde3c267459bb9a9b8c9841b.jpg"
+  },
+  "checked": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/cook",
+    "viewport": 1440,
+    "scroll_h": 1430,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 616
+    },
+    "content": {
+      "x": 201,
+      "w": 616
+    },
+    "cards": null,
+    "rows": {
+      "w": 1038,
+      "h": 78,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/checked-e61a3d78c65133c7260c43e719d97c46e16bd50c64ee7800536cf14c6407a617.jpg"
+  },
+  "empty": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/plan",
+    "viewport": 1440,
+    "scroll_h": 900,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1025
+    },
+    "content": {
+      "x": 199,
+      "w": 1025
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/empty-2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d.jpg"
+  },
+  "holds": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/timeline",
+    "viewport": 1440,
+    "scroll_h": 1928,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 953
+    },
+    "content": {
+      "x": 201,
+      "w": 953
+    },
+    "cards": null,
+    "rows": {
+      "w": 1038,
+      "h": 48,
+      "cells": 5
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/holds-3b97260d76d3d7dfa0c66ca08ec5ac15c5ffaa595e654e3deb1b70565ed25b9c.jpg"
+  },
+  "served": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:49173/cook",
+    "viewport": 1440,
+    "scroll_h": 1040,
+    "top": {
+      "h": 145,
+      "bg": "rgb(36, 77, 64)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 645
+    },
+    "content": {
+      "x": 201,
+      "w": 645
+    },
+    "cards": null,
+    "rows": {
+      "w": 1038,
+      "h": 78,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 15,
+      "heading_px": 44
+    },
+    "palette": {
+      "page_bg": "rgb(242, 238, 226)",
+      "text": "rgb(38, 42, 36)"
+    },
+    "shot": "shots-candidate/served-8fe88bf015b53b37b5fa84dc726cd93aacca97f601185be11f5fb74fa3d77802.jpg"
   }
 }

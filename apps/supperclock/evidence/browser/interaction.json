@@ -1,5 +1,5 @@
 {
-  "browser": "158.0.8127.109",
+  "browser": "159.0.8154.113",
   "run": "supperclock-browser",
   "account": "sc-mina",
   "viewport": [
@@ -14,11 +14,10 @@
     "Real pages, Back, Forward and reload recover the selected dinner",
     "MCP extension persists in the GUI, GUI extension persists in MCP",
     "Edit, preview and discard a revised dinner, recover after stale confirmation",
-    "Recipe picker, local photos, duration override and new meal confirmation",
+    "Recipe picker, duration override and new meal confirmation",
     "Correct an observed start and compare the cooking log against MCP history",
     "Due acknowledgement, finish, readiness and serving share the same clock and data",
     "Mobile direct links preserve the same record without document overflow",
-    "Inspect published nutrition, menu membership, safety references and photograph credits",
     "Drop an unstarted dish and reject a conflicting drop of a started dish",
     "Observer can read and preview while writes are denied by the business policy"
   ],
@@ -36,7 +35,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.extend_timer",
-      "requestId": "web-50990605-770b-4e63-8b20-6444fcf217e1",
+      "requestId": "web-4077550a-9aef-45be-a82c-8e30b74dce78",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -56,7 +55,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.confirm_plan",
-      "requestId": "web-b7b39964-7911-41de-9335-3a09dcfc40bb",
+      "requestId": "web-2bd063e5-e27e-4f62-a7fd-1c05f86b5eed",
       "status": "stale_version",
       "version": {
         "epoch": 2,
@@ -66,7 +65,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.confirm_plan",
-      "requestId": "web-545419a2-a042-4d23-a0cc-5bb2ca020bb0",
+      "requestId": "web-b064714e-3feb-4a5c-b8d9-11d7d84bd37e",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -76,7 +75,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.confirm_plan",
-      "requestId": "web-6aff3faf-0879-4e85-956a-fa8a778657bb",
+      "requestId": "web-58628b68-1833-4ba0-a7ff-c184df7ffd67",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -86,7 +85,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.cancel_session",
-      "requestId": "web-03ee7aa5-f859-4036-8f04-bdb8d2abebff",
+      "requestId": "web-0dedcd04-d297-49f3-b8bb-6e39144647c4",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -96,7 +95,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.report_step",
-      "requestId": "web-4cbf654f-0c2b-4a22-9f04-6dd638dece6f",
+      "requestId": "web-74931610-eb54-4270-af89-74a0735036cd",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -106,7 +105,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.acknowledge_timer",
-      "requestId": "web-a1d5feac-3890-46a9-9948-77a5e223a4c5",
+      "requestId": "web-a25a88a6-5563-4d49-aaee-c240a09c1cfe",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -116,7 +115,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.report_step",
-      "requestId": "web-79878e52-84d6-4363-83f2-d21bf64c055f",
+      "requestId": "web-4b84f854-5948-46ec-88d2-425f6ba7ea87",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -126,7 +125,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.report_step",
-      "requestId": "web-1989015c-e5d5-4e4d-aa27-340e517e6aca",
+      "requestId": "web-1d890297-7d96-4a73-9448-81110a75ad6e",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -136,7 +135,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.report_step",
-      "requestId": "web-5c2c62f9-3985-4329-a8a5-8c3671c701b1",
+      "requestId": "web-df996d8b-db9a-4294-bf62-ee19de6f6cfe",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -146,7 +145,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.report_step",
-      "requestId": "web-cf7677dc-f234-46b3-a055-fcf945ce07aa",
+      "requestId": "web-2495e5ce-12eb-4d28-8029-58ed04b9ecb2",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -156,7 +155,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.mark_ready",
-      "requestId": "web-7703b1d3-24e4-4e7b-b6b3-1de943128405",
+      "requestId": "web-b7fbfeba-3d8f-4c06-80ca-cd2398bb6f03",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -166,7 +165,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.record_serving",
-      "requestId": "web-45bf1c2b-4254-4763-ac3c-248d2349a452",
+      "requestId": "web-665f8118-9692-4bc0-b11f-7be34b4abb45",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -176,7 +175,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.confirm_plan",
-      "requestId": "web-b36c5d0a-9a95-4a62-98fb-a32bcdf642ff",
+      "requestId": "web-f4199915-8eb5-4899-86fc-17198815da11",
       "status": "committed",
       "version": {
         "epoch": 2,
@@ -186,7 +185,7 @@
     {
       "origin": "GUI",
       "operation": "supperclock.drop_dish",
-      "requestId": "web-8dfa6683-e8fe-447b-83db-2d4e1fa32eec",
+      "requestId": "web-c47aed12-ad60-4c07-af24-404124e95f17",
       "status": "committed",
       "version": {
         "epoch": 2,

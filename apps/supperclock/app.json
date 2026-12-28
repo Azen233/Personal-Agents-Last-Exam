@@ -16,7 +16,7 @@
     "events": "schemas/events.schema.json"
   },
   "fixtures": {
-    "seed": "fixtures/minimal.json",
+    "seed": "fixtures/default.json",
     "binding": "fixtures/binding.json",
     "policies": "fixtures/policies.json"
   },
@@ -35,7 +35,7 @@
     "real_delivery": false
   },
   "limitations": [
-    "One cook and at most three dishes per session. Household observations are simulated; physical actions require a cook report."
+    "Household reports are fictional. Scheduled checkmarks and physical observations are separate."
   ],
   "resources": {
     "catalog": "contribution/assets.catalog.json",

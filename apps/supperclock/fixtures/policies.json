@@ -21,7 +21,8 @@
       "supperclock.drop_dish",
       "supperclock.cancel_session",
       "supperclock.mark_ready",
-      "supperclock.record_serving"
+      "supperclock.record_serving",
+      "supperclock.edit_meal"
     ],
     "constraints": {}
   }

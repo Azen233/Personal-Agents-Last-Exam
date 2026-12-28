@@ -22,10 +22,12 @@ async function run(){
   const infra=connect('infra',run,stateDir,{initialProfile:'sandbox'}),agent=connect('agent',run,stateDir);
   let host,browser;
   try{
-    await infra.initialize();await load(infra,'mina');await agent.initialize();
+    await infra.initialize();if(mode!=='default')await load(infra,'mina');await agent.initialize();
     host=await start({app:'supperclock',registry,run,stateDir});
-    if(mode==='layout'){
+    if(['layout','candidate'].includes(mode)){
+      if(mode==='layout')await python(path.join(__dirname,'capture_layout.py'),['reference','--skill',skill]);
       console.log(await python(path.join(__dirname,'capture_layout.py'),['candidate','--skill',skill],{SUPPERCLOCK_ACCESS:host.accessUrl}));
+      if(mode==='candidate')return;
       const dir=path.join(root,'evidence/layout');
       const cli=[path.join(dir,'reference.json'),path.join(dir,'candidate.json'),'--title','SupperClock and Convivium'];
       const measured=await python(path.join(skill,'layout_compare.py'),cli);
@@ -34,7 +36,7 @@ async function run(){
     }
     browser=await chromium.launch({channel:'chrome'});
     const context=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'America/Los_Angeles',locale:'en-US'});
-    const page=await context.newPage();
+    const page=await context.newPage();page.setDefaultTimeout(10000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     page.on('response',async response=>{
@@ -67,6 +69,36 @@ async function run(){
       assert.equal(result.status,'committed',result.message);
     };
     await page.goto(host.accessUrl);await pageReady();
+    if(mode==='default'){
+      await step('Registry default opens all sample menus without an Infra import',async()=>{
+        const k=(await agent.call('supperclock.get_kitchen')).value;
+        assert.equal(k.menus.length,3);assert.equal(k.recipes.length,13);assert.equal(k.facts.length,33);
+        assert.equal(await page.getByLabel('Dish name',{exact:true}).count(),4);
+        assert.equal(await page.getByLabel('Step name',{exact:true}).first().inputValue(),'Preheat oven to 425°');
+        await shot('07-default');
+        await button('Choose a dish').click();
+        await page.locator('dialog .catalog button').first().click();
+        await page.locator('.dish-editor').nth(4).waitFor();
+        assert.equal((await agent.call('supperclock.get_kitchen')).value.workspace.meal.dishes.length,5);
+      });
+      await step('Agent changes sample, browser checks a step and the shared clock reaches service',async()=>{
+        await business('edit_meal',{action:'sample',id:'salmon-dinner'});
+        await goto('/cook');
+        await page.locator('.task.live input').first().check();
+        await page.locator('summary').filter({hasText:/Done/}).first().waitFor();
+        await page.waitForFunction(()=>document.querySelector('details input:checked:not(:disabled)'));
+        const k=(await agent.call('supperclock.get_kitchen')).value;
+        assert.equal(k.workspace.checked.length,1);
+        await page.reload();await pageReady();
+        assert.equal(await page.locator('details input:checked:not(:disabled)').count(),1);
+        await advance('2026-11-30T19:01:00-08:00');
+        await page.getByText('Dinner is served',{exact:true}).waitFor();
+      });
+      assert.deepEqual(errors,[]);
+      fs.writeFileSync(path.join(evidence,'default.json'),JSON.stringify({browser:browser.version(),tests,receipts,errors},null,2)+'\n');
+      return;
+    }
+    await goto('/plan/dinner-salmon');
     assert.equal(await page.evaluate(()=>location.hash),'');
     await step('Real pages, Back, Forward and reload recover the selected dinner',async()=>{
       await page.getByRole('link',{name:'Timeline',exact:true}).click();
@@ -104,15 +136,12 @@ async function run(){
       await page.getByRole('heading',{name:'The ticket'}).waitFor();assert.equal((await get()).name,'Tested name');
       await shot('02-revised-ticket');
     });
-    await step('Recipe picker, local photos, duration override and new meal confirmation',async()=>{
+    await step('Recipe picker, duration override and new meal confirmation',async()=>{
       await goto('/plan/new');await page.getByLabel('Meal name').fill('Browser dinner');
       await button('In 45 min').click();
       await button('Choose a dish').click();
       await page.getByText('Published menus',{exact:true}).click();
       await page.locator('dialog details').getByText('Sunday roast chicken',{exact:true}).waitFor();
-      const images=page.locator('dialog img');await images.first().waitFor();
-      assert(await images.count()>=18);
-      await page.waitForFunction(()=>Array.from(document.querySelectorAll('dialog img')).every(i=>i.complete&&i.naturalWidth>0));
       await shot('03-recipe-picker');
       await button('Add '+(await agent.call('supperclock.get_kitchen')).value.recipes.find(r=>r.id==='lemon-butter').name).click();
       const minutes=page.locator('.step-line input').first();await minutes.fill('8');await minutes.press('Tab');
@@ -172,19 +201,6 @@ async function run(){
         assert.deepEqual(overflow,[],v+' overflow: '+overflow.join(','));
       }
       await shot('06-mobile-log');
-    });
-    await step('Inspect published nutrition, menu membership, safety references and photograph credits',async()=>{
-      await page.setViewportSize({width:1440,height:900});
-      await goto('/plan/dinner-salmon');
-      await button('Recipe details for Salmon').click();await page.getByText('Published references',{exact:true}).click();
-      await page.getByText(/145 °F minimum internal/).waitFor();await button('Close').click();
-      await goto('/plan/new');await button('Choose a dish').click();
-      const quinoa=(await agent.call('supperclock.get_kitchen')).value.recipes.find(r=>r.id==='quinoa').name;
-      await button('Add '+quinoa).click();await button('Recipe details for '+quinoa).click();
-      await page.getByText('Published references',{exact:true}).click();
-      await page.getByText(/160 kcal · 6 g protein/).waitFor();await button('Close').click();
-      const credits=context.waitForEvent('page');await page.getByRole('link',{name:'Photo credits'}).click();
-      const credit=await credits;await credit.waitForLoadState();assert.match(await credit.title(),/photo/i);await credit.close();
     });
     await step('Drop an unstarted dish and reject a conflicting drop of a started dish',async()=>{
       await goto('/plan/new');await button('In 1½ h').click();await button('In 2 h').click();

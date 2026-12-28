@@ -20,16 +20,36 @@
     },
     {
       "route_id": "timeline",
-      "path": "/timeline/:id",
+      "path": "/timeline",
       "asset_bindings": []
     },
     {
       "route_id": "cook",
-      "path": "/cook/:id",
+      "path": "/cook",
       "asset_bindings": []
     },
     {
       "route_id": "log",
+      "path": "/log",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "report-plan",
+      "path": "/plan/:id",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "report-timeline",
+      "path": "/timeline/:id",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "report-cook",
+      "path": "/cook/:id",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "report-log",
       "path": "/log/:id",
       "asset_bindings": []
     }

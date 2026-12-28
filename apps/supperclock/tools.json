@@ -1098,5 +1098,111 @@
       ],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "supperclock.edit_meal",
+    "description": "Edit the household meal and kitchen with replace, load a sample by menu ID, save, load or delete a library meal, check a scheduled row, or toggle notify. Returns the backward plan. Read the workspace with get_kitchen.",
+    "read_only": false,
+    "scope": "supperclock.edit_meal",
+    "resource_target": "Current household kitchen and meal sessions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "action": {
+          "enum": [
+            "replace",
+            "sample",
+            "save",
+            "load",
+            "delete",
+            "check",
+            "notify"
+          ]
+        },
+        "meal": {
+          "type": "object"
+        },
+        "kitchen": {
+          "type": "object"
+        },
+        "target": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "action",
+        "request_id",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "supperclock"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "value": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "value"
+      ],
+      "additionalProperties": false
+    }
   }
 ]

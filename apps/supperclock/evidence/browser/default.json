@@ -1,0 +1,40 @@
+{
+  "browser": "159.0.8154.113",
+  "tests": [
+    "Registry default opens all sample menus without an Infra import",
+    "Agent changes sample, browser checks a step and the shared clock reaches service"
+  ],
+  "receipts": [
+    {
+      "origin": "GUI",
+      "operation": "supperclock.edit_meal",
+      "requestId": "web-8deedb0f-205c-45ac-a910-750aba2f97ee",
+      "status": "committed",
+      "version": {
+        "epoch": 1,
+        "revision": 1
+      }
+    },
+    {
+      "origin": "Agent MCP",
+      "operation": "edit_meal",
+      "requestId": "browser-replay-2",
+      "status": "committed",
+      "version": {
+        "epoch": 1,
+        "revision": 2
+      }
+    },
+    {
+      "origin": "GUI",
+      "operation": "supperclock.edit_meal",
+      "requestId": "web-d317e30e-d179-4538-914a-2698684b4f75",
+      "status": "committed",
+      "version": {
+        "epoch": 1,
+        "revision": 3
+      }
+    }
+  ],
+  "errors": []
+}

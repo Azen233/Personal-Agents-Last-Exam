@@ -3,7 +3,7 @@
   "runtime_version": "1.6.0",
   "core_api_version": "1.2.0",
   "node": "v22.23.5",
-  "verified_at": "2026-12-15T01:13:12.533Z",
+  "verified_at": "2026-12-28T07:47:02.319Z",
   "passed": true,
   "stages": [
     {
@@ -14,7 +14,7 @@
         "runtime/build-contracts.cjs",
         "--check"
       ],
-      "duration_ms": 54,
+      "duration_ms": 64,
       "exit_code": 0,
       "log": "contracts.log"
     },
@@ -25,7 +25,7 @@
         "node",
         "runtime/contracts/tests.cjs"
       ],
-      "duration_ms": 88,
+      "duration_ms": 115,
       "exit_code": 0,
       "log": "contract-rules.log"
     },
@@ -37,7 +37,7 @@
         "--test",
         "runtime/tests/loader.test.cjs"
       ],
-      "duration_ms": 1332,
+      "duration_ms": 1707,
       "exit_code": 0,
       "log": "loader-and-compatibility.log"
     },
@@ -49,7 +49,7 @@
         "--test",
         "runtime/tests/extensibility.test.cjs"
       ],
-      "duration_ms": 497,
+      "duration_ms": 612,
       "exit_code": 0,
       "log": "extensibility.log"
     },
@@ -61,7 +61,7 @@
         "--test",
         "runtime/tests/clock.test.cjs"
       ],
-      "duration_ms": 942,
+      "duration_ms": 1390,
       "exit_code": 0,
       "log": "clock-contract.log"
     },
@@ -71,9 +71,9 @@
       "command": [
         "node",
         "examples/workflows/session-time/run.cjs",
-        "/tmp/supperclock-suite-22-BROI18/reports/session-time.json"
+        ".artifacts/session-time.json"
       ],
-      "duration_ms": 1615,
+      "duration_ms": 3015,
       "exit_code": 0,
       "log": "session-time.log"
     },
@@ -87,9 +87,9 @@
         "--app",
         "examples/apps/mail",
         "--output",
-        "/tmp/supperclock-suite-22-BROI18/reports/mail.json"
+        ".artifacts/mail.json"
       ],
-      "duration_ms": 1754,
+      "duration_ms": 2733,
       "exit_code": 0,
       "log": "mail-public-verification.log"
     },
@@ -103,9 +103,9 @@
         "--app",
         "examples/apps/calendar",
         "--output",
-        "/tmp/supperclock-suite-22-BROI18/reports/calendar.json"
+        ".artifacts/calendar.json"
       ],
-      "duration_ms": 883,
+      "duration_ms": 1285,
       "exit_code": 0,
       "log": "calendar-public-verification.log"
     },
@@ -116,7 +116,7 @@
         "node",
         "runtime/tests/core-behavior.cjs"
       ],
-      "duration_ms": 1524,
+      "duration_ms": 4156,
       "exit_code": 0,
       "log": "core-business-and-mcp.log"
     },
@@ -127,7 +127,7 @@
         "node",
         "runtime/tests/assets.cjs"
       ],
-      "duration_ms": 1450,
+      "duration_ms": 2339,
       "exit_code": 0,
       "log": "assets.log"
     },
@@ -138,7 +138,7 @@
         "node",
         "runtime/tests/platform-access.cjs"
       ],
-      "duration_ms": 151,
+      "duration_ms": 183,
       "exit_code": 0,
       "log": "platform-access.log"
     },
@@ -149,7 +149,7 @@
         "node",
         "runtime/tests/app-logging.cjs"
       ],
-      "duration_ms": 1916,
+      "duration_ms": 2537,
       "exit_code": 0,
       "log": "app-diagnostics.log"
     },
@@ -160,7 +160,7 @@
         "node",
         "runtime/messaging/tests/test_contract.cjs"
       ],
-      "duration_ms": 594,
+      "duration_ms": 953,
       "exit_code": 0,
       "log": "messaging-directions.log"
     },
@@ -171,7 +171,7 @@
         "node",
         "runtime/messaging/tests/test_messaging.cjs"
       ],
-      "duration_ms": 937,
+      "duration_ms": 1652,
       "exit_code": 0,
       "log": "messaging-delivery.log"
     },
@@ -181,9 +181,9 @@
       "command": [
         "node",
         "runtime/messaging/tests/test_time_trace.cjs",
-        "/tmp/supperclock-suite-22-BROI18/reports/time-trace.json"
+        ".artifacts/time-trace.json"
       ],
-      "duration_ms": 2685,
+      "duration_ms": 5259,
       "exit_code": 0,
       "log": "time-tracing.log"
     },
@@ -194,7 +194,7 @@
         "node",
         "runtime/tests/mail-to-mail.cjs"
       ],
-      "duration_ms": 7095,
+      "duration_ms": 11662,
       "exit_code": 0,
       "log": "mail-to-mail.log"
     },
@@ -205,7 +205,7 @@
         "node",
         "examples/workflows/delivery-to-mail/run.cjs"
       ],
-      "duration_ms": 652,
+      "duration_ms": 761,
       "exit_code": 0,
       "log": "delivery-to-mail.log"
     },
@@ -216,7 +216,7 @@
         "node",
         "runtime/tests/non-mail-routing.cjs"
       ],
-      "duration_ms": 536,
+      "duration_ms": 645,
       "exit_code": 0,
       "log": "non-mail-route.log"
     },
@@ -227,7 +227,7 @@
         "node",
         "runtime/tests/attachments.cjs"
       ],
-      "duration_ms": 3393,
+      "duration_ms": 4881,
       "exit_code": 0,
       "log": "attachment-safety.log"
     },
@@ -238,7 +238,7 @@
         "node",
         "examples/workflows/attachments/run.cjs"
       ],
-      "duration_ms": 1365,
+      "duration_ms": 2877,
       "exit_code": 0,
       "log": "attachment-workflow.log"
     },
@@ -249,7 +249,7 @@
         "node",
         "runtime/tests/personal-apps.cjs"
       ],
-      "duration_ms": 20310,
+      "duration_ms": 37368,
       "exit_code": 0,
       "log": "personal-apps.log"
     },
@@ -261,7 +261,7 @@
         "--test",
         "runtime/web/host.test.cjs"
       ],
-      "duration_ms": 4715,
+      "duration_ms": 13517,
       "exit_code": 0,
       "log": "business-web-host.log"
     }

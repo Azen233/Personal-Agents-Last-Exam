@@ -2,14 +2,13 @@
   "read": {
     "name": "supperclock.get_session",
     "args": {
-      "id": "dinner-7"
+      "id": "dinner-salmon"
     }
   },
   "write": {
-    "name": "supperclock.drop_dish",
+    "name": "supperclock.edit_meal",
     "args": {
-      "id": "dinner-7",
-      "recipeId": "demo-greens"
+      "action": "save"
     }
   }
 }

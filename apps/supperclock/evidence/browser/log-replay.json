@@ -3,7 +3,7 @@
   "planned": {
     "recipeId": "salmon",
     "stepId": "salmon-3",
-    "name": "Bake the fillets",
+    "name": "Roast",
     "minutes": 17,
     "attended": false,
     "equipment": [
@@ -42,7 +42,7 @@
   "receipt": {
     "origin": "GUI",
     "operation": "supperclock.report_step",
-    "requestId": "web-4cbf654f-0c2b-4a22-9f04-6dd638dece6f",
+    "requestId": "web-74931610-eb54-4270-af89-74a0735036cd",
     "status": "committed",
     "version": {
       "epoch": 2,

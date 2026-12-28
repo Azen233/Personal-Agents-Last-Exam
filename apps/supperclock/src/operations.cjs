@@ -1,7 +1,7 @@
 'use strict';
 const {time, iso, MINUTE, fail, find, getSession, getStep, requirements, occupants, stepName, holding} = require('./model.cjs');
 const {preview} = require('./planner.cjs');
-const {menus, facts} = require('../data/catalog.json');
+const {mealState, editMeal} = require('./meals.cjs');
 
 function active(data, id, now) {
   const session = getSession(data, id, now);
@@ -140,9 +140,10 @@ function retireNotices(data, sessionId, timerId) {
 function handleTool(ctx, data, name, args) {
   const result = value => ({data, result: {value}});
   switch (name) {
+    case 'supperclock.edit_meal': return result(editMeal(data,args,ctx.virtual_now));
     case 'supperclock.get_kitchen':
       return result({accountId: data.account_id, cookId: data.owner_person_id, now: ctx.virtual_now,
-        menus, facts, equipment: data.equipment, recipes: data.recipes.map(r => ({...r, holdMinutes: holding(r),
+        menus:data.menus || [], facts:data.facts || [], workspace:mealState(data,ctx.virtual_now), equipment: data.equipment, recipes: data.recipes.map(r => ({...r, holdMinutes: holding(r),
           steps: r.steps.map(s => ({...s, name: stepName(s)}))}))});
     case 'supperclock.list_sessions': {
       const sessions = data.sessions.filter(s => s.accountId === data.account_id && s.cookId === data.owner_person_id &&

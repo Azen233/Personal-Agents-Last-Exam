@@ -35,6 +35,8 @@ async function clocksAndMeal(infra, agent) {
   await checked(agent,tool('get_session'),{id},'not_found');
   const catalog=(await checked(agent,tool('get_kitchen'))).value;
   const published=require('../data/catalog.json');
+  assert.equal(catalog.recipes.length,13);
+  assert(catalog.menus.every(m=>m.recipeIds.every(id=>catalog.recipes.some(r=>r.id===id))));
   assert.deepEqual(catalog.menus,published.menus);
   assert.deepEqual(catalog.facts,published.facts);
   const loaded = await checked(infra,'env.load_seed',{data:seed,binding,virtual_now:clock,

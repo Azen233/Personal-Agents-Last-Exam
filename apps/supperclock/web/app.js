@@ -118,21 +118,27 @@ function initializeDraft() {
 }
 async function loadPage(reset=true) {
   const requestId=++readEpoch;
+  if(wakeLock && location.pathname!=='/cook')await wakeLock.release();
   const parts=location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
   const v=parts[0]||'plan';
   if(!['plan','timeline','cook','log'].includes(v)||parts.length>2)throw Error('This dinner page does not exist.');
   const [k,ls,discovered]=await Promise.all([call('get_kitchen',{}),call('list_sessions',{}),request('/api/tools')]);
   if(requestId!==readEpoch)return;
   kitchen=k.value;sessions=ls.value.sessions;tools=new Set(discovered.tools.map(t=>t.name));
-  const i=parts[1]||(v==='log'?null:(sessions.find(s=>s.id==='dinner-salmon')||sessions.find(s=>s.status==='active'))?.id)||null;
+  const i=parts[1]||null;
   const s=i&&i!=='new'?await call('get_session',{id:i}):null;
   if(requestId!==readEpoch)return;
   view=v; id=i;session=s?.value||null;version=s?.version||k.version;
+  if(!i && v!=='log') {
+    await showWorkspace();
+    return;
+  }
   if(reset||draftFor!==id||!draft)initializeDraft();
   if(v==='log'&&Object.keys(filter).length)filterRows=(await call('list_sessions',filter)).value.sessions;
   render();
 }
 async function navigate(path,reset=true) {
+  await changes;
   if(location.pathname!==path)history.pushState({},'',path);
   try{await loadPage(reset);window.scrollTo({top:0});tell();}catch(error){appError(error);}
 }
@@ -156,6 +162,7 @@ function header() {
 }
 function render() {
   header();main.replaceChildren();main.dataset.view=view;
+  $('#views').prepend(link('Meal editor','/plan'));
   ({plan:planPage,timeline:timelinePage,cook:cookPage,log:logPage})[view]();
   main.setAttribute('data-ready','');document.title='SupperClock · '+({plan:'Plan the meal',timeline:'Timeline',cook:'Cook',log:'Cooking log'})[view];
 }
@@ -164,7 +171,7 @@ document.addEventListener('click',event=>{
   if(!a||a.target==='_blank'||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();guard(()=>navigate(a.getAttribute('href')));
 });
-window.addEventListener('popstate',()=>guard(()=>loadPage()));
+window.addEventListener('popstate',()=>guard(async()=>{await changes;await loadPage();}));
 function appError(error){main.removeAttribute('data-ready');main.replaceChildren(h2('Kitchen unavailable'),el('p',{},error.message),btn('Try again',()=>boot()),link('Return to meals','/log','button'));}
 async function boot(){
   try {
@@ -191,20 +198,7 @@ function openCatalog() {
   modal('Choose a dish',hint('Choose up to three dishes for one dinner.'),notes('Published menus',menus),grid);
 }
 function recipeDetails(r) {
-  const menus=(kitchen.menus||[]).filter(m=>m.recipeIds.includes(r.id));
-  const facts=(kitchen.facts||[]).filter(f=>f.recipeId===r.id);
-  const published=facts.map(f=>{
-    let value;
-    if(f.category==='published step')value='Step '+f.stepIndex+' · '+f.minutes+' min'+(f.ovenF?' · '+f.ovenF+' °F oven':'');
-    else if(f.minInternalF)value=f.food+' · '+f.minInternalF+' °F minimum internal temperature';
-    else if(f.category==='nutrition')value=f.serving+' ('+f.servingGrams+' g) · '+f.energyKcal+' kcal · '+f.proteinGrams+' g protein';
-    else if(f.minMinutes!==undefined)value=f.stage+' · '+f.minMinutes+(f.minMinutes!==f.maxMinutes?'–'+f.maxMinutes:'')+' min';
-    else value=Object.entries(f).filter(([k])=>!['id','recipeId','category','sourceId','sourceDate'].includes(k)).map(([k,v])=>k+' '+v).join(' · ');
-    return [f.category,value,f.sourceId+' · '+f.sourceDate];
-  });
-  modal(r.name,menus.map(m=>el('p',{class:'note'},'Menu · '+m.name)),hint('Preferred hold '+r.holdMinutes+' min.'),
-    table(['Step','Time','Equipment'],r.steps.map(s=>[s.name,s.minutes+' min',equips(s.equipment)])),
-    published.length?notes('Published references',table(['Record','Value','Source and date'],published)):null);
+  modal(r.name,table(['Step','Time','Equipment'],r.steps.map(s=>[s.name,s.minutes+' min',equips(s.equipment)])));
 }
 function recipeCards(title,ids,contents) {
   const grid=div('recipe-cards');
@@ -220,9 +214,6 @@ function savedSelect() {
     sessions.map(s=>el('option',{value:s.id},s.name+' · '+day(s.targetAt))));
   return select;
 }
-function durationOf(r,s) {
-  return draft.overrides.find(o=>o.recipeId===r&&o.stepId===s.id)?.minutes??session?.plan?.steps?.find(o=>o.recipeId===r&&o.stepId===s.id)?.minutes??s.minutes;
-}
 function editor(rid,index){
   const r=recipe(rid),stored=session?.dishes.some(d=>d.recipeId===rid&&!d.dropped);
   const editable=!session||active();
@@ -230,17 +221,17 @@ function editor(rid,index){
   const head=div('dish-head',el('span',{class:'dot','aria-hidden':'true'}),el('h3',{},r.name));
   head.append(btn('Remove',()=>stored?confirmAction('Drop '+r.name+'?', 'This removes the dish from the saved meal.', 'Drop dish',()=>update('drop_dish',{recipeId:rid},r.name+' dropped.')):
     (draft.recipeIds=draft.recipeIds.filter(i=>i!==rid),dirty(),render()),'compact quiet-btn',{disabled:!editable||started||(stored&&!has('drop_dish')),title:started?'A started dish stays in this meal.':null,'aria-label':'Remove '+r.name}));
-  const box=panel(head,div('step-grid tablehead','Step','Min','Attention','Equipment'));
+  const box=panel(head,div('step-grid tablehead',['Step','Min','Attention','Equipment'].map(x=>el('span',{},x))));
   box.className='dish-editor panel tone'+index;
   for(const step of r.steps) {
     const fixed=session?.observations.some(o=>o.recipeId===rid&&o.stepId===step.id);
-    const num=el('input',{type:'number',min:1,max:1440,step:1,value:durationOf(rid,step),disabled:fixed||!editable,'aria-label':r.name+' · '+step.name+' minutes',
+    const num=el('input',{type:'number',min:1,max:1440,step:1,value:draft.overrides.find(o=>o.recipeId===rid&&o.stepId===step.id)?.minutes??step.minutes,disabled:fixed||!editable,'aria-label':r.name+' · '+step.name+' minutes',
       onchange:()=>{if(!num.reportValidity())return;const other=draft.overrides.filter(o=>!(o.recipeId===rid&&o.stepId===step.id));
         draft.overrides=[...other,{recipeId:rid,stepId:step.id,minutes:Number(num.value)}];dirty();render();}});
     box.append(div('step-grid step-line',div('cell',step.name),num,div('cell',step.attended?'Hands-on':'Hands-off'),div('cell',equips(step.equipment))));
   }
   const history=(session?.plan?.steps||[]).filter(s=>s.recipeId===rid&&s.historyIds?.length);
-  if(history.length)box.append(notes('Timing history',history.map(s=>el('p',{class:'note'},s.name+' · '+s.minutes+' min · ',s.historyIds.map((i,n)=>[n?', ':'',link(i,route('log',i))])))));
+  if(history.length)box.append(notes('Timing history',history.map(s=>el('p',{class:'note'},s.name+' · '+s.minutes+' min · ',s.historyIds.map((i,n)=>[n?', ':'',link(mealLabel(i),route('log',i))])))));
   return box;
 }
 async function makePreview() {
@@ -267,7 +258,7 @@ function previewPanel(){
 }
 function estimate(s) {
   const ids=s.historyIds||[];
-  return ids.length?div('',s.source+' · ',ids.map((i,n)=>[n?', ':'',link(i,route('log',i))])):(s.source||'Recipe');
+  return ids.length?div('',s.source+' · ',ids.map((i,n)=>[n?', ':'',link(mealLabel(i),route('log',i))])):(s.source||'Recipe');
 }
 function planPage(){
   const editable=!session||active();
@@ -280,7 +271,6 @@ function planPage(){
   draft.recipeIds.forEach((r,i)=>main.append(editor(r,i)));
   if(editable)main.append(div('buttons',btn('Choose a dish',openCatalog,'quiet-btn'),draft.recipeIds.length===3?hint('All three dish places are filled.'):null));
   if(preview)main.append(previewPanel());
-  if(draft.recipeIds.length)main.append(recipeCards('Recipe references',draft.recipeIds,r=>small(r.steps.length+' steps · '+r.holdMinutes+' min preferred hold')));
   main.append(panel(div('headrow',h2('Saved meals'),link('View all meals',route('log',null))),sessions.slice(0,3).map(historyRow)));
 }
 function historyRow(s){
@@ -318,7 +308,7 @@ function timelinePage(){
   if(!requireSession())return;
   const p=session.plan;
   if(!p?.feasible){main.append(panel(h2('Dinner timeline'),hint('This meal has no available schedule.'),
-    (p?.conflicts||[]).map(c=>el('p',{class:'alert'},[c.reason,c.resourceId,c.stepId].filter(Boolean).join(' · '))),
+    (p?.conflicts||[]).map(c=>el('p',{class:'alert'},[c.reason,c.resourceId&&equips([c.resourceId]),c.stepId&&stepLabel(c.stepId)].filter(Boolean).join(' · '))),
     link('Open the plan',route('plan'),'button')));main.append(occupied());return;}
   const steps=p.steps.slice().sort(byStart);
   main.append(panel(div('headrow',div('metrics',metric('Start cooking',clock(steps[0]?.startAt)),metric('Total time',steps.length?mins(p.servingAt,steps[0].startAt)+' min':'—'),metric('Hands-on',sum(steps.filter(s=>s.attended).map(s=>s.minutes))+' min'),metric('Serve at',clock(p.servingAt))),link('Open cook board →',route('cook'),'button primary')),
@@ -357,7 +347,7 @@ function task(item,when,meta,actions=[],live=false){
     div('task-body',el('span',{class:'dish-label'},nameOf(item.recipeId)),el('b',{},stepOf(item.recipeId,item.stepId)),small(meta)),div('buttons',actions));
 }
 function blockedText(b) {
-  return [b.reason,b.resourceId&&equips([b.resourceId]),b.stepId&&(b.recipeId?stepOf(b.recipeId,b.stepId):b.stepId)].filter(Boolean).join(' · ');
+  return [b.reason,b.resourceId&&equips([b.resourceId]),b.stepId&&(stepLabel(b.stepId))].filter(Boolean).join(' · ');
 }
 function readiness() {
   const section=recipeCards('Ready to serve',session.dishes.map(d=>d.recipeId),r=>{
@@ -381,7 +371,7 @@ function cookPage(){
   const progress=Math.max(0,Math.min(100,100*(Date.parse(session.now)-start)/Math.max(60000,Date.parse(session.targetAt)-start)));
   const hero=panel(el('span',{class:'eyebrow'},'Serve at '+clock(session.targetAt)),el('strong',{},active()?Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0'):session.status==='served'?'Dinner served':'Meal canceled'),
     el('progress',{value:Math.round(progress),max:100,'aria-label':'Time to serving'}),div('buttons',btn('Refresh kitchen',()=>loadPage(),'compact'),link('See timeline',route('timeline'),'button compact')));
-  hero.className='hero panel';main.append(hero);
+  hero.className='hero panel'+(session.status==='served'?' served':'');main.append(hero);
   const current=active()?session.observations.filter(o=>!o.finishedAt):[];
   const now=panel(h2('Now'));now.className='now-board panel';
   if(!current.length)now.append(hint(active()?'No steps have been reported underway.':'This meal has closed.'));
@@ -408,7 +398,7 @@ function cookPage(){
   const finished=session.observations.filter(o=>o.finishedAt);
   if(finished.length)main.append(panel(notes('Done ('+finished.length+')',finished.map(o=>task(o,clock(o.finishedAt),'Started '+clock(o.startedAt)+' · Finished '+clock(o.finishedAt))))));
   const notices=session.notices.filter(n=>!n.dismissed);
-  if(notices.length)main.append(panel(h2('Timer reminders'),notices.map(n=>el('p',{class:'note'},(n.timerId||'Timer')+' · revision '+n.revision))));
+  if(notices.length)main.append(panel(h2('Timer reminders'),notices.map(n=>el('p',{class:'note'},timerLabel(n.timerId)+' · revision '+n.revision))));
   main.append(occupied(),readiness());
 }
 function filters(){
@@ -444,9 +434,262 @@ function logPage(){
   const reports=session.reports;
   main.append(panel(h2('Observation history'),reports.length?table(['Received','Dish / step','Observation','Observed at','Source'],reports.map(r=>[clock(r.receivedAt),nameOf(r.recipeId)+' · '+stepOf(r.recipeId,r.stepId),r.state,clock(r.observedAt),r.source])):hint('No individual reports were recorded for this meal.')));
   const history=session.history;
-  main.append(panel(h2('Session events'),history.length?history.map(h=>div('task',el('span',{class:'when'},clock(h.at)),div('task-body',el('b',{},h.action.replaceAll('_',' ')),small([h.recipeId&&nameOf(h.recipeId),h.stepId&&stepOf(h.recipeId,h.stepId),h.previous&&('Previous '+clock(h.previous)),h.observedAt&&('Observed '+clock(h.observedAt)),h.timerId,h.revision&&('Revision '+h.revision),h.dueAt&&('Due '+clock(h.dueAt)),h.servingAt&&('Serving '+clock(h.servingAt)),h.activeSteps?.map(s=>stepOf(s.recipeId,s.stepId)).join(', ')].filter(Boolean).join(' · '))))):hint('No additional session events.')));
+  main.append(panel(h2('Session events'),history.length?history.map(h=>div('task',el('span',{class:'when'},clock(h.at)),div('task-body',el('b',{},h.action.replaceAll('_',' ')),small([h.recipeId&&nameOf(h.recipeId),h.stepId&&stepOf(h.recipeId,h.stepId),h.previous&&('Previous '+clock(h.previous)),h.observedAt&&('Observed '+clock(h.observedAt)),h.timerId&&timerLabel(h.timerId),h.revision&&('Revision '+h.revision),h.dueAt&&('Due '+clock(h.dueAt)),h.servingAt&&('Serving '+clock(h.servingAt)),h.activeSteps?.map(s=>stepOf(s.recipeId,s.stepId)).join(', ')].filter(Boolean).join(' · '))))):hint('No additional session events.')));
 }
-boot();
 function holdingNotes(p) {
   return (p.holding||[]).map(h=>el('p',{class:h.excessMinutes?'alert':'hint'},nameOf(h.recipeId)+' · '+h.minutes+' min hold'+(h.excessMinutes?' · '+h.excessMinutes+' min past preference':'')));
 }
+
+// The editor and library are account-scoped Core state. Only display capabilities
+// (the active Wake Lock and browser clipboard) live outside the App.
+function mealLabel(i){
+  const entry=pick(sessions,i);
+  return entry?entry.name+' · '+day(entry.createdAt):'Past dinner';
+}
+function stepLabel(i){
+  return kitchen.recipes.flatMap(r=>r.steps).find(s=>s.id===i)?.name||'Previous step';
+}
+function timerLabel(i){
+  const t=session?.timers.find(t=>t.id===i);
+  return t?nameOf(t.recipeId)+' · '+stepOf(t.recipeId,t.stepId):'Kitchen timer';
+}
+const quickTarget=n=>new Date(Math.ceil((Date.parse(kitchen.now)+n*60000)/300000)*300000).toISOString();
+let work, wakeLock, changes=Promise.resolve(), editing=0;
+function saveChange(action,extra={},paint=true) {
+  const args=structuredClone({action,...extra});
+  const serial=++editing;
+  changes=changes.then(async()=>{
+    const result=await write('edit_meal',args);
+    kitchen.workspace=result;
+    if(serial!==editing)return;
+    if(!paint){work.plan=result.plan;work.estimates=result.estimates;return;}
+    work=result;
+    if(paint && !id && view!=='log')drawMeal();
+  }).catch(async error=>{
+    tell(error.message,true);
+    await loadPage();
+  });
+  return changes;
+}
+function replaceMeal(paint=true){
+  const {meal,kitchen,target}=work;
+  return saveChange('replace',{meal,kitchen,target},paint);
+}
+function changeControl(text,obj,field,type='text',min=0,max=120) {
+  const input=el('input',{type,'aria-label':text,value:obj[field],maxLength:120,
+    ...(type==='number'?{min,max,required:true}:{}),disabled:!has('edit_meal')});
+  input.addEventListener('change',()=>{
+    if(!input.checkValidity()){input.value=obj[field];tell('Choose a value between '+min+' and '+max+'.',true);return;}
+    obj[field]=type==='number'?Number(input.value):input.value;
+    replaceMeal(false);
+  });
+  return input;
+}
+function choose(text,obj,field,options){
+  const select=el('select',{'aria-label':text,disabled:!has('edit_meal')},
+    options.map(([value,name])=>el('option',{value},name)));
+  select.value=obj[field];
+  select.onchange=()=>{
+    obj[field]=select.value;
+    if(field==='resource'){
+      if(select.value==='oven')obj.ovenTemp??=350;
+      else delete obj.ovenTemp;
+    }
+    replaceMeal();
+  };
+  return select;
+}
+const blankStep=()=>({name:'',minutes:10,resource:'none',attention:'active'});
+function recipeEditor(dish,d){
+  const action=(name,caption,fn,disabled=false)=>btn(caption,async()=>{fn();await replaceMeal();},'compact',
+    {'aria-label':name,disabled:disabled||!has('edit_meal')});
+  const head=div('dish-head',el('span',{class:'dot'}),changeControl('Dish name',dish,'name'),
+    action('Remove '+(dish.name||'dish'),'✕',()=>work.meal.dishes.splice(d,1)));
+  const labels=['Step','Min','Attention','Equipment',''].map(t=>el('span',{},t));
+  const box=panel(head,div('fields tablehead',labels));
+  box.className='panel dish-editor tone'+d%3;
+  dish.steps.forEach((step,i)=>{
+    const move=delta=>dish.steps.splice(i+delta,0,...dish.steps.splice(i,1));
+    box.append(div('fields step-line',changeControl('Step name',step,'name'),
+      changeControl('Minutes',step,'minutes','number',1,480),
+      choose('Attention',step,'attention',[['active','Hands-on'],['passive','Hands-off']]),
+      div('appliance',choose('Equipment',step,'resource',[['none','No equipment'],['stove','Burner'],['oven','Oven']]),
+        step.resource==='oven'?changeControl('Oven temperature °F',step,'ovenTemp','number',150,550):null),
+      div('order',action('Move step up','↑',()=>move(-1),i===0),
+        action('Move step down','↓',()=>move(1),i===dish.steps.length-1),
+        action('Remove step','✕',()=>dish.steps.splice(i,1)))));
+  });
+  box.append(action('Add step','+ Add step',()=>dish.steps.push(blankStep())));
+  const matches=work.estimates.filter(e=>e.d===d);
+  if(matches.length)box.append(notes('Timing history',matches.map(e=>el('p',{class:'note'},
+    dish.steps[e.i]?.name,' · Estimate '+e.minutes+' min · ',e.historyIds.map(i=>link(mealLabel(i),'/log/'+i+'','history-link'))))));
+  return box;
+}
+async function copyShare() {
+  await changes;
+  const bytes=new TextEncoder().encode(JSON.stringify({v:1,meal:work.meal,kitchen:work.kitchen}));
+  const data=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const url=location.origin+'/plan#m='+data;
+  try {await navigator.clipboard.writeText(url);tell('Share link copied.');}
+  catch {modal('Copy share link',el('input',{value:url,readonly:true,'aria-label':'Share link'}));dialog.querySelector('input').select();}
+}
+async function showWorkspace(){
+  work=kitchen.workspace;
+  if(location.hash.startsWith('#m=')){
+    const raw=location.hash.slice(3);
+    history.replaceState({},'',location.pathname);
+    try {
+      const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+      const data=JSON.parse(new TextDecoder().decode(bytes));
+      if(data.v!==1||!data.meal||!data.kitchen)throw Error('Invalid link');
+      work=await write('edit_meal',{action:'replace',meal:data.meal,kitchen:data.kitchen,target:quickTarget(90)});
+      history.replaceState({},'','/timeline');view='timeline';tell('Loaded a shared meal. Edits stay in this kitchen. ');
+      $('#notice').append(btn('Dismiss',()=>tell(),'compact'));
+    }catch{tell('Could not open this shared meal. Check the link and kitchen access.',true);}
+  }
+  drawMeal();
+}
+function addDishDialog(){
+  const all=kitchen.menus.flatMap(menu=>menu.recipeIds.map(r=>{
+    const dish=recipe(r);
+    return {label:menu.name,dish:{name:dish.name,steps:dish.steps.map(s=>({
+      name:s.name,minutes:s.minutes,attention:s.attended?'active':'passive',resource:s.sourceEquipment,
+      ...(s.ovenF?{ovenTemp:s.ovenF}:{})}))}};
+  }));
+  for(const entry of work.library)for(const dish of entry.meal.dishes)all.push({label:entry.meal.name,dish});
+  modal('Choose a dish',div('catalog',all.map(({label,dish})=>btn([dish.name,small(label)],()=>{
+    work.meal.dishes.push(structuredClone(dish));dialog.close();return replaceMeal();
+  }))));
+}
+function planEditor(){
+  const select=el('select',{'aria-label':'Load a sample meal',disabled:!has('edit_meal')},
+    el('option',{value:'',disabled:true,selected:true},'Load a sample…'),kitchen.menus.map(m=>el('option',{value:m.id},m.name)));
+  select.onchange=()=>saveChange('sample',{id:select.value});
+  const blocked=!has('edit_meal');
+  const tools=div('buttons',select,btn('Save to library',()=>saveChange('save'),'',{disabled:blocked}),
+    btn('Copy share link',copyShare),link('See the timeline →','/timeline','button primary'));
+  const counts=['cooks','burners','ovens'].map(k=>label(k[0].toUpperCase()+k.slice(1),changeControl(k[0].toUpperCase()+k.slice(1),work.kitchen,k,'number',k==='cooks'?1:0,{cooks:6,burners:8,ovens:3}[k])));
+  const name=changeControl('Meal name',work.meal,'name');name.className='meal-name';
+  main.append(panel(div('toolbar',name,tools),div('kitchen',el('span',{class:'eyebrow'},'Your kitchen'),counts,
+    small('Hands-on steps need a cook. Ovens can share a temperature.'))));
+  work.meal.dishes.forEach((dish,d)=>main.append(recipeEditor(dish,d)));
+  const buttons=div('buttons',btn('+ Add a dish',()=>{
+    work.meal.dishes.push({name:'',steps:[]});return replaceMeal();
+  },work.meal.dishes.length?'':'primary',{disabled:blocked}),btn('Choose a dish',addDishDialog,'',{disabled:blocked}));
+  if(work.meal.dishes.length)main.append(buttons);
+  else main.append(div('empty-meal panel',hint('No dishes yet. Add one, or load a sample dinner above.'),buttons));
+  if(work.library.length)main.append(panel(h2('Saved meals'),work.library.map(item=>div('history-row',
+    div('task-body',el('b',{},item.meal.name||'Untitled meal'),small(item.meal.dishes.length+' dishes · saved '+day(item.savedAt))),
+    btn('Load',()=>saveChange('load',{id:item.id}),'compact',{disabled:blocked}),
+    btn('✕',()=>saveChange('delete',{id:item.id}),'compact',{'aria-label':'Delete '+item.meal.name,disabled:blocked})))));
+}
+function showTimeline(){
+  const {rows,issues,serveAt}=work.plan;
+  if(!rows.length){main.append(panel(hint('Add a dish and a step to see the timeline.'),link('Plan the meal','/plan')));return;}
+  const first=rows[0].startAt,total=mins(serveAt,first);
+  main.append(panel(div('headrow',div('metrics',metric('First move',clock(first)),metric('Total time',total+' min'),
+    metric('Hands-on',sum(rows.filter(s=>s.attention==='active').map(s=>s.minutes))+' min'),metric('Serve',clock(serveAt))),
+    link('Start cooking →','/cook','button primary'))));
+  if(issues.length)main.append(panel(h2('Heads up'),issues.map(x=>el('p',{class:'alert'},x))));
+  const chart=div('chart-inner',div('axis',el('span'),div('axis-labels',[0,.25,.5,.75,1].map(f=>small(clock(Date.parse(first)+total*f*60000))))));
+  work.meal.dishes.forEach((dish,d)=>{
+    const strip=div('strip serve-line');
+    for(const row of rows.filter(x=>x.d===d)){
+      const bar=el('span',{class:'bar'+(row.attention==='active'?' attended':''),title:row.name+' · '+clock(row.startAt)+'–'+clock(row.endAt)},row.name);
+      bar.style.left=100*mins(row.startAt,first)/total+'%';
+      bar.style.width=100*row.minutes/total+'%';strip.append(bar);
+      if(row.hold){
+        const tail=el('span',{class:'tail',title:'Hold '+row.hold+' min'});
+        tail.style.left=100*mins(row.endAt,first)/total+'%';tail.style.width=100*row.hold/total+'%';strip.append(tail);
+      }
+    }
+    chart.append(div('lane tone'+d%3,div('lane-name',dish.name),strip));
+  });
+  main.append(panel(div('legend',tag('Hands-on'),tag('Hands-off'),tag('Hold')),div('chart',chart)));
+  main.append(panel(div('headrow',h2('The ticket'),btn('Print',()=>window.print(),'compact')),
+    rows.map(row=>div('ticket tone'+row.d%3,rawTime(row.startAt),el('b',{},row.dish||'Dish'),el('span',{},row.name||'Step'),
+      tag(row.minutes+' min'),row.resource==='stove'?tag('burner'):row.resource==='oven'?tag((row.ovenTemp??350)+'°'):null,
+      row.attention==='passive'?tag('hands-free'):null,row.hold?tag('then hold '+row.hold+' min'):null)),
+    div('ticket serve',rawTime(serveAt),el('b',{},'Serve everything'))));
+  main.append(panel(h2('Holding at service'),work.meal.dishes.map((dish,d)=>{
+    const last=rows.filter(r=>r.d===d).at(-1);
+    return last?hint(dish.name+' · '+last.hold+' min'):null;
+  })));
+}
+async function toggleWake(){
+  if(wakeLock){await wakeLock.release();wakeLock=null;drawMeal();return;}
+  if(!navigator.wakeLock){tell('Screen wake lock is unavailable in this browser.',true);return;}
+  try {
+    wakeLock=await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release',()=>{wakeLock=null;if(view==='cook'&&!id)drawMeal();});
+    drawMeal();
+  }catch{tell('The browser denied screen wake lock. Keep this tab visible and try again.',true);}
+}
+function showCook(){
+  const now=Date.parse(kitchen.now),diff=Date.parse(work.target)-now;
+  const {rows}=work.plan;
+  if(!rows.length){main.append(panel(hint('Add a dish and a step before you cook.'),link('Plan the meal','/plan','button')));return;}
+  const done=rows.filter(r=>work.checked.includes(r.key)||Date.parse(r.endAt)<=now);
+  const pending=rows.filter(r=>!done.includes(r));
+  const current=pending.filter(r=>Date.parse(r.startAt)<=now);
+  const next=pending.filter(r=>Date.parse(r.startAt)>now);
+  const seconds=Math.max(0,Math.floor(diff/1000));
+  const countdown=(seconds>=3600?Math.floor(seconds/3600)+':':'')+String(Math.floor(seconds/60)%60).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+  const hero=panel(el('span',{class:'eyebrow'},diff<=0?"It's time":'Serve at '+clock(work.target)),
+    el('strong',{},diff<=0?'Dinner is served':countdown),
+    el('progress',{max:100,value:Math.max(0,Math.min(100,100-100*diff/Math.max(60000,Date.parse(work.target)-Date.parse(rows[0]?.startAt||work.target))))}),
+    div('buttons',btn(work.notify?'Notifications on ✓':'Notify me at each step',async()=>{
+      if(!work.notify && 'Notification' in window && Notification.permission==='default')await Notification.requestPermission();
+      await saveChange('notify');tell(work.notify?'Step alerts on while Cook is open.':'Step alerts off.');},'compact',{'aria-pressed':String(work.notify),disabled:!has('edit_meal')}),
+      btn(wakeLock?'Screen staying on ✓':'Keep screen on',toggleWake,'compact',{'aria-pressed':String(!!wakeLock)})));
+  hero.className='hero panel'+(diff<=0?' served':'');main.append(hero);
+  function line(row,when,checked=false){
+    const checkbox=el('input',{type:'checkbox','aria-label':row.dish+' · '+row.name,checked,disabled:!has('edit_meal')||Date.parse(row.endAt)<=now,
+      onchange:()=>saveChange('check',{id:row.key})});
+    return div('task tone'+row.d%3+(current.includes(row)?' live':''),checkbox,next.includes(row)?rawTime(row.startAt):null,
+      div('task-body',el('span',{class:'dish-label'},row.dish||'Dish'),el('b',{},row.name),small(when)));
+  }
+  main.append(panel(h2('Now'),current.length?current.map(r=>line(r,'until '+clock(r.endAt))):hint(diff<=0?'All done. Go eat.':'Everything is resting until serve time.')),
+    panel(h2('Up next'),next.length?next.slice(0,4).map(r=>line(r,'in '+mins(r.startAt,kitchen.now)+' min · '+r.minutes+' min'+(r.attention==='passive'?' · hands-free':''))):hint('No more tasks. Plates warm?'),
+      next.length>4?link('See the timeline for '+(next.length-4)+' more','/timeline'):null));
+  if(done.length)main.append(panel(notes('Done ('+done.length+')',done.reverse().map(r=>line(r,clock(r.endAt),true)))));
+  main.append(btn('Refresh kitchen',()=>loadPage(),'compact'));
+}
+function drawMeal(){
+  draft={targetAt:work.target};header();
+  const input=$('#serve-time');input.disabled=!has('edit_meal');
+  input.onchange=null;
+  const field=input.cloneNode(true);input.replaceWith(field);field.value=localTime(work.target);
+  field.onchange=()=>{if(field.value){work.target=instant(field.value);replaceMeal();}};
+  $('#mast .quick').replaceChildren(...[45,90,120].map(n=>btn(n===45?'In 45 min':n===90?'In 1½ h':'In 2 h',()=>{
+    work.target=quickTarget(n);return replaceMeal();
+  },'',{disabled:!has('edit_meal')})));
+  $('#views').replaceChildren(...[['plan','Plan the meal'],['timeline','Timeline'],['cook','Cook · '+clock(work.target)],['log','Cooking log']].map(([key,name])=>
+    link(name,'/'+key,key==='log'?'loglink':'',{'aria-current':view===key?'page':null})));
+  main.replaceChildren();main.dataset.view=view;
+  ({plan:planEditor,timeline:showTimeline,cook:showCook})[view]();
+  if(work.meal.dishes.length)main.append(panel(div('headrow',h2('Kitchen reports'),link('New cooking session','/plan/new','button')),
+    sessions.filter(s=>s.status==='active').map(s=>link(s.name+' · '+clock(s.targetAt)+' · Timers and serving','/cook/'+s.id,'history-row'))));
+  main.dataset.ready='';document.title='SupperClock · '+view;
+}
+let refreshing=false;
+setInterval(async()=>{
+  if(refreshing||view!=='cook'||id||!work||busy||document.hidden)return;
+  refreshing=true;
+  try{
+    await changes;
+    const state=await call('get_kitchen',{});
+    if(view!=='cook'||id||state.version.epoch===version.epoch && state.version.revision===version.revision)return;
+    const before=Date.parse(kitchen.now);
+    kitchen=state.value;version=state.version;work=kitchen.workspace;drawMeal();
+    if(work.notify){
+      const alerts=work.plan.rows.filter(r=>Date.parse(r.startAt)>before && Date.parse(r.startAt)<=Date.parse(kitchen.now)&&!work.checked.includes(r.key));
+      if(alerts.length){
+        const message=alerts.map(r=>r.dish+' · '+r.name).join(' / ');
+        tell(message);
+        if('Notification' in window && Notification.permission==='granted')new Notification('SupperClock',{body:message});
+      }
+    }
+  }catch(error){tell(error.message,true);}finally{refreshing=false;}
+},1500);
+boot();
