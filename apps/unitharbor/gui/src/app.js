@@ -235,6 +235,9 @@ function action(title, op, args) {
 }
 function currentArea() {
   const route = areas.find((item) => '#' + encodeURIComponent(item) === location.hash);
+  if (/^#facility-\d+$/.test(location.hash)) return location.hash.slice(1);
+  if (['#Locations', '#Size%20guide', '#California'].includes(location.hash))
+    return decodeURIComponent(location.hash.slice(1));
   return route || areas[0];
 }
 function restoreRoute() {
@@ -254,18 +257,77 @@ async function go(name) {
 async function render() {
   state = await call('account');
   content.replaceChildren();
-  document.querySelector('h1').textContent = area;
+  document.querySelector('.account').open = false;
+  const contact = document.querySelector('#contact');
+  const site = state.facilities.find(f => f.id === area) || state.facilities[0];
+  contact.textContent = site.city + ' · ' + site.phone;
+  document.querySelector('h1').textContent = area.startsWith('facility-') ? 'Facility details' : area;
   document.querySelector('h1').hidden = area === areas[0];
   document.querySelector('#identity').textContent = state.contact.name;
   for (const n of document.querySelectorAll('nav button'))
     n.setAttribute('aria-current', n.textContent === area ? 'page' : 'false');
-  if (area === areas[0]) await findStorage();
+  if (area === 'Locations' || area === 'California') directory();
+  else if (area === 'Size guide') guide();
+  else if (area === areas[0] || area.startsWith('facility-')) await findStorage();
   else if (area === areas[1]) reservations();
   else if (area === areas[2]) storage();
   else if (area === areas[3]) payments();
   else moveOut();
 }
+const link = (caption, page) => el('a', { href: '#' + encodeURIComponent(page) }, caption);
+const rent = cents => '$' + (cents / 100).toLocaleString('en-US') + '/mo';
+const dimension = size => size.split('x').join("' × ") + "'";
+const places = {
+  Sacramento: ['sacramento', -13527396, 4654912, 16400],
+  'San Francisco': ['san-francisco', -13627928, 4541706, 4200]
+};
+function miles(f, origin) {
+  const rad = Math.PI / 180;
+  const a = Math.sin((f.latitude - origin.latitude) * rad / 2) ** 2 +
+    Math.cos(origin.latitude * rad) * Math.cos(f.latitude * rad) *
+    Math.sin((f.longitude - origin.longitude) * rad / 2) ** 2;
+  return 7918 * Math.asin(Math.sqrt(a));
+}
+function mapPanel(rows) {
+  const panel = el('div', { class: 'maps' });
+  for (const city of new Set(rows.map(f => f.city))) {
+    const [file, west, south, span] = places[city];
+    const map = el('div', { class: 'map' }, el('img', { src: '/' + file + '.png', alt: city + ' road map' }));
+    for (const f of rows.filter(f => f.city === city)) {
+      const pin = link(String(state.facilities.indexOf(f) + 1), f.id);
+      pin.title = f.street;
+      pin.setAttribute('aria-label', 'Open ' + f.street);
+      const rad = Math.PI / 180;
+      pin.style.left = ((6378137 * f.longitude * rad - west) / span * 100) + '%';
+      pin.style.bottom = ((6378137 * Math.asinh(Math.tan(f.latitude * rad)) - south) / span * 100) + '%';
+      map.append(pin);
+    }
+    panel.append(el('strong', {}, city), map);
+  }
+  if (rows.length) panel.append(el('small', {}, 'Approximate locations · U.S. Census Bureau, TIGERweb'));
+  return panel;
+}
+function directory() {
+  content.append(link('Home', areas[0]), ' / United States / ', link('California', 'California'));
+  for (const city of Object.keys(places)) {
+    const sites = state.facilities.filter(f => f.city === city);
+    content.append(section(city + ', CA', el('a', { href: '/?city=' + encodeURIComponent(city) },
+      'Find storage in ' + city), ...sites.map(f => el('p', {}, link(f.street, f.id), ' · ' + f.phone))));
+  }
+}
+function guide() {
+  content.append(link('Find Storage', areas[0]), para('Select a size to see matching offers. Check door clearance before moving large items.'));
+  for (const [band, caption] of [['Small','Boxes, seasonal gear or a compact studio'],
+    ['Medium','Furniture from a one-bedroom apartment'], ['Large','Household furniture or business inventory']]) {
+    const sizes = new Set(state.facilities.flatMap(f => f.types.filter(t => t.band === band).map(t => t.size)));
+    content.append(section(band, para(caption), el('div', { class: 'row' }, ...[...sizes].map(size => {
+      const [w, d] = size.split('x').map(Number);
+      return el('a', { href: '/?size=' + size }, dimension(size) + ' · ' + w * d + ' sq ft');
+    }))));
+  }
+}
 async function findStorage() {
+  const detail = area.startsWith('facility-');
   const params = new URLSearchParams(location.search);
   const search = input('Address, city or ZIP', 'search', params.get('city') || '');
   search.placeholder = 'Street, city or ZIP code';
@@ -284,7 +346,7 @@ async function findStorage() {
     return { key, name, check };
   });
   const sorts = [
-    ['default', 'Recommended'],
+    ['default', 'Distance'],
     ['low', 'Lowest price'],
     ['rating', 'Highest rating']
   ].map(([key, name]) => {
@@ -295,6 +357,10 @@ async function findStorage() {
   });
   function remember() {
     const url = new URL(location.href);
+    for (const [key, node] of Object.entries({ size, kind, use })) {
+      if (node.value) url.searchParams.set(key, node.value);
+      else url.searchParams.delete(key);
+    }
     url.searchParams.set('city', search.value.trim());
     url.searchParams.set('sort', sorts.find((s) => s.radio.checked).key);
     for (const { key, check } of filters)
@@ -328,17 +394,42 @@ async function findStorage() {
       el('li', {}, 'No card needed to reserve')
     )
   );
-  const { facilities } = await call('search', { query: search.value.trim() });
+  const found = await call('search', { query: detail ? '' : search.value.trim() });
+  const facilities = state.facilities.filter(f => detail ? f.id === area : found.facilities.some(g => g.id === f.id));
+  if (detail && !facilities.length) {
+    content.append(para('Facility not found.'), link('Find Storage', areas[0]));
+    return;
+  }
+  const origin = facilities[0];
+  if (origin) document.querySelector('#contact').textContent = origin.city + ' · ' + origin.phone;
+  const choice = (key, label, options) => {
+    const node = el('select', { 'aria-label': label }, ...options.map(([value, text]) =>
+      el('option', { value }, text)));
+    if (!detail && options.some(([v]) => v === params.get(key))) node.value = params.get(key);
+    return node;
+  };
+  const size = choice('size', 'Dimensions', [['', 'All dimensions'],
+    ...[...new Set(state.facilities.flatMap(f => f.types.map(t => t.size)))].map(s => [s, dimension(s)])]);
+  const kind = choice('kind', 'Storage or parking', [['', 'All units'], ['storage','Storage units'],
+    ['vehicle','Vehicle parking'], ['boat','Boat parking'], ['rv','RV parking']]);
+  const use = choice('use', 'Storage type', [['', 'All types'], ['business','Business storage'],
+    ['always','24-hour access']]);
+  const count = el('p', { class: 'count', role: 'status' });
+  const explanation = el('small', {});
+  const map = el('div', {});
+  if (detail) for (const f of filters) f.check.checked = false;
   const side = el(
     'aside',
     { class: 'filters' },
+    count, map,
     el('h2', {}, 'Sort by'),
     ...sorts.map((s) => field(s.name, s.radio)),
     el('hr'),
+    field('Unit type', kind), field('Storage type', use), explanation,
     el('h2', {}, 'Unit features'),
     ...filters.slice(0, 4).map((f) => field(f.name, f.check)),
     el('hr'),
-    el('h2', {}, 'Unit sizes'),
+    el('h2', {}, 'Unit sizes'), field('Dimensions', size),
     ...filters.slice(4).map((f) => field(f.name, f.check)),
     el(
       'details',
@@ -350,6 +441,7 @@ async function findStorage() {
     ),
     button('Clear filters', async () => {
       for (const f of filters) f.check.checked = false;
+      kind.value = use.value = size.value = '';
       sorts[0].radio.checked = true;
       remember();
       display();
@@ -367,6 +459,10 @@ async function findStorage() {
         f,
         types: f.types.filter(
           (t) =>
+            (!kind.value || (kind.value === 'storage' ? !t.vehicle : t[kind.value])) &&
+            (!size.value || size.value === t.size) &&
+            (use.value !== 'business' || (!t.vehicle && (t.driveup || t.climate))) &&
+            (use.value !== 'always' || (f.opens === 0 && f.closes === 24)) &&
             (!bands.length || bands.includes(t.band)) &&
             filters
               .slice(0, 4)
@@ -379,6 +475,11 @@ async function findStorage() {
       matches.sort((a, b) => a.types[0].online - b.types[0].online);
     }
     if (order === 'rating') matches.sort((a, b) => b.f.rating - a.f.rating);
+    if (order === 'default') matches.sort((a, b) => miles(a.f, origin) - miles(b.f, origin));
+    count.textContent = matches.length + ' locations · ' + matches.reduce((n, g) => n + g.types.length, 0) + ' offers';
+    explanation.textContent = use.value === 'business' ? 'Suggested for inventory based on climate control or drive-up access. No business certification implied.'
+      : use.value === 'always' ? 'No 24-hour access is published for these locations. Daily access ends at 10 PM.' : '';
+    map.replaceChildren(mapPanel(matches.map(m => m.f)));
     for (const { f, types } of matches) {
       const card = el(
         'article',
@@ -386,21 +487,29 @@ async function findStorage() {
         el(
           'div',
           { class: 'facility' },
-          photo(f),
+          el('div', {}, photo(f), el('small', {}, 'Illustrative interior · site photo unavailable')),
           el(
             'div',
             {},
-            el('h2', {}, f.name),
+            el('h2', {}, (state.facilities.indexOf(f) + 1) + '. ', link(f.street, f.id)),
+            el('small', {}, f.name + ' · ' + f.phone),
             para(f.street + ', ' + f.city + ' ' + f.postal),
-            el('strong', { class: 'stars' }, '★ ' + f.rating.toFixed(1) + ' · ' + f.reviews + ' reviews'),
-            para('Daily access ' + hours(f))
+            el('strong', { class: 'stars' }, '★★★★★ ' + f.rating.toFixed(1) + ' · ' + f.reviews + ' reviews'),
+            para('Daily access ' + hours(f)),
+            detail ? null : el('small', {}, miles(f, origin).toFixed(2) + ' miles from ' + origin.street)
           )
         )
       );
-      for (const t of types) {
-        const name = t.size + ' ' + (t.driveup ? 'drive-up' : 'indoor');
+      if (detail) card.append(
+        el('details', {}, el('summary', {}, 'Directions and contact'),
+          para(f.street + ', ' + f.city + ', CA ' + f.postal + ' · ' + f.phone),
+          para('Map point ' + f.latitude + ', ' + f.longitude + '. Enter the address in your navigation app for turn-by-turn directions.')),
+        el('details', {}, el('summary', {}, 'Customer reviews (' + f.reviews + ')'),
+          para(f.rating + ' out of 5. Individual review text is unavailable for republication.')));
+      for (const t of detail ? types : types.slice(0, 3)) {
+        const name = t.band + ' ' + dimension(t.size);
         const box = el('div', { class: 'hold-form' });
-        const hold = button('Hold now', async () => {
+        const hold = button('Hold now (no obligation)', async () => {
           const date = input('Move-in date', 'date', params.get('date') || '');
           const next = action(
             editReservation ? 'Replace reservation' : 'Review reservation',
@@ -423,6 +532,7 @@ async function findStorage() {
           date.focus();
         });
         const features = [
+          t.vehicle ? (t.rv ? 'RV, boat or vehicle' : 'Boat or vehicle') : null,
           t.lift ? '↑ Elevator' : null,
           t.floor === 1 ? 'Ground floor' : null,
           t.climate ? '❄ Climate controlled' : null,
@@ -440,19 +550,20 @@ async function findStorage() {
               {},
               el('small', {}, t.band + ' · ' + (t.driveup ? 'Outdoor' : 'Indoor')),
               el('h3', {}, name),
-              para(features.join(' · '))
+              link('Size guide', 'Size guide'), para(features.join(' · '))
             ),
             el(
               'div',
               { class: 'rent' },
-              el('small', {}, 'ONLINE MONTHLY RENT'),
-              el('strong', {}, money(t.online) + '/mo'),
-              el('span', {}, 'In-store ', el('s', {}, money(t.regular)))
+              el('small', {}, 'WEB ONLY OFFER'),
+              el('b', {}, 'Months 1–' + t.months + ' · ' + t.discount + '% OFF'),
+              el('strong', {}, el('s', {}, rent(t.regular)), ' ', rent(t.online)),
+              el('span', {}, 'Months 5–12 · In-store rent ' + rent(t.regular))
             ),
             el(
               'div',
               { class: 'hold' },
-              el('strong', {}, t.discount + '% OFF · 4 months'),
+
               t.free_lock ? el('small', {}, 'Free lock') : null,
               t.available.length
                 ? allowed.includes('unitharbor.reserve')
@@ -464,20 +575,24 @@ async function findStorage() {
           )
         );
       }
+      if (!detail) card.append(link('View all ' + f.types.length + ' units at this facility', f.id));
       results.append(card);
     }
     if (!matches.length) results.append(para('No facilities match this address or the selected features.'));
   }
-  for (const node of [...sorts.map((s) => s.radio), ...filters.map((f) => f.check)])
+  for (const node of [size, kind, use, ...sorts.map((s) => s.radio), ...filters.map((f) => f.check)])
     node.onchange = () => {
       remember();
       display();
     };
   display();
   content.append(
-    form,
-    el('p', { class: 'crumb' }, 'Storage  /  California  /  ' + (search.value || 'All locations')),
-    el('h2', { class: 'city-title' }, 'Storage units in ' + (search.value || 'California')),
+    detail ? link('Back to results', areas[0]) : form,
+    el('p', { class: 'crumb' }, link('Home', areas[0]), ' / ', link('Locations', 'Locations'),
+      ' / United States / ', link('California', 'California'), ' / ', detail ? origin.city : search.value || 'All locations',
+      ' · ', link('View the size guide', 'Size guide')),
+    el('h2', { class: 'city-title' }, detail ? origin.street : 'Self storage units near you in ' +
+      (search.value ? (origin?.city || search.value) + ', CA' : 'California')),
     el(
       'p',
       { class: 'fee-note' },
@@ -525,7 +640,7 @@ function reservations() {
         el(
           'div',
           { class: 'facility' },
-          photo(f),
+          el('div', {}, photo(f), el('small', {}, 'Illustrative interior · site photo unavailable')),
           el(
             'div',
             {},
@@ -823,6 +938,7 @@ run(async () => {
     ...areas.map((n) => button(n, () => go(n))),
     button('Pay Bill', () => go('Payments'))
   );
+  document.querySelector('.account').append(...areas.slice(1).map(n => link(n, n)));
   window.addEventListener('popstate', restoreRoute);
   window.addEventListener('hashchange', restoreRoute);
   document.querySelector('#confirm').onclick = () => run(confirmAction);

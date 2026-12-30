@@ -7,11 +7,11 @@
     "evidence/data/audit-seed.json"
   ],
   "labels": "evidence/data/labels.json",
-  "selection": "Seven California facility snapshots with uniform 6am–10pm access, a self rating at zero miles and explicit four-month offers. 71 of 74 qualifying offers after excluding three vehicle listings, no listing links. Historical price views use the same published terms. One shared catalogue across eight history accounts.",
+  "selection": "All 7 facilities and 74 offers retained from the indexed observations. No city is complete. No live stock. Earlier rent snapshots are filled and excluded from the observed inventory.",
   "product_counts": [
     {
       "kind": "facilities",
-      "query": "San Francisco reference results, before anonymization. Seed combines one SF and six Sacramento sites.",
+      "query": "San Francisco reference results, compared with 1 in San Francisco plus 6 in Sacramento.",
       "count": 69,
       "captured": "2026-12-01"
     },
@@ -42,13 +42,22 @@
       "catalogue": true,
       "time_sensitive": true,
       "text_policy": "facts-only",
-      "identifying_fields": [
-        "address",
-        "phone",
-        "url"
-      ],
+      "identifying_fields": [],
       "picture_fields": [
         "photo"
+      ],
+      "public_fields": [
+        "name",
+        "street",
+        "city",
+        "postal",
+        "phone",
+        "latitude",
+        "longitude",
+        "rating",
+        "reviews",
+        "opens",
+        "closes"
       ]
     },
     {
@@ -70,7 +79,16 @@
       "distribution_fields": [
         "band",
         "size"
-      ]
+      ],
+      "public_fields": [
+        "size",
+        "regular",
+        "online",
+        "discount",
+        "months",
+        "setup"
+      ],
+      "identifying_fields": []
     },
     {
       "kind": "reservations",
@@ -173,13 +191,9 @@
     }
   ],
   "leak_scan": {
-    "run_at": "2026-12-14",
-    "terms": 21,
+    "run_at": "2026-12-29",
+    "terms": 0,
     "hits": 0,
-    "covers": [
-      "address",
-      "phone",
-      "url"
-    ]
+    "covers": []
   }
 }

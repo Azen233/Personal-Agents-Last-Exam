@@ -12,7 +12,7 @@ const records = { facilities: [], offers: [] };
 for (const { types, ...f } of seed.data.facilities) {
   records.facilities.push({ ...f, observed: '2026-12-14' });
   for (const type of types) {
-    records.offers.push({ ...type, facility: f.id, ground: type.floor === 1, observed: '2026-12-14' });
+    records.offers.push({ ...type, facility: f.id, ground: type.floor === 1, vehicle: !!type.vehicle, boat: !!type.boat, observed: '2026-12-14' });
   }
 }
 const counts = {};
@@ -58,6 +58,20 @@ console.log(
   JSON.stringify(
     {
       counts,
+      observed: { facilities: records.facilities.length, offers: seed.data.facilities.flatMap(f => f.types).length },
+      filters: Object.fromEntries(['storage', 'vehicle', 'boat', 'rv', 'business', 'always', ...new Set(records.offers.map(t => t.size))].map(key => {
+        const count = records.offers.filter(t => {
+          if (t.observed !== '2026-12-14') return false;
+          if (key === 'storage') return !t.vehicle;
+          if (key === 'business') return !t.vehicle && (t.driveup || t.climate);
+          if (key === 'always') {
+            const site = records.facilities.find(f => f.id === t.facility);
+            return site.opens === 0 && site.closes === 24;
+          }
+          return t[key] || t.size === key;
+        }).length;
+        return [key, { count, minimum_met: count >= 5 }];
+      })),
       sizes,
       offers: records.offers.length,
       private: kinds.reduce((n, k) => n + records[k].length, 0)

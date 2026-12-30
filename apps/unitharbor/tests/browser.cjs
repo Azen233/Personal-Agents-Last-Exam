@@ -49,7 +49,9 @@ async function main() {
       );
     }
     browser = await chromium.launch({ channel: 'chrome' });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const width = Number(process.env.UNIT_WIDTH || 1280);
+    const viewport = { width, height: width === 390 ? 844 : 900 };
+    const page = await browser.newPage({ viewport });
     page.setDefaultTimeout(6000);
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -75,20 +77,64 @@ async function main() {
     await page.locator('img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
     assert.equal(await page.locator('.facility img').count(), 7);
     await shot('01-find');
+    for (const width of [390, 1920, 1280]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url() + ' width ' + width);
+      await fits();
+      assert.equal(await page.locator('.map a').count(), 7);
+      for (const value of ['vehicle', 'boat', 'rv']) {
+        await page.getByLabel('Storage or parking').selectOption(value);
+        assert.equal(await page.locator('.unit').count(), value === 'rv' ? 1 : 3);
+      }
+      await shot('06-parking-' + width);
+      await click('Clear filters');
+      await page.getByLabel('Storage type').selectOption('always');
+      await page.getByText(/No 24-hour access/).waitFor();
+      await page.getByLabel('Storage type').selectOption('business');
+      assert.ok(await page.locator('.unit').count());
+      await click('Clear filters');
+      await page.locator('.map a').first().click();
+      await page.getByText('Directions and contact').waitFor();
+      await page.getByText('Directions and contact').click();
+      await page.getByText(/Customer reviews/).click();
+      assert.equal(await page.locator('.unit').count(), 12);
+      await fits();
+      await shot('07-detail-' + width);
+      await page.reload();
+      await idle();
+      assert.equal(await page.locator('.unit').count(), 12);
+      await page.getByRole('link', { name: 'Locations', exact: true }).first().click();
+      await page.getByText('Find storage in Sacramento').waitFor();
+      await fits();
+      await page.locator('.utility > a').last().click();
+      await page.getByText(/Select a size/).waitFor();
+      await fits();
+      await page.locator('#content a[href*="size="]').first().click();
+      await idle();
+      await page.locator('.count').waitFor();
+      assert.match(await page.locator('.count').innerText(), /12 offers/);
+      await click('Clear filters');
+      await page.locator('.account summary').click();
+      await page.locator('.account a').first().click();
+      await page.getByRole('heading', {name:'Reservations',exact:true}).waitFor();
+      await click('Find Storage');
+      await fits();
+    }
+    await page.setViewportSize(viewport);
     for (const [label, count] of Object.entries({
-      'Drive-up access': 21,
+      'Drive-up access': 24,
       'Elevator access': 25,
       'Climate control': 12,
-      'Ground floor': 43,
+      'Ground floor': 46,
       Small: 24,
       Medium: 23,
-      Large: 24
+      Large: 27
     })) {
       await page.getByLabel(label, { exact: true }).check();
-      assert.equal(await page.locator('.unit').count(), count);
+      assert.ok((await page.locator('.count').innerText()).endsWith(count + ' offers'));
       await click('Clear filters');
     }
-    assert.equal(await page.locator('.unit').count(), 71);
+    assert.equal(await page.locator('.unit').count(), 21);
     await page.getByLabel('Highest rating').check();
     await page.reload();
     await idle();
@@ -97,9 +143,9 @@ async function main() {
     await page.getByLabel('Address, city or ZIP').fill('no-match');
     await click('Find units');
     assert.match(await page.locator('main').innerText(), /No facilities/);
-    await page.getByLabel('Address, city or ZIP').fill('Bayhaven');
+    await page.getByLabel('Address, city or ZIP').fill('San Francisco');
     await click('Find units');
-    await page.locator('.unit').filter({ hasText: '5x10 indoor' }).first().getByRole('button').click();
+    await page.locator('.unit').filter({ hasText: "5' × 10'" }).first().getByRole('button').click();
     await click('Review reservation');
     assert.match(await page.locator('.form-error').innerText(), /move-in date/);
     await page.getByLabel('Move-in date').fill('2026-11-15');
@@ -109,7 +155,7 @@ async function main() {
     await page.goBack();
     await page.getByRole('heading', { name: 'Find Storage Near You', exact: true }).waitFor();
     await idle();
-    assert.equal(await page.getByLabel('Address, city or ZIP').inputValue(), 'Bayhaven');
+    assert.equal(await page.getByLabel('Address, city or ZIP').inputValue(), 'San Francisco');
     assert.equal(new URL(page.url()).searchParams.get('date'), '2026-11-15');
     await page.goForward();
     await page.getByRole('heading', { name: 'Reservations', exact: true }).waitFor();
@@ -220,7 +266,8 @@ async function main() {
         {
           passed: true,
           browser: browser.version(),
-          viewport: [1280, 900],
+          viewport: [width, viewport.height],
+          discovery_widths: [390, 1920, 1280],
           statement_months: months,
           tenant: final.account_id,
           unit: r.unit,
@@ -242,6 +289,6 @@ async function main() {
   }
 }
 main().catch((e) => {
-  console.error(e.message);
+  console.error(e);
   process.exitCode = 1;
 });

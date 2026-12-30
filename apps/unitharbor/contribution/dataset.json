@@ -5,7 +5,8 @@
   "description": "Scope accepted 2026-12-27 in PR #278 comment 8142876521, superseding the December 14 anonymization and earlier catalogue limits. Apply #633 to preserve published facility names, addresses, coordinates, phones, hours, ratings, review counts and offer facts. Target complete city inventories with thousands of offers, at least five records per filter, first-party source examples, product counts and a documented runtime sample within 2 MiB. Include parking, business and 24-hour access, facility pages, maps, location directory and size guide. Use only licensed photos and authorized account evidence. Tenant identities and transactions remain synthetic. Mark estimated historical terms as filled. Report actual coverage and access gaps separately.",
   "record_source_ids": [
     "authored",
-    "storage-public"
+    "storage-public",
+    "census"
   ],
   "sources": [
     {
@@ -27,13 +28,26 @@
     {
       "source_id": "storage-public",
       "kind": "collected",
-      "description": "Public Storage California facility pages. Seven indexed extracts, observed 2026-12-14. Anonymized facilities and current offers. Historical terms are estimates.",
+      "description": "Seven California business listings and all 74 observed offers from Dec 14, including three enclosed parking units. Public locations restored under #633. Six Sacramento points estimated by US Census address interpolation, one San Francisco point from the facility page.",
       "uri": "https://www.publicstorage.com/",
       "license": "Published factual values only. No redistribution of product prose, images or raw pages.",
       "usage": "permitted",
       "collection": {
-        "method": "Public search index facility results. Local line extracts only. Day precision, Pacific midnight.",
+        "method": "Dec 14 indexed public facility facts, with Dec 27 coordinate checks. Raw material kept local.",
         "collected_at": "2026-12-14T08:00:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "census",
+      "kind": "collected",
+      "description": "US Census Geocoder Public_AR_Current, six commercial street addresses. Approximate points and ZIPs.",
+      "uri": "https://geocoding.geo.census.gov/geocoder/",
+      "license": "US government geographic facts",
+      "usage": "permitted",
+      "collection": {
+        "method": "Public address matches for Sacramento",
+        "collected_at": "2026-12-28T07:30:00Z"
       },
       "generation": null
     }
@@ -42,7 +56,7 @@
     "Normalized timestamps and account IDs; records and assets declared separately."
   ],
   "expected_counts": {
-    "records": 78,
+    "records": 81,
     "assets": 0
   },
   "quality_policy": {

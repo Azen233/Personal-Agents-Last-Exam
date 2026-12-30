@@ -545,3 +545,29 @@ label input:is([type='checkbox'], [type='radio']) {
     padding: 18px;
   }
 }
+
+a { color: #075d54; text-underline-offset: 3px; }
+header { gap: 16px; }
+.utility { display:flex; flex-wrap:wrap; gap:20px; font-size:14px; align-items:center; }
+.account { position:relative; z-index:3; }
+.account summary { cursor:pointer; font-weight:700; }
+.account[open] a { display:block; padding:8px; }
+.city-title { text-align:center; padding:24px 8px; background:linear-gradient(#f8fbf8dd,#f8fbf8ed),url('/sacramento.png') center / cover; }
+.maps strong { display:block; margin:8px 0; }
+.map { position:relative; background:#edf3e9; margin-bottom:8px; }
+.filters .map img { display:block; width:100%; aspect-ratio:1; }
+.map a { position:absolute; transform:translate(-50%,50%); width:24px; height:24px; line-height:24px;
+  text-align:center; background:#0f5751; color:white; text-decoration:none; border-radius:50%; box-shadow:0 0 0 2px white; }
+.map a:hover,.map a:focus { background:#a43e10; z-index:2; }
+.filters select { width:100%; max-width:100%; }
+.unit { grid-template-columns:1fr 1fr; align-items:start; }
+.rent { grid-column:2; grid-row:1 / span 2; }
+.rent s { font-size:14px; font-weight:400; }
+.hold { grid-column:1; }
+.hold button { background:#12634b; color:white; border-radius:5px; }
+footer { margin:40px 0; font-size:14px; border-top:1px solid #ced8d7; padding-top:20px; }
+@media(max-width:780px) {
+  .unit { display:flex; flex-direction:column; align-items:stretch; }
+  .filters .maps { max-width:270px; margin:auto; }
+  .utility { gap:12px; }
+}

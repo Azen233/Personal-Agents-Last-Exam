@@ -13,10 +13,10 @@
   "facilities": [
     {
       "id": "facility-01",
-      "name": "Mariner Point",
-      "street": "84 Fern Quay",
-      "city": "Bayhaven",
-      "postal": "94001",
+      "name": "Public Storage",
+      "street": "2587 Marin Street",
+      "city": "San Francisco",
+      "postal": "94124",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -339,14 +339,17 @@
           "provenance": "mixed",
           "enclosed": false
         }
-      ]
+      ],
+      "phone": "415-523-7823",
+      "latitude": 37.74742,
+      "longitude": -122.4029
     },
     {
       "id": "facility-02",
-      "name": "Cedar Junction",
-      "street": "76 Tern Street",
-      "city": "Lakeport",
-      "postal": "94002",
+      "name": "Public Storage",
+      "street": "311 N 16th Street",
+      "city": "Sacramento",
+      "postal": "95811",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -721,14 +724,17 @@
           "provenance": "mixed",
           "enclosed": true
         }
-      ]
+      ],
+      "phone": "916-800-1130",
+      "latitude": 38.591152,
+      "longitude": -121.479443
     },
     {
       "id": "facility-03",
-      "name": "Hill Station",
-      "street": "203 Finch Place",
-      "city": "Hillview",
-      "postal": "94003",
+      "name": "Public Storage",
+      "street": "801 57th Street",
+      "city": "Sacramento",
+      "postal": "95819",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -1025,14 +1031,17 @@
           "provenance": "mixed",
           "enclosed": false
         }
-      ]
+      ],
+      "phone": "916-720-9811",
+      "latitude": 38.56711,
+      "longitude": -121.432852
     },
     {
       "id": "facility-04",
-      "name": "Grove Landing",
-      "street": "61 Willow Arcade",
-      "city": "Bayhaven",
-      "postal": "94004",
+      "name": "Public Storage",
+      "street": "3300 Northgate Blvd",
+      "city": "Sacramento",
+      "postal": "95834",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -1277,14 +1286,17 @@
           "provenance": "mixed",
           "enclosed": true
         }
-      ]
+      ],
+      "phone": "916-900-1079",
+      "latitude": 38.62759,
+      "longitude": -121.475455
     },
     {
       "id": "facility-05",
-      "name": "Ferry Yard",
-      "street": "8 Bell Row",
-      "city": "Lakeport",
-      "postal": "94005",
+      "name": "Public Storage",
+      "street": "1820 Frienza Ave",
+      "city": "Sacramento",
+      "postal": "95815",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -1580,15 +1592,47 @@
           ],
           "provenance": "mixed",
           "enclosed": true
+        },
+        {
+          "id": "parking-05",
+          "size": "10x30",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 26700,
+          "online": 13400,
+          "discount": 50,
+          "months": 4,
+          "free_lock": true,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "P5-01"
+          ],
+          "available": [
+            "P5-01"
+          ],
+          "provenance": "mixed",
+          "enclosed": true,
+          "vehicle": true,
+          "boat": true,
+          "rv": false
         }
-      ]
+      ],
+      "phone": "916-900-1152",
+      "latitude": 38.612847,
+      "longitude": -121.423902
     },
     {
       "id": "facility-06",
-      "name": "Harbor East",
-      "street": "302 Orchard Way",
-      "city": "Hillview",
-      "postal": "94006",
+      "name": "Public Storage",
+      "street": "1940 Howe Ave",
+      "city": "Sacramento",
+      "postal": "95825",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -1754,15 +1798,47 @@
           ],
           "provenance": "mixed",
           "enclosed": false
+        },
+        {
+          "id": "parking-06",
+          "size": "10x30",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Roll-up",
+          "near": false,
+          "regular": 32100,
+          "online": 16100,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "P6-01"
+          ],
+          "available": [
+            "P6-01"
+          ],
+          "provenance": "mixed",
+          "enclosed": true,
+          "vehicle": true,
+          "boat": true,
+          "rv": false
         }
-      ]
+      ],
+      "phone": "916-900-1074",
+      "latitude": 38.600886,
+      "longitude": -121.41521
     },
     {
       "id": "facility-07",
-      "name": "Orchard Row",
-      "street": "179 Lake Walk",
-      "city": "Bayhaven",
-      "postal": "94007",
+      "name": "Public Storage",
+      "street": "7510 Folsom Blvd",
+      "city": "Sacramento",
+      "postal": "95826",
       "zone": "America/Los_Angeles",
       "opens": 6,
       "closes": 22,
@@ -1980,8 +2056,40 @@
           ],
           "provenance": "mixed",
           "enclosed": true
+        },
+        {
+          "id": "parking-07",
+          "size": "10x30",
+          "band": "Large",
+          "floor": 1,
+          "lift": false,
+          "climate": false,
+          "driveup": true,
+          "door": "Bay",
+          "near": false,
+          "regular": 33200,
+          "online": 16600,
+          "discount": 50,
+          "months": 4,
+          "free_lock": false,
+          "setup": 2900,
+          "revision": 1,
+          "units": [
+            "P7-01"
+          ],
+          "available": [
+            "P7-01"
+          ],
+          "provenance": "mixed",
+          "enclosed": true,
+          "vehicle": true,
+          "boat": true,
+          "rv": true
         }
-      ]
+      ],
+      "phone": "916-800-1159",
+      "latitude": 38.551272,
+      "longitude": -121.417247
     }
   ],
   "sequence": 1,
