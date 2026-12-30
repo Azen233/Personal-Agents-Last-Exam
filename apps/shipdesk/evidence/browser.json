@@ -25,6 +25,13 @@
     "height": 844
   },
   "checks": [
+    "Unsaved parcel and pickup values survive redraws including a stale version",
+    "390px double presses at 120, 300, 500, 700 and 900 ms save or delete only once",
+    "Last draft on page two returns to page one and success notices are in view",
+    "Mobile history fits with active row and visible details",
+    "Purchased draft refuses old edit URL and MCP save",
+    "Tariff update offers the same draft and out-of-range rates give a specific date",
+    "Read-only address book omits editing and null",
     "Two tabs with distinct quotes share one draft and charge only once, even after expiry",
     "Carrier cutoff at 18:01 overrides 18:05 expiry and links to original draft",
     "Approved refund hides printing and denies PDF",

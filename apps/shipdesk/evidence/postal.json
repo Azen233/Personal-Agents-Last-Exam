@@ -20,6 +20,7 @@
     "opm-2025": 11,
     "usps-mourning": 1,
     "usps-2026": 11,
+    "opm-2027": 2,
     "standards": 3,
     "notice-20241006": 215,
     "notice-20250119": 215,
@@ -30,11 +31,11 @@
     "notice-20260712": 215,
     "notice-20261004": 215
   },
-  "shared_public": 1788,
+  "shared_public": 1790,
   "synthetic": 528,
   "modeled_labels_and_ledger": 292,
   "other_synthetic": 236,
-  "public_percent": 77.2,
+  "public_percent": 77.22,
   "real_private": 0,
   "monthly": {
     "2025-01": {

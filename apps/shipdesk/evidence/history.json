@@ -30,6 +30,10 @@
       "2026-11-11",
       "2026-11-26",
       "2026-12-25"
+    ],
+    "opm-2027": [
+      "2027-01-01",
+      "2027-01-18"
     ]
   },
   "distinct_utc_dates": 271,
@@ -75,6 +79,10 @@
         "2026-11-26",
         "2026-12-25"
       ]
+    },
+    "opm-2027": {
+      "count": 0,
+      "dates": []
     },
     "standards": {
       "count": 0,
@@ -239,42 +247,42 @@
     {
       "account": "sender-01",
       "records": 96,
-      "loaded_including_shared_catalog": 1884,
+      "loaded_including_shared_catalog": 1886,
       "assets": 0,
-      "data_sha256": "b7497630cd074871d6a28623bef1cd24b1c5125ac6696fc88709347d25dbdf6c"
+      "data_sha256": "62eb8fa749737d15851b70a7e6ae69561d67f56c36fd427879b4cbcea99214d5"
     },
     {
       "account": "sender-02",
       "records": 91,
-      "loaded_including_shared_catalog": 1879,
+      "loaded_including_shared_catalog": 1881,
       "assets": 0,
       "data_sha256": "7152b757507b7ed50694cc64a5fafd00c82826620bb24731ab0009fefb71732a"
     },
     {
       "account": "sender-03",
       "records": 99,
-      "loaded_including_shared_catalog": 1887,
+      "loaded_including_shared_catalog": 1889,
       "assets": 0,
       "data_sha256": "13b42bb8587d774c9b824daf101d82e36670bd5856bb90fb002ae551cbb8042b"
     },
     {
       "account": "sender-04",
       "records": 64,
-      "loaded_including_shared_catalog": 1852,
+      "loaded_including_shared_catalog": 1854,
       "assets": 0,
       "data_sha256": "c4c5ff81bbb6a075288e98821f3516de7fa99d37009f4ff21ad782cdadb49f50"
     },
     {
       "account": "sender-05",
       "records": 98,
-      "loaded_including_shared_catalog": 1886,
+      "loaded_including_shared_catalog": 1888,
       "assets": 0,
       "data_sha256": "11611b51d0bbce101b519cac295f41e8fab574984c70487555ce33d8867a9e68"
     },
     {
       "account": "sender-06",
       "records": 80,
-      "loaded_including_shared_catalog": 1868,
+      "loaded_including_shared_catalog": 1870,
       "assets": 0,
       "data_sha256": "b63f915663e0912f3342055dcd45aaa7bf67f56f63e9d6fae18b35e5ab76ee3c"
     }
