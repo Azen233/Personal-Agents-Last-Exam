@@ -2,31 +2,31 @@ TAP version 13
 # Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation
 ok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation
   ---
-  duration_ms: 108.826068
+  duration_ms: 119.527795
   type: 'test'
   ...
 # Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry
 ok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry
   ---
-  duration_ms: 34.331711
+  duration_ms: 37.6403
   type: 'test'
   ...
 # Subtest: contact, authorized people, facility hours and operator restrictions
 ok 3 - contact, authorized people, facility hours and operator restrictions
   ---
-  duration_ms: 9.136415
+  duration_ms: 8.223343
   type: 'test'
   ...
 # Subtest: report rejection, operator completion and retained balance across rent date
 ok 4 - report rejection, operator completion and retained balance across rent date
   ---
-  duration_ms: 8.663442
+  duration_ms: 6.264553
   type: 'test'
   ...
 # Subtest: advertised offers apply to four rental months and include the published fee
 ok 5 - advertised offers apply to four rental months and include the published fee
   ---
-  duration_ms: 8.736693
+  duration_ms: 9.431636
   type: 'test'
   ...
 1..5
@@ -37,4 +37,4 @@ ok 5 - advertised offers apply to four rental months and include the published f
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 291.544918
+# duration_ms 283.40312

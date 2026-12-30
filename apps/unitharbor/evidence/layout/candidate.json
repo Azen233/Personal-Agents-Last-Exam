@@ -1,11 +1,11 @@
 {
  "find": {
   "facts_version": 9,
-  "url": "http://127.0.0.1:50577/",
+  "url": "http://127.0.0.1:52975/",
   "viewport": 1280,
-  "scroll_h": 13054,
+  "scroll_h": 6935,
   "top": {
-   "h": 85,
+   "h": 119,
    "bg": "rgb(255, 255, 255)"
   },
   "side": {
@@ -17,15 +17,15 @@
   },
   "content": {
    "x": 96,
-   "w": 922
+   "w": 965
   },
   "cards": null,
   "rows": {
    "w": 730,
-   "h": 145,
-   "cells": 5
+   "h": 193,
+   "cells": 6
   },
-  "pictures": 0.015,
+  "pictures": 0.119,
   "type": {
    "body_px": 16,
    "heading_px": 26

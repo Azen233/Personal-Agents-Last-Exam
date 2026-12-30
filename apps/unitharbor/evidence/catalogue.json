@@ -2,22 +2,104 @@
   "counts": {
     "Small": 24,
     "Medium": 23,
-    "Large": 24,
-    "ground": 43,
+    "Large": 27,
+    "ground": 46,
     "lift": 25,
-    "driveup": 21,
+    "driveup": 24,
     "climate": 12
   },
+  "observed": {
+    "facilities": 7,
+    "offers": 74
+  },
+  "filters": {
+    "storage": {
+      "count": 71,
+      "minimum_met": true
+    },
+    "vehicle": {
+      "count": 3,
+      "minimum_met": false
+    },
+    "boat": {
+      "count": 3,
+      "minimum_met": false
+    },
+    "rv": {
+      "count": 1,
+      "minimum_met": false
+    },
+    "business": {
+      "count": 33,
+      "minimum_met": true
+    },
+    "always": {
+      "count": 0,
+      "minimum_met": false
+    },
+    "5x5": {
+      "count": 12,
+      "minimum_met": true
+    },
+    "5x10": {
+      "count": 8,
+      "minimum_met": true
+    },
+    "5x15": {
+      "count": 3,
+      "minimum_met": false
+    },
+    "10x10": {
+      "count": 16,
+      "minimum_met": true
+    },
+    "10x15": {
+      "count": 11,
+      "minimum_met": true
+    },
+    "10x20": {
+      "count": 9,
+      "minimum_met": true
+    },
+    "7.5x10": {
+      "count": 3,
+      "minimum_met": false
+    },
+    "10x25": {
+      "count": 2,
+      "minimum_met": false
+    },
+    "7x20": {
+      "count": 1,
+      "minimum_met": false
+    },
+    "10x30": {
+      "count": 4,
+      "minimum_met": false
+    },
+    "5x6": {
+      "count": 3,
+      "minimum_met": false
+    },
+    "5x9": {
+      "count": 1,
+      "minimum_met": false
+    },
+    "9x19": {
+      "count": 1,
+      "minimum_met": false
+    }
+  },
   "sizes": [
-    47778,
-    48448,
-    47848,
-    49062,
-    48462,
-    49032,
-    48432,
-    49105
+    50140,
+    50810,
+    50210,
+    51424,
+    50824,
+    51394,
+    50794,
+    51467
   ],
-  "offers": 1704,
+  "offers": 1776,
   "private": 677
 }

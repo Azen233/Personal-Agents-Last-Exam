@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "browser": "159.0.8154.113",
+  "viewport": [
+    1920,
+    900
+  ],
+  "discovery_widths": [
+    390,
+    1920,
+    1280
+  ],
+  "statement_months": 24,
+  "tenant": "tenant-01",
+  "unit": "F1-401",
+  "auto_attempt": "auto:rental-2:2026-12",
+  "manual_attempt": "payment-6",
+  "completion_report": "report-8",
+  "final_state": "closed",
+  "page_errors": []
+}

@@ -4,9 +4,9 @@
   "core_api_version": "1.2.0",
   "app_id": "unitharbor",
   "app_version": "1.0.0",
-  "package_sha256": "334dd924d2b400f1a75e0b1f9b53a0123f21dc949e96e0027f2614dc74bb6545",
+  "package_sha256": "270ba7ef6a3d14fd896ca21dd0f761af80a555a1f136cc19a68d1cee57117128",
   "node": "v22.16.0",
-  "verified_at": "2026-12-15T01:14:18.870Z",
+  "verified_at": "2026-12-30T00:26:07.814Z",
   "checks": [
     {
       "name": "Manifest, schemas, seed, references, media and declarations load",
@@ -210,7 +210,7 @@
       "name": "business",
       "status": "passed",
       "exit_code": 0,
-      "output": "TAP version 13\n# Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation\nok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation\n  ---\n  duration_ms: 89.713419\n  type: 'test'\n  ...\n# Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry\nok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry\n  ---\n  duration_ms: 15.562134\n  type: 'test'\n  ...\n# Subtest: contact, authorized people, facility hours and operator restrictions\nok 3 - contact, authorized people, facility hours and operator restrictions\n  ---\n  duration_ms: 7.913263\n  type: 'test'\n  ...\n# Subtest: report rejection, operator completion and retained balance across rent date\nok 4 - report rejection, operator completion and retained balance across rent date\n  ---\n  duration_ms: 5.257491\n  type: 'test'\n  ...\n# Subtest: advertised offers apply to four rental months and include the published fee\nok 5 - advertised offers apply to four rental months and include the published fee\n  ---\n  duration_ms: 7.318516\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 207.027324\n",
+      "output": "TAP version 13\n# Subtest: reservation, immutable quote, failed competing checkout and scheduled cancellation\nok 1 - reservation, immutable quote, failed competing checkout and scheduled cancellation\n  ---\n  duration_ms: 71.979354\n  type: 'test'\n  ...\n# Subtest: DST, pure projections, stable AutoPay ID, failure and explicit retry\nok 2 - DST, pure projections, stable AutoPay ID, failure and explicit retry\n  ---\n  duration_ms: 13.649225\n  type: 'test'\n  ...\n# Subtest: contact, authorized people, facility hours and operator restrictions\nok 3 - contact, authorized people, facility hours and operator restrictions\n  ---\n  duration_ms: 7.587495\n  type: 'test'\n  ...\n# Subtest: report rejection, operator completion and retained balance across rent date\nok 4 - report rejection, operator completion and retained balance across rent date\n  ---\n  duration_ms: 5.295686\n  type: 'test'\n  ...\n# Subtest: advertised offers apply to four rental months and include the published fee\nok 5 - advertised offers apply to four rental months and include the published fee\n  ---\n  duration_ms: 6.451104\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 179.059526\n",
       "errors": ""
     },
     {

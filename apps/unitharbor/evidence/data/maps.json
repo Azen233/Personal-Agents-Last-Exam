@@ -1,0 +1,22 @@
+{
+  "Sacramento": {
+    "file": "sacramento.png",
+    "bounds": [
+      -13527396,
+      4654912,
+      -13510996,
+      4671312
+    ],
+    "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/export?bbox=-13527396,4654912,-13510996,4671312&bboxSR=3857&imageSR=3857&size=864,864&format=png32&transparent=true&f=image"
+  },
+  "San Francisco": {
+    "file": "san-francisco.png",
+    "bounds": [
+      -13627928,
+      4541706,
+      -13623728,
+      4545906
+    ],
+    "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/export?bbox=-13627928,4541706,-13623728,4545906&bboxSR=3857&imageSR=3857&size=864,864&format=png32&transparent=true&f=image"
+  }
+}
