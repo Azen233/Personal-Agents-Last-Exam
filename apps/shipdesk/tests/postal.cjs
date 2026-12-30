@@ -48,6 +48,9 @@ assert.equal(quote(date, { length_cm: 50, width_cm: 40, height_cm: 30 }).row, 'n
 assert.equal(businessDate(Date.parse('2026-07-03'), 1), '2026-07-06');
 assert.equal(businessDate(Date.parse('2025-01-08'), 1), '2025-01-10');
 assert.equal(new Set(records.map((r) => r.id)).size, records.length);
+assert.equal(businessDate(Date.parse('2026-12-31'), 1), '2027-01-02');
+assert.equal(businessDate(Date.parse('2027-01-17'), 1), '2027-01-19');
+assert.throws(() => quote('2027-01-18'), { code: 'rate_date_unavailable' });
 const inc = (o, k) => (o[k] = (o[k] || 0) + 1);
 const bySource = {},
   months = {},

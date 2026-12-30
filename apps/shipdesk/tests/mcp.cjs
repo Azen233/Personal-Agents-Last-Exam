@@ -11,8 +11,8 @@ async function main() {
   const s = await session(),
     evidence = [];
   try {
-    const publicPage = (await s.read('dashboard', { view: 'postal', offset: 68 })).details;
-    assert.equal(publicPage.total, 1788);
+    const publicPage = (await s.read('dashboard', { view: 'postal', offset: 70 })).details;
+    assert.equal(publicPage.total, 1790);
     assert.equal(publicPage.records[0].provenance, 'real');
     assert.equal(publicPage.records[0].cents.length, 8);
     let baseline;

@@ -17,7 +17,8 @@
     "standards",
     "opm-2025",
     "usps-mourning",
-    "usps-2026"
+    "usps-2026",
+    "opm-2027"
   ],
   "sources": [
     {
@@ -40,6 +41,7 @@
               "opm-2025": 11,
               "usps-mourning": 1,
               "usps-2026": 11,
+              "opm-2027": 2,
               "standards": 3,
               "notice-20241006": 215,
               "notice-20250119": 215,
@@ -50,11 +52,11 @@
               "notice-20260712": 215,
               "notice-20261004": 215
             },
-            "shared_public": 1788,
+            "shared_public": 1790,
             "synthetic": 528,
             "modeled_labels_and_ledger": 292,
             "other_synthetic": 236,
-            "public_percent": 77.2,
+            "public_percent": 77.22,
             "real_private": 0,
             "monthly": {
               "2025-01": {
@@ -687,6 +689,19 @@
         "collected_at": "2026-12-10T08:00:00Z"
       },
       "generation": null
+    },
+    {
+      "source_id": "opm-2027",
+      "kind": "collected",
+      "description": "January 2027 federal holiday proxies through the last supported delivery estimate.",
+      "uri": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/?year=2027",
+      "license": "US federal calendar facts, 17 USC 105.",
+      "usage": "permitted",
+      "collection": {
+        "method": "OPM 2027 Holiday Schedule, January dates only, consulted December 29 Pacific. Timestamp denotes collection day at local midnight.",
+        "collected_at": "2026-12-29T08:00:00Z"
+      },
+      "generation": null
     }
   ],
   "transformations": [
@@ -694,7 +709,7 @@
     "Approximate service zones from ZIP coordinates. Synthetic street addresses, names, events and PDFs. Count transactions by UTC creation or posting month."
   ],
   "expected_counts": {
-    "records": 1788,
+    "records": 1790,
     "assets": 0
   },
   "quality_policy": {

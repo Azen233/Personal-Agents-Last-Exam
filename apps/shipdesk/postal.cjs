@@ -59,7 +59,7 @@ function businessDate(midnight, days) {
 function postage(parcel, from, to, id) {
   const i = tables.findLastIndex((t) => t.effective <= parcel.ship_date);
   if (i < 0 || parcel.ship_date > '2027-01-17')
-    throw Object.assign(Error('Outside published tariff coverage'), { code: 'invalid_ship_date' });
+    throw Object.assign(Error('Outside published tariff coverage'), { code: 'rate_date_unavailable' });
   const zone = zoneFor(from.postal, to.postal);
   const dims = [parcel.length_cm, parcel.width_cm, parcel.height_cm].map((n) => n / 2.54);
   const length = Math.max(...dims);

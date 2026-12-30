@@ -21,7 +21,7 @@ async function main() {
       headless: true,
       ...(process.env.SHIPDESK_BROWSER ? { executablePath: process.env.SHIPDESK_BROWSER } : {})
     });
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({ hasTouch: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
     page.on('pageerror', (e) => errors.push(e.message));
@@ -40,6 +40,15 @@ async function main() {
         await page.screenshot({ path: path.join(shots, n + '.png') });
       }
     }
+    const inViewport = async node => assert.ok(await node.evaluate(el => {
+      const b = el.getBoundingClientRect();
+      return b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth;
+    }), await node.innerText());
+    const successVisible = async () => {
+      const notice = page.locator('#status');
+      assert.match(await notice.innerText(), /^(Draft (saved|deleted)|Pickup (booked|cancelled)|Address (saved|removed))$/);
+      await inViewport(notice);
+    };
     let calls = 0;
     page.on('request', (request) => {
       if (new URL(request.url()).pathname === '/api/call') calls++;
@@ -178,6 +187,7 @@ async function main() {
     await page.getByLabel('Pickup instructions').fill('Reception desk');
     await click('Preview pickup');
     await click('Confirm pickup');
+    await successVisible();
     await shot('04-pickup');
     const pickup = (await s.snap()).snapshot.data.pickups[0];
     assert.equal(pickup.status, 'booked');
@@ -356,6 +366,24 @@ async function main() {
     await packages.nth(1).check();
     await click('Preview pickup');
     await page.getByText(/2 packages ·/).waitFor();
+    await click('Back to edit');
+    await page.getByLabel('Pickup instructions').fill('Leave at reception');
+    await click('Refresh');
+    assert.equal(await page.locator('input[type=checkbox]:checked').count(), 2);
+    assert.equal(await page.getByLabel('Pickup instructions').inputValue(), 'Leave at reception');
+    await click('Preview pickup');
+    await clock('18:02');
+    await click('Confirm pickup');
+    await page.locator('#status button').click();
+    await idle();
+    assert.equal(await page.locator('input[type=checkbox]:checked').count(), 2);
+    assert.equal(await page.getByLabel('Pickup instructions').inputValue(), 'Leave at reception');
+    await click('Preview pickup');
+    await click('Confirm pickup');
+    await successVisible();
+    await page.getByRole('button', { name: 'Cancel pickup' }).first().click();
+    await idle();
+    await successVisible();
     const fixture = require('../fixtures/build.cjs').build('history', 2);
     s.success(await s.admin('load_seed', { ...fixture, request_id: 'populated-browser' }), 'ready');
     await page.goto(host.url + '/history');
@@ -370,6 +398,17 @@ async function main() {
     await click('Previous page');
     assert.equal(await page.locator('tbody tr').first().innerText(), newest);
     await page.setViewportSize(mobile);
+    await visit('/history');
+    const firstLink = page.locator('tbody a').first();
+    await firstLink.scrollIntoViewIfNeeded();
+    await inViewport(firstLink);
+    assert.ok(await page.locator('.table-scroll').evaluate(n => n.scrollWidth <= n.clientWidth));
+    await shot('15-mobile-history');
+    await firstLink.click();
+    await idle();
+    assert.equal(await page.locator('tr[aria-current=true]').count(), 1);
+    await inViewport(page.getByRole('heading', { name: 'Shipment details' }));
+    await shot('15-mobile-detail');
     await visit('/history?label=' + deepLink.searchParams.get('label'));
     assert.ok((await page.locator('.shipping-label').innerText()).includes(tracking));
     for (const invalid of ['/nonsense', '/history/deep/x']) {
@@ -400,6 +439,7 @@ async function main() {
     await page.locator('summary').filter({ hasText: 'Address book' }).click();
     await page.getByLabel('Saved name').fill('Test alias');
     await click('Save address');
+    await successVisible();
     await page.locator('summary').filter({ hasText: 'Address book' }).click();
     const saved = (await s.read('dashboard')).details.saved_addresses.find(
       (row) => row.display_name === 'Test alias'
@@ -416,6 +456,8 @@ async function main() {
         (row) => row.saved_address_id === saved.saved_address_id
       )
     );
+    await successVisible();
+    await require('./redraw.cjs')({ s, page, mobile, visit, click, idle, shot, successVisible });
     assert.deepEqual(errors, []);
     console.log(
       JSON.stringify({
@@ -432,6 +474,13 @@ async function main() {
         },
         mobile,
         checks: [
+          'Unsaved parcel and pickup values survive redraws including a stale version',
+          '390px double presses at 120, 300, 500, 700 and 900 ms save or delete only once',
+          'Last draft on page two returns to page one and success notices are in view',
+          'Mobile history fits with active row and visible details',
+          'Purchased draft refuses old edit URL and MCP save',
+          'Tariff update offers the same draft and out-of-range rates give a specific date',
+          'Read-only address book omits editing and null',
           'Two tabs with distinct quotes share one draft and charge only once, even after expiry',
           'Carrier cutoff at 18:01 overrides 18:05 expiry and links to original draft',
           'Approved refund hides printing and denies PDF',

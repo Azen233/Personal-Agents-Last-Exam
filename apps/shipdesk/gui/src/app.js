@@ -18,7 +18,8 @@ let state,
   retry,
   pickupId;
 const start = Number(params.get('offset'));
-const offset = Number.isInteger(start) && start > 0 && start <= 1000000 ? start : 0;
+let rememberForm, repeatUntil = 0;
+let offset = Number.isInteger(start) && start > 0 && start <= 1000000 ? start : 0;
 const quick = document.querySelector('.quick');
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && quick.open) {
@@ -85,6 +86,7 @@ const messages = {
   target_not_found: 'This item is no longer available. Refresh to see the latest changes.',
   address_in_use: 'Change the address on saved drafts before removing it.',
   invalid_arguments: 'Check the information you entered and try again.',
+  rate_date_unavailable: 'Rates are available through January 17, 2027. Choose an earlier ship date.',
   quote_unavailable: 'This quote has expired or changed. Compare rates again.',
   quote_already_used: 'This quote was already used. Check shipping history.',
   payment_declined: 'Payment was declined. Check your payment method.',
@@ -122,7 +124,17 @@ async function run(action) {
 const btn = (name, fn, secondary = false) =>
   el('button', { type: 'button', class: secondary ? 'secondary' : '', onclick: () => run(fn) }, name);
 const can = (tool) => allowed.includes('shipdesk.' + tool);
-const writeButton = (name, tool, fn) => (can(tool) ? btn(name, fn) : null);
+function writeButton(name, tool, fn) {
+  if (!can(tool)) return null;
+  const button = btn(name, fn);
+  // A tap can land on a different draft when the list collapses after a write.
+  const delay = repeatUntil - performance.now();
+  if (delay > 0 && ['draft_delete', 'draft_save'].includes(tool)) {
+    button.disabled = true;
+    setTimeout(() => { button.disabled = false; }, delay);
+  }
+  return button;
+}
 const text = (s) => el('p', {}, s);
 const panel = (heading, ...nodes) => el('section', { class: 'panel' }, el('h2', {}, heading), ...nodes);
 const group = (...nodes) => el('div', { class: 'buttons' }, ...nodes);
@@ -147,8 +159,10 @@ function paginate(total) {
     )
   );
 }
-function draftForm() {
-  const draft = state.drafts.find((d) => d.id === params.get('edit')),
+function draftForm(previous) {
+  const target = state.drafts.find((d) => d.id === params.get('edit'));
+  const draft = target?.purchased ? null : target,
+    local = previous?.id === draft?.id ? previous : null,
     p = draft?.parcel || {};
   const options = [
     ...state.catalog.map((a) => [a.id, addr(a)]),
@@ -163,6 +177,12 @@ function draftForm() {
     state.catalog.some((a) => a.id === id) ? { catalog_address_id: id } : { saved_address_id: id };
   const confirmed = el('input', { type: 'checkbox' });
   confirmed.checked = !!p.normalization_accepted;
+  if (local) {
+    if (options.some(([id]) => id === local.from)) from.value = local.from;
+    if (options.some(([id]) => id === local.to)) to.value = local.to;
+    confirmed.checked = local.checked && from.value === local.from && to.value === local.to &&
+      addr(lookup(ref(from.value))) === local.sender && addr(lookup(ref(to.value))) === local.recipient;
+  }
   function addressBlock(name, node) {
     const normalized = el('address', {}, addr(lookup(ref(node.value))));
     node.onchange = () => {
@@ -174,11 +194,11 @@ function draftForm() {
   const shipDate = el('input', {
     type: 'date',
     required: true,
-    value: p.ship_date || new Date(Date.parse(state.now) + 86400000).toISOString().slice(0, 10)
+    value: local ? local.date : p.ship_date || new Date(Date.parse(state.now) + 86400000).toISOString().slice(0, 10)
   });
   const kind = select(
     ['box', 'envelope', 'tube'].map((k) => [k, readable(k)]),
-    p.package_type
+    local?.kind || p.package_type
   );
   const picture = el('div', { class: 'pack-photo' });
   function showPackaging() {
@@ -204,6 +224,12 @@ function draftForm() {
   const numbers = sizes.map(([key, , val, max]) =>
     el('input', { type: 'number', required: true, min: 1, max, value: p[key] ?? val })
   );
+  if (local) numbers.forEach((n, i) => { n.value = local.values[i]; });
+  const parcelValues = () => ({
+    id: draft?.id, from: from.value, to: to.value, date: shipDate.value, kind: kind.value,
+    sender: addr(lookup(ref(from.value))), recipient: addr(lookup(ref(to.value))),
+    checked: confirmed.checked, values: numbers.map(n => n.value)
+  });
   const issue = params.get('issue');
   const problems = {
     missing_apartment: [
@@ -214,6 +240,7 @@ function draftForm() {
       confirmed,
       'Check the normalized addresses and confirm them before comparing rates.'
     ],
+    rate_date_unavailable: [shipDate, messages.rate_date_unavailable],
     invalid_ship_date: [shipDate, 'Choose a date with an open handover window.'],
     invalid_weight: [
       numbers[0],
@@ -240,9 +267,13 @@ function draftForm() {
       params.delete('issue');
       history.replaceState(null, '', href('prepare', Object.fromEntries(params)));
     }
-    await show('Draft saved');
+    repeatUntil = performance.now() + 1050;
+    await show('Draft saved', true);
   };
-  main.append(
+  if (target?.purchased) {
+    main.append(panel('Postage already purchased', group(
+      link('View shipment', 'history', { label: target.label_id }), link('New draft', 'prepare'))));
+  } else main.append(
     panel(
       '1. Sender and recipient',
       el('div', { class: 'grid' }, addressBlock('From', from), addressBlock('To', to)),
@@ -262,6 +293,7 @@ function draftForm() {
     const [input, message] = problem;
     input.setAttribute('aria-invalid', 'true');
     input.parentNode.append(el('span', { class: 'error', role: 'alert' }, message));
+    input.parentNode.scrollIntoView({ block: 'center' });
     input.focus();
   }
   const drafts = panel('3. Saved shipments');
@@ -287,6 +319,7 @@ function draftForm() {
                 'missing_apartment',
                 'address_confirmation_required',
                 'invalid_ship_date',
+                'rate_date_unavailable',
                 'invalid_weight',
                 'invalid_dimensions'
               ].includes(e.code)
@@ -296,7 +329,9 @@ function draftForm() {
           }
         }),
         writeButton('Delete draft', 'draft_delete', async () => {
+          if (!window.confirm('Delete the draft for ' + recipient.name + ' dated ' + date(d.parcel.ship_date) + '?')) return;
           await call('draft_delete', { id: d.id }, true);
+          repeatUntil = performance.now() + 1050;
           await show('Draft deleted');
         }),
         error
@@ -326,7 +361,15 @@ function draftForm() {
     nameError.textContent = '';
     alias.removeAttribute('aria-invalid');
   };
-  book.append(
+  if (previous?.book) {
+    alias.value = previous.book.alias;
+    entry.value = previous.book.entry;
+    book.open = previous.book.open;
+  }
+  rememberForm = () => ({
+    ...parcelValues(), book: { alias: alias.value, entry: entry.value, open: book.open }
+  });
+  if (can('address_save')) book.append(
     field('Saved name', alias),
     nameError,
     field('Catalog address', entry),
@@ -343,6 +386,8 @@ function draftForm() {
         display_name: name,
         catalog_address_id: entry.value
       }, true);
+      alias.value = '';
+      book.open = false;
       await show('Address saved');
     })
   );
@@ -361,12 +406,13 @@ function postage() {
     return;
   }
   if (state.expired_quote) {
-    const { draft_id, handover_closed } = state.expired_quote;
+    const { draft_id, handover_closed, price_changed, recipient } = state.expired_quote;
     main.append(
       panel(
-        handover_closed ? 'The handover window has closed' : 'This quote expired',
+        handover_closed ? 'The handover window has closed' : price_changed ? 'Postage rates changed' : 'This quote expired',
         text(handover_closed
           ? 'Choose a new ship date for this draft before comparing rates.'
+          : price_changed ? 'Compare updated rates for your saved shipment to ' + recipient + '.'
           : 'Quotes last 15 minutes. Compare rates again for the same saved shipment.'),
         group(
           handover_closed ? null : writeButton('Compare rates', 'quote', async () => {
@@ -544,7 +590,7 @@ async function historyView() {
     body.append(
       el(
         'tr',
-        {},
+        { 'aria-current': l.id === requested ? 'true' : null },
         ...[
           l.destination.name,
           date(l.ship_date),
@@ -622,8 +668,9 @@ async function historyView() {
       )
     );
   main.append(detail);
+  if (requested) detail.scrollIntoView({ block: 'start' });
 }
-function pickups() {
+function pickups(previous) {
   const current = state.pickups.find((p) => p.id === pickupId),
     labels = state.labels.filter((l) => l.eligible && (!l.booked || l.booked === pickupId));
   const entries = labels.map((l) => {
@@ -636,6 +683,15 @@ function pickups() {
     state.catalog.filter((a) => !a.requires_unit || a.unit).map((a) => [a.id, addr(a)]),
     current?.origin_address_id || labels[0]?.origin || 'addr-home'
   );
+  if (previous && previous.id === pickupId) {
+    instructions.value = previous.instructions;
+    if (!current) origin.value = previous.origin;
+    for (const [l, box] of entries) box.checked = previous.selected.includes(l.id);
+  }
+  rememberForm = () => ({
+    id: pickupId, origin: origin.value, instructions: instructions.value,
+    selected: entries.filter(([, box]) => box.checked).map(([l]) => l.id)
+  });
   const locationFields = el('div', { class: 'grid' });
   function updateOrigin() {
     const a = state.catalog.find((a) => a.id === origin.value);
@@ -695,7 +751,7 @@ function pickups() {
           writeButton('Confirm pickup', 'pickup_book', async () => {
             await call('pickup_book', args, true);
             pickupId = null;
-            await show('Pickup booked');
+            await show('Pickup booked', true);
           }),
           btn(
             'Back to edit',
@@ -731,12 +787,12 @@ function pickups() {
         group(
           writeButton('Edit pickup', 'pickup_book', async () => {
             pickupId = p.id;
-            await show();
+            await show('', true);
           }),
           writeButton('Cancel pickup', 'pickup_cancel', async () => {
             await call('pickup_cancel', { id: p.id }, true);
             pickupId = null;
-            await show('Pickup cancelled');
+            await show('Pickup cancelled', true);
           })
         )
       );
@@ -806,14 +862,22 @@ function refunds() {
   main.append(past);
   paginate(state.total);
 }
-async function show(message = '') {
+async function show(message = '', reset = false) {
+  const previous = reset ? null : rememberForm?.();
   const quoteId = view === 'buy' && params.get('quote');
   state = await call('dashboard', {
     view, offset,
     ...(quoteId && quoteId.length <= 240 ? { quote_id: quoteId } : {})
   });
+  if (view === 'prepare' && offset && !state.drafts.length) {
+    offset = Math.max(0, Math.floor((state.total - 1) / 8) * 8);
+    params.set('offset', offset);
+    history.replaceState(null, '', href(view, Object.fromEntries(params)));
+    state = await call('dashboard', { view, offset });
+  }
+  rememberForm = null;
   main.replaceChildren();
-  await { prepare: draftForm, buy: postage, history: historyView, pickup: pickups, refunds }[view]();
+  await { prepare: draftForm, buy: postage, history: historyView, pickup: pickups, refunds }[view](previous);
   const notices = document.querySelector('#notices');
   notices.replaceChildren();
   if (state.notices.length)
@@ -826,6 +890,7 @@ async function show(message = '') {
       )
     );
   status.textContent = message;
+  if (message) status.scrollIntoView({ block: 'nearest' });
 }
 run(async () => {
   const token = new URLSearchParams(location.hash.slice(1)).get('access');

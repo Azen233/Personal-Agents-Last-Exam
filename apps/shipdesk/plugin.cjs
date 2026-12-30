@@ -91,15 +91,18 @@ function workspace(d, now, view, offset = 0, quoteId) {
     );
     // Keep expired prices out of checkout. Only offer recovery for the requested quote.
     const selected = quoteId && d.quotes.find((q) => q.id === quoteId);
+    const priceChanged = selected?.status === 'stale' &&
+      selected.options[0].tariff_revision !== d.tariff_revision;
     if (selected && purchased.has(selected.draft_id)) {
       result.purchased_label_id = purchased.get(selected.draft_id);
-    } else if (selected?.status === 'open' && (
+    } else if (priceChanged || (selected?.status === 'open' && (
       Date.parse(selected.expires_at) <= Date.parse(now) ||
       Date.parse(selected.options[0].handover_at) <= Date.parse(now)
-    )) {
+    ))) {
       const index = d.drafts.findIndex((draft) => draft.id === selected.draft_id);
       if (index >= 0) result.expired_quote = {
         draft_id: selected.draft_id,
+        ...(priceChanged ? { price_changed: true, recipient: selected.options[0].destination.name } : {}),
         offset: Math.floor((d.drafts.length - 1 - index) / 8) * 8,
         handover_closed: Date.parse(selected.options[0].handover_at) <= Date.parse(now)
       };
@@ -200,6 +203,7 @@ function handleTool(ctx, d, name, a) {
       const draft = a.id
         ? find(d.drafts, a.id)
         : { id: next(d, 'draft'), created_at: now, provenance: 'synthetic' };
+      if (a.id && d.quotes.some(q => q.draft_id === a.id && q.label_id)) fail('quote_already_used');
       if (!a.id) d.drafts.push(draft);
       invalidate(d, draft.id);
       draft.parcel = a.parcel;

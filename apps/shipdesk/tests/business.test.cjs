@@ -216,3 +216,33 @@ test('handover at 18:00 overrides the 18:05 expiration and blocks purchase', () 
   assert.throws(() => call('purchase', { id: q.id, service: 'ground' }), { code: 'invalid_ship_date' });
   assert.equal(data.ledger.length, 0);
 });
+
+test('purchased drafts reject edits and tariff changes keep a recovery path', () => {
+  const { data, call, quote, event } = desk();
+  const q = quote();
+  const label = call('purchase', { id: q.id, service: 'ground' });
+  const before = structuredClone(data.drafts);
+  assert.throws(() => call('draft_save', { id: q.draft_id, parcel: { ...parcel, weight_g: 777 } }),
+    { code: 'quote_already_used' });
+  assert.deepEqual(data.drafts, before);
+  const open = quote();
+  event('tariff_update', require('../examples/scenario.json').payload);
+  const review = id => call('dashboard', { view: 'buy', quote_id: id });
+  assert.equal(review(q.id).purchased_label_id, label.id);
+  const change = review(open.id).expired_quote;
+  assert.equal(change.draft_id, open.draft_id);
+  assert.equal(change.price_changed, true);
+  assert.equal(review(open.id).quotes.length, 0);
+  assert.equal(call('quote', { id: change.draft_id }).options[0].tariff_revision, 2);
+  assert.equal(data.ledger.length, 1);
+});
+test('Express delivery rolls over both January holidays within price coverage', () => {
+  const { call } = desk();
+  function express(ship_date) {
+    const d = call('draft_save', { parcel: { ...parcel, ship_date } });
+    return call('quote', { id: d.id }).options.find(o => o.service === 'express');
+  }
+  assert.equal(express('2026-12-31').estimated_from, '2027-01-02');
+  assert.equal(express('2027-01-17').estimated_from, '2027-01-19');
+  assert.throws(() => express('2027-01-18'), { code: 'rate_date_unavailable' });
+});
